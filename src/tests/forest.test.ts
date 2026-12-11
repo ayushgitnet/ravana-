@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { stages } from '../game/levels/stages'
-import { addDiscovery, advanceRun, experience, gateReady, newRun, parseRun, type Run } from '../game/systems/save'
+import { addDiscovery, advanceRun, experience, finishEnemy, gateReady, newRun, openSupply, parseRun, refillAtShrine, regenerateArrow, spendArrow, type Run } from '../game/systems/save'
+import { arrowRules } from '../game/config/arrows'
 
 function clearStage(run: Run) {
   const stage = stages[run.stage]
@@ -50,5 +51,38 @@ describe('forest progression', () => {
       .toEqual({ ...newRun(), lamps: ['river'] })
     const legacy = { version: 1, lamps: stages[0].lamps.map(lamp => lamp.id), motes: ['fern'], completed: true }
     expect(parseRun(JSON.stringify(legacy))).toEqual({ ...newRun(), stage: 1, bankedXp: 170 })
+    const oldForestSave = { version: 2, stage: 1, lamps: ['cascade'], motes: [],
+      defeated: ['watch-stalker'], bankedXp: 220, shrine: true }
+    expect(parseRun(JSON.stringify(oldForestSave))).toEqual({ ...newRun(), stage: 1, lamps: ['cascade'],
+      defeated: ['watch-stalker'], bankedXp: 220, shrine: true })
+  })
+
+  it('limits arrow spending and replenishes the run without duplicate rewards', () => {
+    let run = newRun()
+    expect(run.arrows).toBe(arrowRules.starting)
+    for (let i = 0; i < 40; i++) run = spendArrow(run)
+    expect(run.arrows).toBe(0)
+    expect(spendArrow(run)).toBe(run)
+    run = refillAtShrine(run)
+    expect(run.arrows).toBe(arrowRules.shrineReserve)
+    const id = stages[0].supplies[0].id
+    const capped = openSupply({ ...run, arrows: arrowRules.capacity - 1 }, id)
+    expect(capped.arrows).toBe(arrowRules.capacity)
+    run = openSupply(run, id)
+    expect(run.arrows).toBe(arrowRules.shrineReserve + arrowRules.chestReward)
+    expect(openSupply(run, id)).toBe(run)
+    run = finishEnemy(run, 'river-shadow', 'regular')
+    expect(finishEnemy(run, 'river-shadow', 'regular')).toBe(run)
+    expect(parseRun(JSON.stringify(run))).toEqual(run)
+  })
+
+  it('preserves arrow stock across gates and only regenerates an unlocked reserve', () => {
+    const run = { ...clearStage(newRun()), arrows: 0 }
+    expect(advanceRun(run).arrows).toBe(0)
+    expect(regenerateArrow(run)).toBe(run)
+    const unlocked = { ...run, akshayaTarkash: true }
+    expect(regenerateArrow(unlocked).arrows).toBe(1)
+    const reserve = { ...unlocked, arrows: arrowRules.akshaya.reserve }
+    expect(regenerateArrow(reserve)).toBe(reserve)
   })
 })

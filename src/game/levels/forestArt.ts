@@ -86,3 +86,18 @@ export function drawGate(scene: Phaser.Scene, x: number) {
   const seal = scene.add.rectangle(x, y - 36, 13, 13, 0xae864a).setAngle(45).setStrokeStyle(1, 0xe8c47e).setDepth(4)
   return (open: boolean) => { seal.setFillStyle(open ? 0xf6ce68 : 0x9b7641, open ? 1 : 0.75) }
 }
+
+export function drawChest(scene: Phaser.Scene, x: number, opened: boolean) {
+  const art = scene.add.graphics().setDepth(4)
+  const y = forest.floor
+  const draw = (open: boolean) => {
+    art.clear()
+    art.fillStyle(0x211c18).fillRect(x - 14, y - 15, 28, 15)
+    art.fillStyle(0x764b2b).fillRect(x - 12, y - 11, 24, 9)
+    art.fillStyle(0xab7441).fillRect(x - 12, y - (open ? 18 : 15), 24, 4)
+    art.fillStyle(0xc9a260).fillRect(x - 10, y - 12, 2, 10).fillRect(x + 8, y - 12, 2, 10)
+    if (!open) art.fillStyle(0xf5ce80).fillRect(x - 2, y - 12, 4, 4)
+  }
+  draw(opened)
+  return draw
+}

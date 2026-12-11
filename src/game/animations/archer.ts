@@ -1,69 +1,50 @@
 import type Phaser from 'phaser'
+import { makePixelAtlas, type Crop, type PixelPose } from './pixelAtlas'
 
-export const archerFrame = { width: 42, height: 56, feetBelowOrigin: 19 } as const
+export const archerFrame = { width: 68, height: 61, feetBelowOrigin: 19 } as const
 export const archerOriginY = (archerFrame.height - archerFrame.feetBelowOrigin) / archerFrame.height
 
-const poses = {
-  archer: { x: 200, y: 40, width: 376, height: 946, drawHeight: 54 },
-  lakshman: { x: 968, y: 71, width: 368, height: 915, drawHeight: 52 },
-} as const
+// The horizontal pivot follows the hips through the stride, rather than the
+// center of the sprite bounds, which shifts with the bow and loose cloth.
+const originals: readonly { crop: Crop; pivot: number }[] = [
+  { crop: [119, 10, 146, 320], pivot: 178 },
+  { crop: [438, 30, 273, 290], pivot: 578 },
+  { crop: [859, 20, 191, 310], pivot: 972 },
+  { crop: [1200, 33, 303, 288], pivot: 1358 },
+  { crop: [88, 351, 202, 321], pivot: 190 },
+  { crop: [456, 346, 225, 266], pivot: 562 },
+  { crop: [826, 362, 246, 304], pivot: 970 },
+  { crop: [1212, 431, 239, 234], pivot: 1343 },
+  { crop: [75, 686, 217, 330], pivot: 160 },
+  { crop: [436, 692, 241, 323], pivot: 546 },
+  { crop: [844, 740, 216, 270], pivot: 962 },
+  { crop: [1255, 691, 164, 324], pivot: 1322 },
+]
 
-// Each frame shares the same foot anchor. Motion is applied to the lower legs
-// at the final pixel resolution so the small shifts keep hard sprite edges.
-const steps = [
-  { back: 0, front: 0, liftBack: 0, liftFront: 0 },
-  { back: -4, front: 3, liftBack: 0, liftFront: 0 },
-  { back: -1, front: 0, liftBack: 2, liftFront: 0 },
-  { back: 2, front: -3, liftBack: 0, liftFront: 0 },
-  { back: 0, front: 2, liftBack: 0, liftFront: 2 },
-  { back: -2, front: 3, liftBack: 3, liftFront: 2 },
-] as const
-
-export function makeArcher(scene: Phaser.Scene, key: keyof typeof poses) {
-  if (scene.textures.exists(key)) return
-
-  const { width, height } = archerFrame
-  const pose = poses[key]
-  const source = scene.textures.get('forest-princes').getSourceImage() as HTMLImageElement
-  const base = document.createElement('canvas')
-  base.width = width
-  base.height = height
-  const pixels = base.getContext('2d', { willReadFrequently: true })!
-  const drawWidth = Math.round(pose.width / pose.height * pose.drawHeight)
-  pixels.imageSmoothingEnabled = true
-  pixels.imageSmoothingQuality = 'high'
-  pixels.drawImage(source, pose.x, pose.y, pose.width, pose.height,
-    Math.floor((width - drawWidth) / 2), height - pose.drawHeight, drawWidth, pose.drawHeight)
-
-  const raster = pixels.getImageData(0, 0, width, height)
-  for (let i = 3; i < raster.data.length; i += 4) {
-    raster.data[i] = raster.data[i] >= 128 ? 255 : 0
-  }
-  pixels.putImageData(raster, 0, 0)
-
-  const atlas = scene.textures.createCanvas(key, width * steps.length, height)!
-  const ctx = atlas.context
-  ctx.imageSmoothingEnabled = false
-  const shin = height - 10
-  const split = Math.floor(width / 2)
-
-  steps.forEach((step, frame) => {
-    const offset = width * frame
-    ctx.drawImage(base, 0, 0, width, shin, offset, 0, width, shin)
-    for (let y = shin; y < height; y++) {
-      const weight = (y - shin) / (height - shin - 1)
-      const backX = Math.round(step.back * weight)
-      const frontX = Math.round(step.front * weight)
-      ctx.drawImage(base, 0, y, split, 1, offset + backX, y - Math.round(step.liftBack * weight), split, 1)
-      ctx.drawImage(base, split, y, width - split, 1, offset + split + frontX, y - Math.round(step.liftFront * weight), width - split, 1)
-    }
-    atlas.add(frame, 0, offset, 0, width, height)
-  })
-  atlas.refresh()
-  scene.anims.create({
-    key: key + '-walk',
-    frames: [1, 2, 3, 4].map(frame => ({ key, frame })),
-    frameRate: 10,
-    repeat: -1,
-  })
+function heroPose(name: string, index: number, change: Partial<PixelPose> = {}): PixelPose {
+  return { name, source: 'archer-poses', ...originals[index], scale: 0.173, opacityCutoff: 209, ...change }
 }
+
+export function makeArcher(scene: Phaser.Scene, key: 'archer' | 'lakshman') {
+  const { width, height } = archerFrame
+  if (key === 'lakshman') {
+    makePixelAtlas(scene, key, width, height, [
+      { name: 'idle', source: 'forest-princes', crop: [968, 71, 368, 915], pivot: 1141, scale: 0.056, opacityCutoff: 141 },
+    ])
+    return
+  }
+
+  const strides = [1, 2, 3, 4]
+  makePixelAtlas(scene, key, width, height, [
+    heroPose('idle', 0), heroPose('breath', 0, { heightScale: 0.978 }),
+    ...strides.map((frame, i) => heroPose('walk' + i, frame, { widthScale: 0.83 })),
+    ...strides.map((frame, i) => heroPose('run' + i, frame)),
+    heroPose('jump', 5, { lift: 7 }), heroPose('fall', 6, { lift: 2 }), heroPose('land', 7),
+    heroPose('dash', 3, { heightScale: 0.90, lift: 1 }),
+    heroPose('bow-draw', 8), heroPose('bow-release', 9),
+    heroPose('ability', 10), heroPose('shield', 10, { heightScale: 0.95 }),
+    heroPose('recovery', 7, { widthScale: 0.92 }), heroPose('victory', 11), heroPose('cinematic', 0),
+  ])
+}
+
+export const bowNock = { forward: 20, aboveFeet: 40 } as const

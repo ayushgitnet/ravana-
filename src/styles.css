@@ -88,6 +88,12 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
 .mission strong { display: block; font-size: 15px; font-weight: 500; }
 .mission-progress { font-size: 12px; color: #dbc39c; }
 .boost-status { display: block; color: #ffdb82; font-size: 12px; }
+.quiver-count { display: flex; align-items: center; gap: 8px; margin-top: 8px; font: 600 12px/1 system-ui; color: #f0cc88; }
+.quiver-capacity { color: #c5ad88; font-weight: 400; }
+.quiver-empty { color: #f2a28a; }
+.quiver-icon { display: inline-block; position: relative; width: 10px; height: 13px; margin-left: 3px; border: 1px solid #d2a668; border-radius: 0 0 4px 4px; transform: rotate(-23deg); background: #694728; }
+.quiver-icon::before { content: ''; position: absolute; top: -5px; left: 1px; width: 1px; height: 4px; background: #ecca8e; box-shadow: 3px 1px #ecca8e, 6px 0 #ecca8e; }
+.quiver-icon::after { content: ''; position: absolute; top: 3px; left: 0; right: 0; border-top: 1px solid #d2a668; }
 .vitals { display: grid; gap: 4px; }
 .track { height: 5px; border: 1px solid #a5845270; background: #25291d; }
 .track span { display: block; height: 100%; width: 100%; }
@@ -133,6 +139,7 @@ input { accent-color: #c29a59; }
 .completion h1 { font-size: clamp(34px, 5vw, 65px); color: #f2cd84; line-height: 1; }
 .completion strong { padding-left: 10px; color: var(--gold); }
 @media (max-width: 620px) {
+  .touch > div:last-child { max-width: 155px; flex-wrap: wrap; justify-content: flex-end; }
   .title-screen { background-position: 62% center; }
   .title-shade { background: linear-gradient(90deg, #100d0bec, #100d0b54), linear-gradient(0deg, #100d0b, transparent 55%); }
   .title-content { margin-inline: 22px; }

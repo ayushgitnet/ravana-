@@ -13,7 +13,8 @@ export type Settings = {
 }
 export type Dialogue = 'guide' | 'shrine' | 'ending'
 export type Notice = 'lamp' | 'fall' | 'locked' | 'saved' | 'saveFailed' | 'healed' | 'boosted' | 'recover'
-export type Prompt = 'guide' | 'shrine' | 'light' | 'gate'
+  | 'noArrows' | 'restocked' | 'fullQuiver' | 'guarded'
+export type Prompt = 'guide' | 'shrine' | 'light' | 'gate' | 'chest'
 
 const settingsKey = 'ravana.settings.v1'
 const defaults: Settings = {
@@ -29,6 +30,11 @@ function readSettings(): Settings {
     for (const action of Object.keys(bindings) as (keyof Bindings)[]) {
       const code = raw?.bindings?.[action]
       if (typeof code === 'string' && /^[A-Za-z0-9]{1,24}$/.test(code)) bindings[action] = code
+    }
+    for (const [action, fallback] of [['shield', 'KeyG'], ['walk', 'KeyV']] as const) {
+      if (raw?.bindings?.[action] !== undefined) continue
+      const used = new Set(Object.entries(bindings).filter(([key]) => key !== action).map(([, code]) => code))
+      if (used.has(bindings[action])) bindings[action] = [fallback, 'KeyB', 'KeyN', 'KeyM'].find(code => !used.has(code)) ?? bindings[action]
     }
     return {
       language: raw?.language === 'hi' ? 'hi' : 'en',

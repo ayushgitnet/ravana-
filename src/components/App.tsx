@@ -7,6 +7,7 @@ import { actions, keyName, touch, type Action } from '../game/systems/input'
 import { advanceRun, experience, gateReady } from '../game/systems/save'
 import { useGame } from '../store/game'
 import { stages } from '../game/levels/stages'
+import { arrowRules } from '../game/config/arrows'
 import { Settings } from './Settings'
 
 type Panel = 'chapters' | 'abilities' | 'settings' | 'credits'
@@ -28,13 +29,13 @@ function Modal({ title, children, label, close }: { title: string; children: Rea
 function TouchControls() {
   const language = useGame(state => state.settings.language)
   const copy = translations[language]
-  const icons: Record<Action, string> = { left: '←', right: '→', jump: '↑', dash: '»', interact: '✦', attack: '➶', heal: '+' }
+  const icons: Record<Action, string> = { left: '←', right: '→', jump: '↑', dash: '»', interact: '✦', attack: '➶', heal: '+', shield: '⬡', walk: '·' }
   const button = (action: Action) => <button key={action} aria-label={copy[action]}
     onPointerDown={event => { event.preventDefault(); event.currentTarget.setPointerCapture(event.pointerId); touch.start(action) }}
     onLostPointerCapture={() => touch.end(action)} onPointerUp={() => touch.end(action)} onPointerCancel={() => touch.end(action)}>
     {icons[action]}
   </button>
-  return <div className="touch"><div>{button('left')}{button('right')}</div><div>{actions.slice(2).map(button)}</div></div>
+  return <div className="touch"><div>{button('left')}{button('right')}</div><div>{actions.slice(2).filter(action => action !== 'walk').map(button)}</div></div>
 }
 
 export function App() {
@@ -97,6 +98,7 @@ export function App() {
     <span><kbd>{keyName(settings.bindings.interact)}</kbd> {copy.interact}</span>
     <span><kbd>{keyName(settings.bindings.attack)}</kbd><kbd>{copy.click}</kbd> {copy.attack}</span>
     <span><kbd>{keyName(settings.bindings.heal)}</kbd> {copy.heal}</span>
+    <span><kbd>{keyName(settings.bindings.shield)}</kbd> {copy.shield}</span>
   </div>
 
   return <main className={mode === 'play' ? 'play-screen' : 'title-screen'} style={mode !== 'play' ? { backgroundImage: 'url(' + lanka + ')' } : undefined}>
@@ -129,6 +131,10 @@ export function App() {
           <div className="vitals">
             <div className="track health" role="meter" aria-label={copy.health} aria-valuenow={health} aria-valuemin={0} aria-valuemax={100}><span style={{ width: health + '%' }} /></div>
             <div className="track energy" role="meter" aria-label={copy.energy} aria-valuenow={energy} aria-valuemin={0} aria-valuemax={100}><span style={{ width: energy + '%' }} /></div>
+          </div>
+          <div className={'quiver-count' + (run.arrows === 0 ? ' quiver-empty' : '')} role="meter"
+            aria-label={copy.arrows} aria-valuemin={0} aria-valuemax={arrowRules.capacity} aria-valuenow={run.arrows}>
+            <i className="quiver-icon" aria-hidden="true" /><span>{run.arrows}<span className="quiver-capacity"> / {arrowRules.capacity}</span></span>
           </div>
         </div>
         <div className="mission"><p className="caption">{copy.objective}</p>
@@ -166,6 +172,7 @@ export function App() {
 
     {paused && !panel && <Modal title={copy.paused} label={copy.close} close={pause}>
       {controls}
+      <p className="controls"><span><kbd>{keyName(settings.bindings.walk)}</kbd> {copy.walk}</span></p>
       <div className="pause-actions"><button className="primary" onClick={pause}>{copy.resume}</button>
         <button className="secondary" onClick={() => setPanel('settings')}>{copy.settings}</button>
         <button className="secondary" onClick={title}>{copy.back}</button>

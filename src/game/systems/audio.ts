@@ -41,9 +41,15 @@ export function forestMusic() {
 
 export function stopMusic() { window.clearInterval(ambience); ambience = undefined }
 
-export function chime(kind: 'mote' | 'lamp' | 'shrine' | 'gate' | 'bow' | 'hit') {
+const effects = {
+  mote: [660, 990], lamp: [392, 523, 784], shrine: [262, 392, 523], gate: [196, 294, 392, 587],
+  bow: [340], draw: [190], hit: [150], jump: [235], land: [110], shield: [294, 588], arrows: [493, 587],
+}
+type Effect = keyof typeof effects
+
+export function chime(kind: Effect) {
   if (!context) return
   const volume = useGame.getState().settings.effects * 0.12
-  const notes = { mote: [660, 990], lamp: [392, 523, 784], shrine: [262, 392, 523], gate: [196, 294, 392, 587], bow: [340], hit: [150] }[kind]
-  notes.forEach((note, index) => tone(note, context!.currentTime + index * 0.09, kind === 'bow' || kind === 'hit' ? 0.19 : 0.65, volume))
+  const short = ['bow', 'draw', 'hit', 'jump', 'land'].includes(kind)
+  effects[kind].forEach((note, index) => tone(note, context!.currentTime + index * 0.09, short ? 0.14 : 0.65, short ? volume * 0.55 : volume))
 }

@@ -1,5 +1,6 @@
 export const defaultBindings = {
-  left: 'KeyA', right: 'KeyD', jump: 'Space', dash: 'ShiftLeft', interact: 'KeyE', attack: 'KeyJ', heal: 'KeyQ',
+  left: 'KeyA', right: 'KeyD', jump: 'Space', dash: 'ShiftLeft', interact: 'KeyE', attack: 'KeyJ', heal: 'KeyQ', shield: 'KeyF',
+  walk: 'KeyC',
 } as const
 export type Action = keyof typeof defaultBindings
 export type Bindings = Record<Action, string>

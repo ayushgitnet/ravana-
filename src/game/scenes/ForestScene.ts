@@ -1,18 +1,22 @@
 import Phaser from 'phaser'
 import backdrop from '../../assets/dandakaranya.png'
 import princes from '../../assets/forest-princes.png'
+import ramPoses from '../../assets/shri-ram-poses.png'
+import rakshasaRoster from '../../assets/rakshasa-roster.png'
+import rakshasaActions from '../../assets/rakshasa-actions.png'
 import { useGame, type Prompt } from '../../store/game'
 import { archerFrame, archerOriginY, makeArcher } from '../animations/archer'
+import { installRakshasaArt } from '../animations/rakshasaAtlas'
 import { viewport } from '../config/viewport'
 import { Player } from '../entities/Player'
 import { forest } from '../levels/forest'
 import { stages } from '../levels/stages'
 import { Combat } from '../systems/combat'
-import { altar, drawForest, drawGate } from '../levels/forestArt'
+import { altar, drawChest, drawForest, drawGate } from '../levels/forestArt'
 import { chime, forestMusic, stopMusic } from '../systems/audio'
-import { addDiscovery, advanceRun, gateReady } from '../systems/save'
+import { addDiscovery, advanceRun, gateReady, openSupply, refillAtShrine } from '../systems/save'
 
-type Landmark = { x: number; y: number; prompt: Prompt; activate: () => void }
+type Landmark = { x: number; y: number; prompt: Prompt; activate: () => void; available?: () => boolean }
 
 export class ForestScene extends Phaser.Scene {
   private player!: Player
@@ -28,8 +32,13 @@ export class ForestScene extends Phaser.Scene {
   constructor() { super('dandakaranya') }
 
   preload() {
-    this.load.image('forest', backdrop)
-    this.load.image('forest-princes', princes)
+    if (!this.textures.exists('forest')) this.load.image('forest', backdrop)
+    if (!this.textures.exists('lakshman')) this.load.image('forest-princes', princes)
+    if (!this.textures.exists('archer')) this.load.image('archer-poses', ramPoses)
+    if (!this.textures.exists('rakshasa-forest')) {
+      this.load.image('rakshasa-roster', rakshasaRoster)
+      this.load.image('rakshasa-actions', rakshasaActions)
+    }
   }
 
   create() {
@@ -42,9 +51,13 @@ export class ForestScene extends Phaser.Scene {
     drawForest(this, stage)
     makeArcher(this, 'archer')
     makeArcher(this, 'lakshman')
+    installRakshasaArt(this)
+    for (const source of ['forest-princes', 'archer-poses', 'rakshasa-roster', 'rakshasa-actions']) {
+      if (this.textures.exists(source)) this.textures.remove(source)
+    }
     if (this.stageIndex === 0) {
       this.add.ellipse(forest.guide, forest.floor - 1, 23, 5, 0x181611, 0.55).setDepth(3)
-      this.add.sprite(forest.guide, forest.floor - archerFrame.feetBelowOrigin, 'lakshman', 0)
+      this.add.sprite(forest.guide, forest.floor - archerFrame.feetBelowOrigin, 'lakshman', 'idle')
         .setOrigin(0.5, archerOriginY).setDepth(4).setFlipX(true)
     }
     this.player = new Player(this, state.run.shrine ? stage.shrine : forest.start,
@@ -77,8 +90,9 @@ export class ForestScene extends Phaser.Scene {
     this.landmarks = [
       { x: stage.shrine, y: forest.floor, prompt: 'shrine', activate: () => {
         const current = useGame.getState()
-        const stored = current.updateRun({ ...current.run, shrine: true })
-        current.notify(stored ? 'saved' : 'saveFailed')
+        const stocked = refillAtShrine({ ...current.run, shrine: true })
+        const stored = current.updateRun(stocked)
+        current.notify(stored ? (stocked.arrows > current.run.arrows ? 'restocked' : 'saved') : 'saveFailed')
         shrine(true)
         useGame.setState({ health: 100, energy: 100 })
         if (!current.run.shrine && this.stageIndex === 0) useGame.setState({ dialogue: 'shrine' })
@@ -101,6 +115,20 @@ export class ForestScene extends Phaser.Scene {
     ]
     if (this.stageIndex === 0) this.landmarks.push({ x: forest.guide, y: forest.floor, prompt: 'guide',
       activate: () => useGame.setState({ dialogue: 'guide' }) })
+    for (const supply of stage.supplies) {
+      const chest = drawChest(this, supply.x, state.run.chests.includes(supply.id))
+      this.landmarks.push({ x: supply.x, y: forest.floor, prompt: 'chest',
+        available: () => !useGame.getState().run.chests.includes(supply.id),
+        activate: () => {
+          const current = useGame.getState()
+          const next = openSupply(current.run, supply.id)
+          if (next === current.run) { current.notify('fullQuiver'); return }
+          const stored = current.updateRun(next)
+          chest(true)
+          current.notify(stored ? 'restocked' : 'saveFailed')
+          chime('arrows')
+        } })
+    }
     for (const lamp of stage.lamps) {
       const light = altar(this, lamp.x, lamp.y)
       light(state.run.lamps.includes(lamp.id))
@@ -143,9 +171,15 @@ export class ForestScene extends Phaser.Scene {
     const state = useGame.getState()
     const { sprite } = this.player
     if (this.transitioning) return
-    if (state.paused || state.dialogue) { this.physics.world.pause(); sprite.anims.pause(); return }
-    this.physics.world.resume()
-    sprite.anims.resume()
+    if (state.paused || state.dialogue) {
+      if (state.dialogue) {
+        if (!this.physics.world.isPaused) this.combat.cancelBow()
+        this.player.cinematic(state.dialogue)
+      }
+      if (!this.physics.world.isPaused) this.physics.world.pause()
+      return
+    }
+    if (this.physics.world.isPaused) this.physics.world.resume()
     if (sprite.y > 317) {
       this.takeDamage(25)
       if (state.health > 25) {
@@ -159,7 +193,7 @@ export class ForestScene extends Phaser.Scene {
       if (state.energy < 100) useGame.setState({ energy: Math.min(100, state.energy + 10) })
     }
     const nearby = this.landmarks
-      .filter(mark => Math.abs(mark.x - sprite.x) < 36
+      .filter(mark => (mark.available?.() ?? true) && Math.abs(mark.x - sprite.x) < 36
         && Math.abs(mark.y - (sprite.y + archerFrame.feetBelowOrigin)) < 30)
       .sort((a, b) => Math.abs(a.x - sprite.x) - Math.abs(b.x - sprite.x))[0]
     const prompt = nearby?.prompt ?? null
