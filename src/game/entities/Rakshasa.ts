@@ -1,3 +1,5 @@
+import {modes} from '../systems/encounters'
+import {useGame} from '../../store/game'
 import Phaser from 'phaser'
 import { rakshasas } from '../config/rakshasas'
 import { forest } from '../levels/forest'
@@ -35,6 +37,10 @@ export class Rakshasa {
     const texture = 'rakshasa-' + spawn.kind
     this.shadow = scene.add.ellipse(this.x, forest.floor, this.stats.halfWidth * 2, 5, 0x151018, 0.55).setDepth(3)
     this.sprite = scene.add.sprite(this.x, this.feet, texture, 'idle').setOrigin(0.5, 1).setDepth(5)
+    if(spawn.kind==='forest'||spawn.kind==='armoured')this.sprite.setScale(1/3)
+    if(spawn.id==='giant')this.sprite.setScale(2.2)
+    if(spawn.id==='ravana')this.sprite.setScale(1.4)
+    if(spawn.id==='khara'||spawn.id==='dushana')this.sprite.setScale(1.25)
     if (spawn.kind === 'maya') {
       this.doubles = [-1, 1].map(() => scene.add.sprite(this.x, this.feet, texture, 'windup')
         .setOrigin(0.5, 1).setDepth(4).setTint(0xbd8fdf).setAlpha(0.26).setVisible(false))
@@ -77,7 +83,7 @@ export class Rakshasa {
       if (now < this.windupEnd) return
       this.windupEnd = 0
       this.strikeEnd = now + 170
-      this.readyAt = Math.max(now + this.stats.rest, this.strikeEnd)
+      this.readyAt = Math.max(now + this.stats.rest*modes[useGame.getState().settings.difficulty].recovery, this.strikeEnd)
       this.strike(playerX, playerFeet, attack)
       return
     }
@@ -106,6 +112,11 @@ export class Rakshasa {
     const facing = this.directionOfAttack
     const { color, damage, range } = this.stats
     const side = Math.sign(playerX - this.x)
+    if(this.spawn.id==='ravana'&&this.hp<=5){
+      attack.bolt(this.x+facing*20,forest.floor-14,facing*155,damage,0xff9342)
+      if(this.hp<=2)attack.bolt(this.x+facing*44,forest.floor-58,facing*155,damage,0xea94ff)
+      return
+    }
     if (kind === 'forest' || kind === 'armoured') {
       if (side === facing && Math.abs(playerX - this.x) <= range + 4 && Math.abs(playerFeet - forest.floor) < 25) {
         attack.damage(damage)
@@ -128,6 +139,15 @@ export class Rakshasa {
 
   render(art: Phaser.GameObjects.Graphics, now: number) {
     if (!this.alive && !this.sprite.visible) return
+    if(this.alive&&this.spawn.id==='ravana'){
+      const color=this.hp>5?0xffc65e:this.hp>2?0xfe723c:0xd585ff
+      for(let i=-4;i<=4;i++){
+        const x=this.x+i*17,y=this.feet-112+Math.abs(i)*7+Math.sin(now/260+i)*3
+        art.fillStyle(color,.35).fillCircle(x,y,12)
+        art.fillStyle(0x412538).fillCircle(x,y,8)
+        art.fillStyle(color).fillTriangle(x-8,y-5,x,y-21,x+8,y-5).fillRect(x-6,y-2,4,2).fillRect(x+2,y-2,4,2)
+      }
+    }
     this.shadow.setPosition(Math.round(this.x), forest.floor)
     if (!this.alive) {
       const progress = Math.min(1, (now - this.deathAt) / 360)

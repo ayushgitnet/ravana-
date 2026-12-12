@@ -1,0 +1,8 @@
+/* Registration and movement of painted planes in the opening sequence. */
+.pan{animation:drift 25s linear forwards}
+.march{animation:march 18s linear forwards}
+.recede{animation:appear 14s reverse forwards}
+.shade{animation:appear 3s alternate infinite}
+.still *{animation-play-state:paused!important}
+@keyframes drift{to{transform:translateX(-65px) scale(1.1)}}
+@keyframes march{from{transform:translateX(-85px)}to{transform:translateX(140px)}}

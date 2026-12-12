@@ -2,10 +2,10 @@ import Phaser from 'phaser'
 import { forest } from './forest'
 import { stages } from './stages'
 
-export function drawForest(scene: Phaser.Scene, stage: (typeof stages)[number]) {
+export function drawForest(scene: Phaser.Scene, stage: (typeof stages)[number],city=false) {
   const rng = new Phaser.Math.RandomDataGenerator(['dandakaranya'])
   scene.add.rectangle(0, 0, 576, 324, 0x142519).setOrigin(0).setScrollFactor(0)
-  scene.add.image(0, 0, 'forest').setOrigin(0).setDisplaySize(1360, 510)
+  scene.add.image(0, 0, city?'lanka':'forest').setOrigin(0).setDisplaySize(1360, 510)
     .setPosition(-40, -110).setScrollFactor(0.38, 0).setTint(stage.tint)
   const haze = scene.add.graphics().setScrollFactor(0)
   haze.fillGradientStyle(0x101a13, 0x101a13, 0x213718, 0x0d1a16, 0.35, 0.28, 0.01, 0.10)

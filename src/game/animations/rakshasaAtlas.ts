@@ -39,7 +39,8 @@ export function installRakshasaArt(scene: Phaser.Scene) {
       scale: action && kind === 'guardian' ? scale * 1.03 : scale,
       opacityCutoff: 132, ...change,
     })
-    makePixelAtlas(scene, 'rakshasa-' + kind, 112, 87, [
+    const density=kind==='forest'||kind==='armoured'?3:1
+    makePixelAtlas(scene, 'rakshasa-' + kind, 112*density, 87*density, [
       pose('idle', idle),
       pose('breath', idle, false, { heightScale: 0.975 }),
       pose('move0', idle, false, { widthScale: 1.045, heightScale: 0.97,
@@ -50,6 +51,6 @@ export function installRakshasaArt(scene: Phaser.Scene) {
       pose('strike', attack, true, { widthScale: 1.05, heightScale: 0.97 }),
       pose('recover', idle, false, { widthScale: 1.04, heightScale: 0.89 }),
       pose('defeat', idle, false, { widthScale: 1.02, heightScale: 0.80 }),
-    ])
+    ].map(p=>({...p,scale:p.scale*density,opacityCutoff:density===1?p.opacityCutoff:0})))
   }
 }

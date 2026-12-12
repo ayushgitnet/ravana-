@@ -8,14 +8,14 @@ export function GameCanvas() {
     let disposed = false
     let game: import('phaser').Game | undefined
     const parent = container.current!
-    Promise.all([import('phaser'), import('../game/scenes/ForestScene')]).then(([{ default: Phaser }, { ForestScene }]) => {
+    Promise.all([import('phaser'), import('../path/WorldScene')]).then(([{ default: Phaser }, { WorldScene }]) => {
       if (disposed) return
       game = new Phaser.Game({
-        type: Phaser.AUTO, parent, pixelArt: true, roundPixels: true,
+        type: Phaser.AUTO, parent, pixelArt: false, roundPixels: false, antialias:true,
         backgroundColor: '#182218',
         scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH, width: viewport.width, height: viewport.height },
         physics: { default: 'arcade', arcade: { gravity: { x: 0, y: viewport.gravity } } },
-        scene: ForestScene,
+        scene: WorldScene,
       })
       game.canvas?.setAttribute('aria-label', 'Dandakaranya playable game')
       game.events.once('ready', () => game?.canvas?.setAttribute('aria-label', 'Dandakaranya playable game'))

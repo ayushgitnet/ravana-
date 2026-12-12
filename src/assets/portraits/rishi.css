@@ -1,0 +1,5 @@
+.rishi{
+ position:absolute;bottom:0;left:1%;width:min(24vw,201px);height:min(32vw,270px);
+ background:url('../characters/cast.png') 31.6% 0/605% auto no-repeat;
+ transform:scaleX(-1);mask-image:linear-gradient(black 80%,transparent)
+}

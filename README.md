@@ -1,40 +1,40 @@
-# RAVANA — The Rise of Dharma
+# RAVANA — The Path of Dharma
 
-A single-player browser action-adventure inspired by the Ramayana. The Dandakaranya preview has three connected stages with combat, shrine checkpoints, lamp puzzles, and persistent progress. The larger story is outlined in [GAME_DESIGN.md](GAME_DESIGN.md).
+An original Ramayana-inspired adventure through Dandakaranya. Shri Ram is searching for Lakshman, who vanished in an illusion. Sita is safe at a nearby ashram. This playable forest story, its puzzles, dialogue, guardian and relics are fictional adaptations.
 
 ## Run locally
 
-Install Node.js 22.12 or later and use a terminal with npm registry access.
+Use Node.js 22.12 or later with npm.
 
 ```powershell
 npm.cmd install
-npm.cmd run dev
+npm.cmd run dev -- --host localhost --strictPort
 ```
 
-Open the local URL Vite prints. Use `npm.cmd test` for logic tests, `npm.cmd run build` for a type-checked static bundle, and `npm.cmd run preview` to preview the bundle.
+Open [the game](http://localhost:5173). Select **Begin Journey** to watch the one-minute opening. The music starts with your first gesture. **Continue Journey** uses this browser's latest safe landing. **Replay opening** returns to the title without writing a save.
 
-## Play
+## On the trail
 
-| Action | Default controls |
+Head east past the spotted deer to speak with Rishi Aruna. Ask how you can help to discover an optional mystery. West of the starting tree is Sita’s ashram. Hold jump to reach the high shelves. Every gate needs an interaction, and approaching one never ends your journey.
+
+| Action | Default |
 |---|---|
-| Move | A/D or left/right arrows |
-| Precision walk | Hold C while moving |
-| Jump | Space |
-| Dash | Left Shift |
-| Interact | E |
-| Shoot bow | J or left mouse button |
-| Divine healing | Q |
-| Defensive shield | F |
-| Pause | Escape |
+| Move, walk slowly | A / D or arrow keys, hold V to walk |
+| Jump, dash | Space, left Shift |
+| Talk, inspect, advance dialogue | E |
+| Dialogue choices | Click or use the number keys |
+| Journal, map, pouch | J, M, I |
+| Blessings | Q |
+| Light arrow, use herb | K, F |
+| Lakshman’s orders and conversation after rescue | C |
+| Pause, dismiss panel | Esc |
 
-Talk to Lakshman, rest at the shrine, and cross the river using the stone platforms. Light every lamp and defeat every Rakshasa in the stage, then interact with the gate to advance. Click to aim or face a direction and hold J. An arrow leaves the bow after the draw. Watch for armoured shields, Maya doubles, diving enemies, and the guardian's ground wave.
+Open Settings to reassign controls. The journal shows an optional hint and lets you track a side quest alongside the rescue. Light arrows point out nearby landmarks. Rest at the sacred tree to replenish your quiver, energy and health. No puzzle requires arrows. Assist restores energy, Wait leaves Lakshman in the current room, Follow recalls him, and Interact sends him to the second bell.
 
-Start with 15 arrows and carry up to 30. Defeated Rakshasas award arrows. A sacred supply chest grants up to 10, and each shrine can repeatedly top up an almost empty quiver to 8. Continue Journey preserves your arrow count. The Akshaya Tarkash reserve rule is implemented and will unlock when the Dushana chapter is added.
+The five optional stories begin with Aruna, Sita, Atri, the temple pages and a stone under the eastern tree. After the reunion the forest remains open. The story beyond this region is deferred.
 
-Green herbs restore health. The gold Sunfire pickup doubles arrow damage and increases the bow's fire rate for eight seconds. Divine healing uses 40 energy to recover 35 health, and the brief defensive shield uses 20 energy. Falls and defeat return Shri Ram to the shrine or stage start. Continue Journey restores the active stage, defeated enemies, lamp progress and XP from this browser. New Journey replaces the stored journey when it first records progress.
+## Check the build
 
-Settings offers English and Hindi, remappable controls, touch controls, music and effects volume, and three graphics presets. Graphics changes apply when the forest is entered again. Audio starts after user interaction.
+Run `npm.cmd test` for logic and mocked audio tests and `npm.cmd run build` for the production bundle. With the Vite server running and Chrome installed, use `npm.cmd run test:story` for browser regression checks or `npm.cmd run test:story -- --film` for the complete opening as well. Optional environment variables are GAME_URL and CHROME_PATH. The test uses a new browser context. Its later interactions reposition the player between landmarks, so the elapsed time is unsuitable for measuring game length.
 
-The original environment artwork and generated character pose sheets are under `src/assets`. The game builds pixel-aligned sprite atlases in `src/game/animations`. Shri Ram has individual movement and archery keyframes. Some turning, recovery and enemy locomotion frames are procedural variants of those illustrations. Music and effects use synthesised Web Audio. All dialogue is original to this adaptation.
-
-See [ARCHITECTURE.md](ARCHITECTURE.md) for module responsibilities and [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md) for subsequent phases.
+See [reconstruction notes](RECONSTRUCTION_PLAN.md), [art register](docs/PATH_ART.md) and [audio status](AUDIO_CREDITS.md). Earlier design and upgrade documents describe previous prototypes.

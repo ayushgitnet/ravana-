@@ -1,3 +1,4 @@
+import {moonTheme} from '../../assets/audio/moonTheme'
 import { useGame } from '../../store/game'
 
 let context: AudioContext | undefined
@@ -29,9 +30,10 @@ export function forestMusic() {
   if (ambience !== undefined) return
   let phrase = 0
   ambience = window.setInterval(() => {
-    const { mode, paused, settings } = useGame.getState()
-    if (!context || mode !== 'play' || paused || settings.music === 0) return
-    const notes = [220, 261.63, 293.66, 329.63, 392, 329.63, 293.66, 261.63]
+    const { mode, run, paused, passage, wheel, choice, dialogue, encounter, queue,settings:base } = useGame.getState()
+    const settings={music:base.music*(passage||queue.length||mode==='film'?.36:1)}
+    if (!context || (mode !== 'play' && mode!=='film' && mode!=='menu') || paused || wheel || choice || dialogue || settings.music === 0) return
+    const notes = mode==='menu'?moonTheme:run.stage===29&&mode==='play'?[146,220,293,349,329,220,196,164]:encounter?[164,220,196,164,246,220,196,146]:mode==='film'?[329,392,493,440,392,329,246,293]:[220, 261.63, 293.66, 329.63, 392, 329.63, 293.66, 261.63]
     const when = context.currentTime + 0.015
     tone(notes[phrase % notes.length], when, 1.3, settings.music * 0.07, 'triangle')
     if (phrase % 4 === 0) tone(110, when, 2.8, settings.music * 0.055)

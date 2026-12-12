@@ -1,3 +1,4 @@
+import {events,tell} from '../story'
 import Phaser from 'phaser'
 import { archerFrame, bowNock } from '../animations/archer'
 import { arrowRules } from '../config/arrows'
@@ -45,7 +46,7 @@ export class Combat {
     this.art = scene.add.graphics().setDepth(7)
     const aim = (pointer: Phaser.Input.Pointer) => {
       const state = useGame.getState()
-      if (pointer.leftButtonDown() && !pointer.wasTouch && !state.paused && !state.dialogue) {
+      if (pointer.leftButtonDown() && !pointer.wasTouch && !state.wheel && !state.paused && !state.dialogue) {
         this.pointerAim = scene.cameras.main.getWorldPoint(pointer.x, pointer.y)
       }
     }
@@ -66,7 +67,7 @@ export class Combat {
     this.pointerAim = null
   }
 
-  update(delta: number) {
+  update(delta: number, radiant=false) {
     const dt = Math.min(delta, 40)
     this.clock += dt
     const sprite = this.player.sprite
@@ -78,6 +79,7 @@ export class Combat {
       enemy.update(this.clock, dt, sprite.x, sprite.y + archerFrame.feetBelowOrigin, this.enemyAttack)
     }
     for (const shot of this.shots) {
+      if(radiant&&shot.hostile&&Math.abs(shot.x-sprite.x)<130)shot.on=false
       if (!shot.on) continue
       this.advanceShot(shot, dt)
       if (shot.on) this.drawShot(shot)
@@ -118,6 +120,7 @@ export class Combat {
     const attack = this.player.attack()
     const heal = this.player.heal()
     const shield = this.player.shield()
+    if(useGame.getState().wheel)return
     if (this.player.dashing && this.bow.drawing) this.cancelBow()
     if (shield && now >= this.shieldReady && state.energy >= 20) {
       this.cancelBow()
@@ -147,7 +150,7 @@ export class Combat {
   private drawBow() {
     const now = this.clock
     const state = useGame.getState()
-    if (!state.run.arrows) {
+    if (!this.player.hanuman&&!state.run.arrows) {
       if (now >= this.warningReady) {
         this.warningReady = now + 2200
         state.notify('noArrows')
@@ -171,12 +174,12 @@ export class Combat {
     const boosted = this.clock < this.boostEnd
     const y = sprite.y + archerFrame.feetBelowOrigin - bowNock.aboveFeet
     const speed = 360 / Math.hypot(1, this.pitch)
-    if (!state.run.arrows || !this.launch(sprite.x + facing * bowNock.forward, y, facing * speed,
-      this.pitch * speed, boosted ? 2 : 1, false, boosted ? 0xffd866 : 0xf5eac1)) {
+    if ((!state.run.arrows&&!this.player.hanuman) || !this.launch(sprite.x + facing * bowNock.forward, y, facing * speed,
+      this.pitch * speed, boosted ? 2 : 1, false, boosted||this.player.hanuman ? 0xffd866 : 0xf5eac1)) {
       this.player.cancelBow()
       return
     }
-    state.updateRun(spendArrow(state.run))
+    if(!this.player.hanuman)state.updateRun(spendArrow(state.run))
     this.player.releaseBow(facing)
     this.releaseEnd = this.clock + 105
     this.releaseDirection = facing
@@ -221,7 +224,7 @@ export class Combat {
         if (result === 'defeat') {
           const current = useGame.getState()
           current.updateRun(finishEnemy(current.run, hit.spawn.id, hit.stats.tier))
-          this.scene.cameras.main.shake(100, 0.0016)
+          if(!useGame.getState().settings.reduced)this.scene.cameras.main.shake(100, 0.0016)
         }
       }
     }
@@ -237,7 +240,7 @@ export class Combat {
   }
 
   private drawShot({ x, y, vx, vy, color, hostile }: Shot) {
-    if (hostile) {
+    if (hostile||this.player.hanuman) {
       this.art.fillStyle(color, 0.45).fillCircle(x, y, 6)
       this.art.fillStyle(color).fillCircle(x, y, 2)
       return
@@ -271,6 +274,7 @@ export class Combat {
         updateRun(addDiscovery(current.run, 'gifts', gift.id))
         if (heal) useGame.setState({ health: Math.min(100, current.health + 50) })
         else this.boostEnd = this.clock + 8000
+        if(heal)tell(events.herb)
         notify(heal ? 'healed' : 'boosted')
         chime(heal ? 'shrine' : 'lamp')
       }

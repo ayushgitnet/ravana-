@@ -78,7 +78,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
 .language { min-height: 32px; font-size: 11px; white-space: nowrap; }
 .play-screen { position: relative; min-height: 100svh; overflow: hidden; background: #0f1510; }
 .game-canvas { position: absolute; inset: 0; }
-.game-canvas canvas { image-rendering: pixelated; display: block; }
+.game-canvas canvas { image-rendering: auto; display: block; }
 .game-canvas [role="alert"] { position: absolute; top: 45%; width: 100%; text-align: center; }
 .hud { position: absolute; inset: 20px 24px auto; display: flex; align-items: flex-start; gap: 12px; pointer-events: none; }
 .hud > div { background: #131b14ed; border: 1px solid var(--line); padding: 11px 15px; min-width: min(210px, 41vw); box-shadow: 0 3px 20px #0004; }

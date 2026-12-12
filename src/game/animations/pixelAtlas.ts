@@ -46,7 +46,7 @@ export function makePixelAtlas(scene: Phaser.Scene, key: string, width: number, 
     ctx.drawImage(source, x, y, w, h, left, top, targetW, targetH)
     ctx.restore()
     const pixels = ctx.getImageData(0, 0, width, height)
-    for (let offset = 3; offset < pixels.data.length; offset += 4) {
+    if(pose.opacityCutoff)for (let offset = 3; offset < pixels.data.length; offset += 4) {
       pixels.data[offset] = pixels.data[offset] >= pose.opacityCutoff ? 255 : 0
     }
     if (pose.stride) {

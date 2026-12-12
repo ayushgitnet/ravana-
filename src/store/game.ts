@@ -6,6 +6,10 @@ export type Language = 'en' | 'hi'
 export type Settings = {
   language: Language
   graphics: 'low' | 'medium' | 'high'
+  difficulty:keyof typeof import('../game/systems/encounters').modes
+  reduced:boolean
+  voice:number
+  captions:boolean
   music: number
   effects: number
   touch: boolean
@@ -14,11 +18,11 @@ export type Settings = {
 export type Dialogue = 'guide' | 'shrine' | 'ending'
 export type Notice = 'lamp' | 'fall' | 'locked' | 'saved' | 'saveFailed' | 'healed' | 'boosted' | 'recover'
   | 'noArrows' | 'restocked' | 'fullQuiver' | 'guarded'
-export type Prompt = 'guide' | 'shrine' | 'light' | 'gate' | 'chest'
+export type Prompt = 'guide' | 'shrine' | 'light' | 'gate' | 'chest' | 'enterCave' | 'exitCave' | 'relic'
 
 const settingsKey = 'ravana.settings.v1'
 const defaults: Settings = {
-  language: 'en', graphics: 'medium', music: 0.32, effects: 0.55,
+  difficulty:'Yoddha',reduced:typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches,voice:.8,captions:true, language: 'en', graphics: 'medium', music: 0.32, effects: 0.55,
   touch: typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches,
   bindings: { ...defaultBindings },
 }
@@ -39,14 +43,23 @@ function readSettings(): Settings {
     return {
       language: raw?.language === 'hi' ? 'hi' : 'en',
       graphics: raw?.graphics === 'low' || raw?.graphics === 'high' ? raw.graphics : 'medium',
-      music: volume(raw?.music, defaults.music), effects: volume(raw?.effects, defaults.effects),
+      difficulty:raw?.difficulty==='Katha'||raw?.difficulty==='Mahaveer'?raw.difficulty:'Yoddha',reduced:raw?.reduced??defaults.reduced,voice:volume(raw?.voice,.8), captions:raw?.captions!==false, music: volume(raw?.music, defaults.music), effects: volume(raw?.effects, defaults.effects),
       touch: typeof raw?.touch === 'boolean' ? raw.touch : defaults.touch, bindings,
     }
   } catch { return defaults }
 }
 
 type GameState = {
-  mode: 'menu' | 'play' | 'complete'
+  inCave:boolean
+  activePower:number|null
+  passage:boolean
+  replaying:boolean
+  choice:boolean
+  encounter:boolean
+  wheel:boolean
+  cast:number|null
+  queue:import('../game/story').Line[]
+  mode: 'menu' | 'film' | 'play' | 'complete'
   run: Run
   saved: Run | null
   settings: Settings
@@ -65,15 +78,16 @@ type GameState = {
 }
 
 export const useGame = create<GameState>((set, get) => ({
-  mode: 'menu', run: newRun(), saved: loadRun(), settings: readSettings(),
+  inCave:false,activePower:null,passage:false,replaying:false,choice:false,encounter:false,wheel:false,cast:null,queue:[],mode: 'menu', run: newRun(), saved: loadRun(), settings: readSettings(),
   health: 100, energy: 100, boostSeconds: 0, paused: false, dialogue: null, prompt: null, notice: null,
   start: (resume = false) => {
     const saved = get().saved
     const run = resume && saved ? saved : newRun()
-    set({ run, health: 100, energy: 100, boostSeconds: 0, mode: run.completed ? 'complete' : 'play', paused: false, dialogue: null, notice: null, prompt: null })
+    set({ inCave:false,activePower:null,passage:false,replaying:false,choice:false,encounter:false,wheel:false,cast:null,queue:[],run, health: 100, energy: 100, boostSeconds: 0, mode: run.completed ? 'complete' : 'play', paused: false, dialogue: null, notice: null, prompt: null })
   },
-  menu: () => set({ mode: 'menu', paused: false, dialogue: null, notice: null, prompt: null }),
+  menu: () => set({ queue:[],mode: 'menu', paused: false, dialogue: null, notice: null, prompt: null }),
   updateRun: run => {
+    if(get().replaying){set({run});return true}
     const stored = saveRun(run)
     set(stored ? { run, saved: run } : { run })
     return stored

@@ -1,9 +1,11 @@
+import {search} from './search'
+import { routes } from './janasthana'
 import { forest } from './forest'
 import type { EnemyKind } from '../config/rakshasas'
 
 type EnemySpawn = { id: string; kind: EnemyKind; x: number; patrol: readonly [number, number] }
 type Gift = { id: string; kind: 'heal' | 'boost'; x: number; y: number }
-type Stage = {
+export type Stage = {
   ground: readonly (readonly [number, number])[]
   ledges: readonly (readonly [number, number, number])[]
   lamps: readonly { id: string; x: number; y: number }[]
@@ -54,4 +56,5 @@ export const stages: readonly Stage[] = [
     ],
     gifts: [{ id: 'herb', kind: 'heal', x: 960, y: 236 }, { id: 'sanctum-herb', kind: 'heal', x: 1500, y: 236 }, { id: 'sun', kind: 'boost', x: 1790, y: 236 }],
   },
+  ...routes,...search.map(book=>book.stage),
 ]

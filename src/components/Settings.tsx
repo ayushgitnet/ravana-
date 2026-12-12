@@ -33,6 +33,11 @@ export function Settings() {
     <label>{copy.graphics}<select value={preferences.graphics} onChange={e => change({ graphics: e.target.value as Preferences['graphics'] })}>
       <option value="low">{copy.low}</option><option value="medium">{copy.medium}</option><option value="high">{copy.high}</option>
     </select></label>
+    <label>Reduced motion · कम गति<input type="checkbox" checked={preferences.reduced} onChange={e=>change({reduced:e.target.checked})}/></label>
+    <label>Difficulty · कठिनाई<select value={preferences.difficulty} onChange={e=>change({difficulty:e.target.value as Preferences['difficulty']})}>
+    {['Katha','Yoddha','Mahaveer'].map(v=><option key={v}>{v}</option>)}</select></label>
+    <label>Narration · कथावाचन<input type="range" min="0" max="1" step=".05" value={preferences.voice} onChange={e => change({voice:Number(e.target.value)})}/></label>
+    <label>Subtitles · उपशीर्षक<input type="checkbox" checked={preferences.captions} onChange={e=>change({captions:e.target.checked})}/></label>
     <label>{copy.music}<input type="range" min="0" max="1" step=".01" value={preferences.music} onChange={e => change({ music: Number(e.target.value) })} /></label>
     <label>{copy.effects}<input type="range" min="0" max="1" step=".01" value={preferences.effects} onChange={e => change({ effects: Number(e.target.value) })} /></label>
     <label>{copy.touch}<input type="checkbox" checked={preferences.touch} onChange={e => change({ touch: e.target.checked })} /></label>

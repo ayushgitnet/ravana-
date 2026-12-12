@@ -23,7 +23,7 @@ describe('forest progression', () => {
     expect(experience(run)).toBe(120)
   })
 
-  it('banks XP, resets stage-local objectives, and finishes only after the guardian stage', () => {
+  it('banks XP, resets stage-local objectives, and finishes only after the last stage', () => {
     const first = { ...clearStage(newRun()), shrine: true }
     let run = advanceRun(first)
     expect(run).toEqual({ ...newRun(), stage: 1, bankedXp: 220 })
@@ -31,6 +31,15 @@ describe('forest progression', () => {
     expect(later.stage).toBe(2)
     expect(later.completed).toBe(false)
     run = advanceRun({ ...clearStage(later), shrine: true })
+    expect(run.stage).toBe(3)
+    expect(run.sight).toBe(true)
+    while(!run.completed){
+      const next=advanceRun(clearStage(run))
+      expect(next.stage>run.stage||next.completed).toBe(true)
+      run=next
+    }
+    expect(run.akshayaTarkash).toBe(true)
+    expect(run.stage).toBe(stages.length-1)
     expect(run.completed).toBe(true)
     expect(advanceRun(run)).toBe(run)
     expect(parseRun(JSON.stringify(run))).toEqual(run)

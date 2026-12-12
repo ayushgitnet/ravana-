@@ -5,6 +5,11 @@ export const saveKey = 'ravana.forest.v1'
 export type Run = {
   version: 3
   stage: number
+  hollow?:boolean
+  offering?:boolean
+  sight:boolean
+  recovered:boolean
+  accepted:boolean
   shrine: boolean
   lamps: string[]
   motes: string[]
@@ -18,7 +23,7 @@ export type Run = {
 }
 
 export const newRun = (): Run => ({
-  version: 3, stage: 0, shrine: false, lamps: [], motes: [], defeated: [], gifts: [], chests: [],
+  version: 3, sight:false,recovered:false,accepted:false, stage: 0, shrine: false, lamps: [], motes: [], defeated: [], gifts: [], chests: [],
   arrows: arrowRules.starting, akshayaTarkash: false, bankedXp: 0, completed: false,
 })
 export const gateReady = (run: Run) => {
@@ -61,8 +66,8 @@ export function openSupply(run: Run, id: string) {
 export function advanceRun(run: Run): Run {
   if (run.completed || !gateReady(run)) return run
   if (run.stage === stages.length - 1) return { ...run, completed: true }
-  return { ...newRun(), stage: run.stage + 1, bankedXp: experience(run) + 100,
-    arrows: run.arrows, akshayaTarkash: run.akshayaTarkash }
+  return { ...newRun(), stage: run.stage + 1,...(run.hollow?{hollow:true,offering:!!run.offering}:{}),sight:run.sight||run.stage>=2, bankedXp: experience(run) + 100,
+    arrows: run.arrows, akshayaTarkash: run.akshayaTarkash||run.stage===8 }
 }
 
 export function parseRun(json: string | null): Run | null {
@@ -70,8 +75,8 @@ export function parseRun(json: string | null): Run | null {
     const data = JSON.parse(json ?? 'null')
     if (![1, 2, 3].includes(data?.version) || !Array.isArray(data.lamps) || !Array.isArray(data.motes)) return null
     const stage = data.version === 1 ? 0 : data.stage
-    if (!Number.isInteger(stage) || stage < 0 || stage >= stages.length) return null
-    let run = { ...newRun(), stage, shrine: data.shrine === true,
+    if ((data.version===2&&stage>2)||!Number.isInteger(stage) || stage < 0 || stage >= stages.length) return null
+    let run = { ...newRun(), stage,sight:stage>=2&&data.sight===true,recovered:data.recovered===true, accepted:data.accepted===true, shrine: data.shrine === true,
       bankedXp: Number.isSafeInteger(data.bankedXp) && data.bankedXp >= 0 ? data.bankedXp : 0 }
     if (data.version === 3) {
       run = { ...run, akshayaTarkash: data.akshayaTarkash === true }
@@ -84,6 +89,10 @@ export function parseRun(json: string | null): Run | null {
     if (data.version === 1 && data.completed === true && run.lamps.length === stages[0].lamps.length) {
       return { ...newRun(), stage: 1, bankedXp: experience(run) + 100 }
     }
+    if(data.hollow===true){run.hollow=true;run.offering=data.offering===true}
+    if(stage>2)run.sight=true
+    if(stage>=9)run.akshayaTarkash=true
+    if(stage===2&&data.completed===true&&gateReady(run))return advanceRun(run)
     return { ...run, completed: stage === stages.length - 1 && data.completed === true && gateReady(run) }
   } catch {
     return null

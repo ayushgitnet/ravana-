@@ -1,5 +1,9 @@
 # Architecture
 
+Story Mode now enters through `src/path/App.tsx`. See [the active module map and save contract](RECONSTRUCTION_PLAN.md#current-build). The remaining notes describe the earlier implementation retained for reference.
+
+## Earlier prototype
+
 React owns menus, settings, dialogue, pause and HUD. A lazy-loaded Phaser 3 scene owns Arcade Physics, camera, collision, frame updates and rendering. Zustand exposes semantic state changes between them. Scenes keep velocity and animation state local to avoid React renders every frame.
 
 | Path | Responsibility |

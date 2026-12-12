@@ -1,3 +1,10 @@
+export const sanctuary = 2480
+export const terraces = [
+  [2615, 2725, 193],
+  [2770, 2870, 137],
+  [2910, 2990, 196],
+] as const
+
 export const forest = {
   width: 2240,
   floor: 254,

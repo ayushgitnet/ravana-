@@ -1,0 +1,477 @@
+.pathFilm,
+.veil {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  z-index: 8;
+  background: #060c0e;
+}
+.frame {
+  width: min(100vw, 177.777vh);
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  position: relative;
+}
+.frame.wide {
+  aspect-ratio: 3.2;
+}
+.shot {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  animation: reveal 11s linear both;
+}
+@keyframes reveal {
+  0% {
+    opacity: 0.55;
+    transform: scale(1.015);
+  }
+  7% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.12) translate(-2%, 1%);
+  }
+}
+.pathFilm:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(#10090377, transparent 22%, transparent 64%, #060a0def);
+}
+.pathFilm nav,
+.pathFilm p,
+.pathFilm h1 {
+  position: absolute;
+  z-index: 1;
+  text-shadow: 0 2px 6px black;
+  text-align: center;
+}
+.pathFilm p {
+  bottom: 6vh;
+  max-width: 79vw;
+  line-height: 1.55;
+  font-size: clamp(16px, 2vw, 31px);
+  text-wrap: balance;
+}
+.pathFilm nav {
+  top: 2vh;
+  right: 3vw;
+  display: flex;
+  gap: 2vw;
+  font-size: clamp(13px, 1.25vw, 22px);
+}
+.pathFilm h1 {
+  color: #ffe4a1;
+  font-size: 11vw;
+  letter-spacing: 0.06em;
+  animation: appear 2s both;
+}
+.pathFilm h1 small {
+  display: block;
+  font-size: 1.7vw;
+  letter-spacing: 0.45em;
+}
+.still :is(.shot, .moonlight i, .mist, .dialoguePanel, .portrait) {
+  animation: none;
+}
+.play-screen {
+  height: 100dvh;
+}
+.trailKeys,
+.regionLine,
+.pathTouch {
+  position: absolute;
+  bottom: 2vh;
+  width: 100%;
+  text-align: center;
+  color: #f0d298;
+  letter-spacing: 0.05em;
+  z-index: 2;
+  text-shadow: 0 2px 4px black;
+  font-size: clamp(11px, 1vw, 20px);
+}
+.regionLine {
+  bottom: 6.5%;
+  font-style: italic;
+  font-size: clamp(14px, 1.36vw, 24px);
+  color: ivory;
+  text-shadow:
+    0 2px 3px black,
+    0 1px 10px black;
+  animation: appear 1s both;
+}
+.pathTouch {
+  display: flex;
+  gap: 10px;
+  padding: 0 4vw;
+  touch-action: none;
+}
+.pathTouch button {
+  background: #02151cb8;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  width: 50px;
+  height: 50px;
+  font-size: 18px;
+}
+.pathTouch button:nth-child(3) {
+  margin-left: auto;
+}
+.play-screen .prompt {
+  bottom: 14%;
+  white-space: nowrap;
+  font-size: clamp(12px, 1.22vw, 22px);
+}
+.forestHud .quest {
+  max-width: 58%;
+  font-size: clamp(13px, 1.3vw, 22px);
+}
+.veil {
+  background: radial-gradient(ellipse, #02161569, #000508d6);
+  animation: appear 0.24s ease-out;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.parchment,
+.dialoguePanel {
+  padding: clamp(16px, 3.6vmin, 48px);
+  width: min(92vw, 760px);
+  max-height: 90dvh;
+  overflow: auto;
+  text-align: center;
+  font-size: clamp(15px, 1.35vw, 22px);
+  color: #ffeac6;
+  background: radial-gradient(ellipse at top, #213937f5, #071719fa 75%);
+  box-shadow:
+    0 20px 60px #000a,
+    0 0 0 5px #061010cf,
+    inset 0 0 0 5px #0d2020;
+  outline: 1px solid #b68e51;
+  outline-offset: -7px;
+  border: 1px solid #dab270;
+  scrollbar-color: #c69352 #11221e;
+}
+.veil h2 {
+  color: #f5cf8d;
+  font-size: 1.85em;
+  line-height: 1.2;
+  margin: 0 0 0.55em;
+  font-weight: 400;
+}
+.veil h2:before,
+.veil h2:after {
+  content: ' ✥ ';
+  font-size: 0.52em;
+  vertical-align: middle;
+}
+.veil h3 {
+  font-size: 1.3em;
+  color: #f0c47a;
+  margin: 0.35em 0;
+}
+.veil p {
+  margin: 0.55em 0;
+  color: #dfdac3;
+  text-wrap: balance;
+}
+.parchment article {
+  border-top: 1px solid var(--line);
+  text-align: left;
+  margin: 1em auto;
+  padding: 0.9em 1em 0;
+}
+.parchment small {
+  display: block;
+  color: #bfb698;
+  letter-spacing: 0.06em;
+}
+.parchment details {
+  color: #efba76;
+  cursor: pointer;
+}
+.veil button {
+  padding: 0.45em 0.85em;
+  color: #ffd495;
+  border-bottom: 1px solid #d9af6755;
+  margin: 0.22em;
+  transition: background 0.2s;
+}
+.veil button:hover:enabled,
+.veil button:focus-visible {
+  background: #ca96442b;
+  color: #fff4ab;
+}
+.parchment footer {
+  margin: 0.75em auto 0;
+  letter-spacing: 0.09em;
+}
+.parchment label {
+  display: flex;
+  justify-content: space-between;
+  max-width: 350px;
+  margin: 0.6em auto;
+  text-transform: capitalize;
+  accent-color: #d2a65e;
+}
+.parchment select {
+  background: #0a201e;
+}
+.sigils {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0.7em auto;
+  flex-wrap: wrap;
+}
+.sigils button {
+  font-size: 1.45em;
+  border: 1px solid var(--line);
+  border-radius: 100%;
+  min-width: 3em;
+  min-height: 3em;
+}
+.sigils button.shine {
+  color: #fff9c6;
+  opacity: 1;
+  box-shadow: 0 0 40px #ffa72b;
+  background: #96632d;
+}
+.beam {
+  width: min(48vh, 71vw);
+  margin: auto;
+  aspect-ratio: 100/90;
+  position: relative;
+  background: radial-gradient(#28606477, transparent 73%);
+}
+.beam button,
+.beam b {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  line-height: 1;
+  background: #133435;
+  border: 1px solid #b59b6f;
+  padding: 0.45em;
+  border-radius: 50%;
+}
+.beam b {
+  left: 94%;
+  top: 80%;
+}
+.pulse {
+  margin: 34px auto;
+  border: 1px solid #d0b679;
+  border-radius: 50%;
+  width: 80px;
+  height: 80px;
+  display: grid;
+  place-items: center;
+}
+.pulse span {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 2px solid #ffd696;
+  box-shadow: 0 0 10px gold;
+  animation: ringing 1.8s ease-in-out infinite alternate;
+}
+@keyframes ringing {
+  from {
+    transform: scale(0.2);
+  }
+  to {
+    transform: scale(1.6);
+  }
+}
+.mandala {
+  width: min(72vw, 55vh);
+  aspect-ratio: 1;
+  border-radius: 100%;
+  margin: 2em auto;
+  position: relative;
+  border: 1px solid var(--line);
+  background: radial-gradient(circle, #ffbb4530, transparent 68%);
+}
+.mandala button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 55%;
+  font-size: 0.92em;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.mandala strong {
+  font-size: 2em;
+  display: block;
+}
+.mandala button:first-child {
+  left: 50%;
+  top: 19%;
+}
+.mandala button:nth-child(2) {
+  left: 20%;
+  top: 68%;
+}
+.mandala button:nth-child(3) {
+  left: 80%;
+  top: 68%;
+}
+.chart {
+  width: 100%;
+  max-height: 42vh;
+  background: radial-gradient(#1c463e90, transparent);
+  margin: 0 auto;
+}
+.meeting {
+  position: absolute;
+  inset: 0;
+  background: #06161a url('../assets/path/reunion.png') center top/cover no-repeat;
+  animation:
+    appear 0.7s both,
+    embrace 12s both;
+}
+@keyframes embrace {
+  from {
+    transform: scale(1.075);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.still .meeting {
+  animation: none;
+}
+.meeting ~ .dialoguePanel .portrait {
+  display: none;
+}
+.meeting ~ .dialoguePanel {
+  text-align: center;
+  padding: 1.2em;
+  background: #051214bf;
+}
+.conversation {
+  background: linear-gradient(#010c174d, transparent 25%, #000b0fbd);
+  align-items: end;
+  padding-bottom: 5vh;
+}
+.dialoguePanel {
+  width: min(88vw, 1040px);
+  position: relative;
+  text-align: left;
+  padding-left: 23%;
+  padding-left: min(23vw, 276px);
+  overflow: visible;
+}
+.dialoguePanel h2 {
+  font-size: 1.35em;
+  margin: 0;
+}
+.dialoguePanel p {
+  animation: appear 0.38s both;
+  min-height: 2.8em;
+  font-size: 1.08em;
+  color: #fff1dd;
+}
+.dialoguePanel button {
+  font-size: 0.88em;
+  margin: 0;
+}
+.portrait {
+  position: absolute;
+  bottom: 1%;
+  left: 2%;
+  width: min(19vw, 220px);
+  height: min(28vw, 314px);
+  background-repeat: no-repeat;
+  mask-image: linear-gradient(black 76%, transparent);
+  animation: drift 3s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+.portrait:is(.atri, .anasuya, .teacher, .stone) {
+  background-image: url('../assets/path/elders.png');
+  background-size: 630% auto;
+}
+.portrait.atri {
+  background-position: 0 0;
+}
+.portrait.anasuya {
+  background-position: 19% 0;
+}
+.portrait.teacher {
+  background-size: 565% auto;
+  background-position: 38% 0;
+}
+.portrait.stone {
+  background-size: 590% auto;
+  background-position: right center;
+}
+.portrait.ram {
+  background-image: url('../assets/animations/idle.png');
+  background-size: 440% auto;
+  background-position: 1% 0;
+}
+.portrait.brother {
+  background-image: url('../assets/animations/lakshman.png');
+  background-size: 430% auto;
+  background-position: 98% 88%;
+}
+.portrait:is(.bird, .sita, .flower) {
+  background-image: url('../assets/path/beings.png');
+}
+.portrait.sita {
+  background-size: 570% auto;
+  background-position: 39.3% 0;
+}
+.portrait.bird,
+.portrait.flower {
+  background-size: 320% auto;
+  background-position: 0 100%;
+  mask-image: none;
+}
+.portrait.flower {
+  background-size: 420% auto;
+  background-position: 100% 50%;
+}
+@keyframes drift {
+  to {
+    bottom: 3%;
+  }
+}
+@media (max-width: 700px) {
+  .dialoguePanel {
+    max-height: 88dvh;
+    overflow: auto;
+    padding-left: 22vw;
+  }
+  .portrait {
+    bottom: 25%;
+  }
+  .trailKeys {
+    letter-spacing: 0;
+  }
+  .play-screen .prompt {
+    white-space: normal;
+    width: 90%;
+    padding: 4px;
+  }
+  .title-content {
+    width: 86vw;
+  }
+  .title-content h1 {
+    font-size: 17vw;
+  }
+  .title-content .subtitle {
+    font-size: 2.6vw;
+  }
+}

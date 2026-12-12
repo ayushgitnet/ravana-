@@ -1,0 +1,35 @@
+.homecoming{width:100%;max-height:32vh}
+.completion:has(.homecoming){max-height:98vh;overflow:auto}
+.completion:has(.homecoming) h1{font-size:clamp(24px,4vw,56px)}
+.chapters{text-align:left}
+.hud .mission{max-width:42%}
+.portrait{display:block;width:84px;margin:auto;animation:breathe 2s alternate infinite}
+@keyframes breathe{to{transform:translateY(-4px)}}
+.wheel{position:absolute;inset:0;display:grid;place-items:center;z-index:50;background:#0b0c12b5;color:#ffdc97}
+.wheel>div{position:relative;width:min(88vmin,515px);aspect-ratio:1;border-radius:50%;border:1px solid #edba68;background:repeating-conic-gradient(from 22.5deg,#cd943777 0deg .4deg,transparent .5deg 45deg),radial-gradient(#562728,#180e19)}
+.wheel button{background:#321f20;border:1px solid #dbad63;color:inherit;padding:.5em}
+.wheel>div>button{position:absolute;transform:translate(-50%,-50%);width:17%;aspect-ratio:1;border-radius:50%;font-size:min(5vmin,30px);padding:0}
+.wheel small{font-size:12px}
+.wheel button[aria-disabled=true]{opacity:.45}
+.wheel button:hover,.wheel button:focus{background:#9b522e}
+.wheel article{position:absolute;inset:22%;border-radius:50%;display:grid;place-content:center;text-align:center;padding:7%;background:#210f15;font-size:min(3.2vmin,16px);border:1px solid #b37746}
+.wheel article p{margin:.4em 0}
+.modal details{margin:12px 0;cursor:pointer;line-height:1.6}
+.modal details button{white-space:normal;height:auto}
+.verse,.film nav{position:absolute;left:50%;transform:translateX(-50%);z-index:12;text-align:center;color:#ffe8bb;background:#170f19ed;padding:.6em 1em;border-block:1px solid #b48147;font:clamp(14px,1.4vw,23px)/1.45 Georgia,serif}
+.play-screen:has(>.verse)>.controls{visibility:hidden}
+.play-screen>.verse{bottom:1%;width:min(90%,820px);font-size:clamp(13px,1.25vw,19px);padding:.4em .75em}
+.play-screen:has(.touch)>.verse{bottom:16%;width:56%}
+.play-screen:has(>.verse)>.prompt{bottom:max(14%,72px)}
+@media(max-height:520px){.play-screen>.verse{line-height:1.2}.play-screen:has(.touch)>.verse{bottom:1%;width:48%}}
+.verse{bottom:15%;width:min(64%,800px);pointer-events:none;animation:appear .65s}
+.film{position:fixed;inset:0;background:#120b14;z-index:20}
+.film svg{width:100%;height:100%;display:block}
+.film nav{top:2%;width:max-content;max-width:100%;font:14px system-ui}
+.film button{padding:.4em .8em;color:#ffde99;background:none;border:none}
+.film button:hover{color:white;background:#793e28}
+.film .verse{bottom:3%;font-size:clamp(16px,1.85vw,32px)}
+.film progress{position:absolute;bottom:0;width:100%;height:4px;accent-color:#e6ae58;left:0}
+
+@keyframes appear{from{opacity:0}to{opacity:1}}
+
