@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { manifest } from './voices/catalog'
+import { useEffect, useRef, useState } from 'react'
 import { Lotus } from '../components/ForestUI'
 import { GameCanvas } from '../hooks/GameCanvas'
 import { path, has, start, panel, readJourney } from './state'
@@ -8,7 +9,7 @@ import { world } from './world'
 import { available, objective, storyGoal } from './quests'
 import { Film, Atmosphere } from './Film'
 import { Panels, begin } from './Panels'
-import { awaken, score, speak, hush } from './sound'
+import { awaken, score, voices, hush } from './sound'
 import { touch } from '../game/systems/input'
 import forest from '../assets/backgrounds/forest.png'
 function Title() {
@@ -61,23 +62,33 @@ function Title() {
   )
 }
 function Hud() {
-  const { s, focus, notice, failed, panel: overlay } = path()
+  const { s, cue, focus, notice, failed, panel: overlay } = path()
   const goal = storyGoal(s),
     side = available(s).find((q) => q.id === s.tracked),
     other = side && objective(side, s)
   const settings = useGame((v) => v.settings)
-  const [intro, set] = useState(true)
+  const [caption, setCaption] = useState('')
+  const previousRoom = useRef('')
   keys()
   useEffect(() => {
-    set(true)
-    const id = setTimeout(() => set(false), 6200)
-    return () => clearTimeout(id)
-  }, [s.room])
-  useEffect(() => {
-    if (!intro || overlay) return
-    speak(world[s.room].description)
-    return hush
-  }, [intro, s.room, overlay])
+    setCaption('')
+    const entered = previousRoom.current !== s.room
+    previousRoom.current = s.room
+    if (overlay) return
+    const line = entered ? manifest['room_' + s.room] : cue
+    if (!line) return
+    let timer: number
+    setCaption(line.beats[0].subtitle)
+    // Let scenery, item chimes and the reunion speak for themselves.
+    const silent = entered || line.speakerId === 'quest_narrator'
+    const onEnd = (heard: boolean) => {
+      if (!heard) setCaption(line.subtitle)
+      timer = window.setTimeout(() => setCaption(''), heard ? 350 : Math.max(3000,line.subtitle.length * 70))
+    }
+    if (silent || (line.speakerId === 'puzzle_narrator' && !settings.puzzleHints)) onEnd(false)
+    else voices.play({ line, priority: 1, onEnd, onBeat:i => setCaption(line.beats[i].subtitle) })
+    return () => { clearTimeout(timer); hush() }
+  }, [s.room, overlay, cue])
   if (overlay) return null
   return (
     <>
@@ -114,7 +125,7 @@ function Hud() {
       {failed || notice ? (
         <div className="notice">{failed ? 'Storage unavailable · progress is temporary' : notice}</div>
       ) : null}
-      {intro && settings.captions && <p className="regionLine">{world[s.room].description}</p>}
+      {caption && settings.captions && <p className="regionLine">{caption}</p>}
       {!settings.touch && (
         <div className="trailKeys">
           {!has(s, 'guide')

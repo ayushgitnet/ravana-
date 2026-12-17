@@ -1,3 +1,4 @@
+import { lines } from './voices/catalog'
 import Phaser from 'phaser'
 import { Player } from '../game/entities/Player'
 import { CompanionController } from '../game/systems/exploration'
@@ -367,6 +368,10 @@ export class WorldScene extends Phaser.Scene {
     const p = this.hero.sprite,
       site = nearest(this.room, p.x, p.y + 19, (i) => visible(s, i))
     if ((site?.title ?? '') !== path.getState().focus) path.setState({ focus: site?.title ?? '' })
+    if (site?.id === 'dial' && !has(s,'dial') && !has(s,'dialClue') && useGame.getState().settings.puzzleHints) {
+      save({},'dialClue')
+      path.setState({ cue: lines.dial_clue })
+    }
     if (this.hero.interact() && site) {
       this.checkpoint()
       this.hero.gesture(

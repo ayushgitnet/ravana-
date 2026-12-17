@@ -1,3 +1,4 @@
+import type { Line } from './voices/catalog'
 import { create } from 'zustand'
 import { world, roomIds, type Room } from './world'
 import { useGame } from '../store/game'
@@ -131,16 +132,13 @@ export type Panel =
   | 'herb'
   | 'atri'
   | 'bond'
-export type Speaker =
-  'Ram' | 'Rishi Aruna' | 'Lakshman' | 'Sita' | 'Mayuraksha' | 'Atri' | 'Anasuya' | 'Vishwamitra' | 'Inscription'
-export type Line = [Speaker, string, string?]
 export type Talk = { lines: Line[]; end?: () => void; choices?: [string, () => void][] }
 type Session = {
   s: Journey
   mode: 'title' | 'film' | 'play'
   panel: Panel | null
   focus: string
-  caption: string
+  cue: Line | null
   notice: string
   talk: Talk | null
   herb: string
@@ -152,7 +150,7 @@ export const path = create<Session>(() => ({
   mode: 'title',
   panel: null,
   focus: '',
-  caption: '',
+  cue: null,
   notice: '',
   talk: null,
   herb: '',
@@ -173,14 +171,14 @@ export function save(patch: Partial<Journey> = {}, ...flags: string[]) {
 }
 export function start(resume = false) {
   const s = resume ? (readJourney() ?? fresh()) : fresh()
-  path.setState({ s, mode: 'play', focus: '', notice: '', caption: '', talk: null, replay: false })
+  path.setState({ s, mode: 'play', focus: '', notice: '', cue: null, talk: null, replay: false })
   useGame.setState({ mode: 'play', health: s.health, energy: s.energy, paused: false })
   save()
   panel(null)
 }
 export function panel(p: Panel | null) {
   useGame.setState({ paused: !!p })
-  path.setState({ panel: p })
+  path.setState({ panel: p, cue: null })
 }
 let timer: number
 export function toast(notice: string) {

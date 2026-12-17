@@ -109,21 +109,21 @@ try {
         changes = []
       let last = ''
       while (document.querySelector('.pathFilm')) {
-        const t = document.querySelector('.pathFilm p')?.textContent
+        const t = document.querySelector('.pathFilm p')?.dataset.id
         if (t !== last) {
           last = t
-          changes.push([shots.findIndex((x) => x[1] === t), (performance.now() - start) / 1000])
+          changes.push([shots.findIndex((x) => x[2].id === t), (performance.now() - start) / 1000])
         }
         await new Promise((r) => setTimeout(r, 80))
       }
       return [changes, (performance.now() - start) / 1000]
     })
     console.log(times, length)
-    assert.equal(times.length, 7)
+    assert.equal(times.length, 12)
     assert.ok(Math.abs(length - 60) < 1)
     times.forEach(([index, t], i) => {
       assert.equal(index, i)
-      assert.ok(Math.abs(t - [0, 8, 17, 27, 37, 46, 54][i]) < 1)
+      assert.ok(Math.abs(t - [0, 8, 17, 20, 24, 27, 33, 37, 40.5, 43.5, 46, 54][i]) < 1)
     })
   } else await button('Skip')
   await room('grove')

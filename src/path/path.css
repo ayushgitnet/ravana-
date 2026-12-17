@@ -475,3 +475,52 @@
     font-size: 2.6vw;
   }
 }
+
+.pathFilm p strong {
+  display: block;
+  color: #ffdc91;
+  font-size: .8em;
+  letter-spacing: .08em;
+}
+
+/* The film's existing royal court and exile plates supply the speaker portraits. */
+.pathFilm p strong::before {
+  content: '';
+  display: inline-block;
+  width: clamp(36px, 5vw, 72px);
+  aspect-ratio: 1;
+  vertical-align: middle;
+  margin: 0 .7em .3em 0;
+  border: 1px solid #e8bf74;
+  border-radius: 50%;
+  background: url('../assets/path/exile.png') 54% 0 / 910% auto;
+  box-shadow: 0 3px 14px #000b;
+}
+.pathFilm [data-speaker=sita] strong::before { background-position: 34% 2%; }
+.pathFilm [data-speaker=lakshman] strong::before { background-position: 21% 0; }
+.pathFilm [data-speaker=dasharath] strong::before { background-position: 76% 0; }
+.pathFilm [data-speaker=kaikeyi] strong::before {
+  background: url('../assets/path/court.png') 66% 64% / 830% auto;
+}
+
+/* Single restrained pose change, driven by actual voice onset and release. */
+.dialoguePanel .portrait, .pathFilm p strong::before {
+  transition: translate .36s ease-out, rotate .42s ease-out, filter .3s;
+  transform-origin: 50% 82%;
+}
+.dialoguePanel .portrait { animation: none; }
+.dialoguePanel[data-speaking=true] .portrait:not(.stone),
+.pathFilm [data-speaking=true] strong::before {
+  translate: 0 -1.3%;
+  rotate: .85deg;
+  filter: brightness(1.08);
+}
+.dialoguePanel[data-speaking=true]:is([data-emotion=concerned],[data-emotion=sorrowful]) .portrait {
+  translate: 0 .6%;
+  rotate: -1.1deg;
+}
+.still :is(.dialoguePanel .portrait, .pathFilm p strong), .still .pathFilm p strong::before {
+  translate: none !important;
+  rotate: none !important;
+  transition: none;
+}

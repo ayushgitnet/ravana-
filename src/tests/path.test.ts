@@ -9,9 +9,9 @@ import { sequence, visible } from '../path/director'
 
 describe('The Path of Dharma', () => {
   it('uses exact cut times with bilingual narration data', () => {
-    expect(shots.map((s) => s[0])).toEqual([0, 8, 17, 27, 37, 46, 54])
-    for (const [, subtitle, voice] of shots) {
-      expect(subtitle.length).toBeGreaterThan(35)
+    expect(shots.filter((s,i) => s[1] !== shots[i-1]?.[1]).map(s => s[0])).toEqual([0, 8, 17, 27, 37, 46, 54])
+    for (const [, , { subtitle, spokenText: voice }] of shots) {
+      expect(subtitle.length).toBeGreaterThan(25)
       expect(voice).toMatch(/[अ-ह]/)
     }
   })

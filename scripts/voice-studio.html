@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAVANA · Voice Studio</title>
+<style>
+:root{color-scheme:dark;--gold:#f5c782;--ink:#fff1d6;--line:#384345}
+*{box-sizing:border-box}
+body{background:radial-gradient(ellipse at top left,#19393a,transparent 55%),#0b1216;color:var(--ink);font:16px/1.55 system-ui;margin:0}
+main{max-width:1120px;margin:auto;padding:5vh 4vw}
+header,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:20px}
+h1,h2,blockquote{font-family:Georgia,serif;font-weight:400;margin:0}
+h1{font-size:clamp(30px,4vw,50px)}
+small,label{color:var(--gold);letter-spacing:.09em;font-size:.76rem;text-transform:uppercase}
+aside,article{border:1px solid var(--line);border-radius:14px;background:#101c20d9;padding:22px;min-width:0}
+section{display:grid;grid-template-columns:290px 1fr;gap:20px;margin:24px 0}
+select,button{font:inherit;padding:.55em .76em;border-radius:8px;color:inherit;background:#203236;border:1px solid #485957;cursor:pointer}
+select{width:100%;margin:6px 0 18px;text-overflow:ellipsis}
+button:disabled{opacity:.45;cursor:default}
+button:enabled:hover{border-color:var(--gold)}
+button.primary{background:var(--gold);color:#221501}
+blockquote{font-size:clamp(21px,2.5vw,30px);line-height:1.55;margin-top:16px}
+p,output{color:#bcceca;margin:8px 0 14px;overflow-wrap:anywhere}
+audio{width:100%;margin:10px 0}
+#info{border-left:2px solid var(--gold);padding-left:14px}
+#status{display:block;color:var(--gold)}
+input{accent-color:var(--gold)}
+@media(max-width:760px){section{grid-template-columns:1fr}main{padding:18px}}
+</style>
+<main>
+<header><div><small>Ravana · Development only</small><h1>Voice Studio</h1></div><output id="progress"></output></header>
+<section>
+<aside>
+<label for="scope">Session</label>
+<select id="scope"><option value="demo">V7 demonstration</option><option value="all">All recordings</option><option value="missing">Missing or awaiting replacement</option></select>
+<label for="speaker">Character</label><select id="speaker"></select>
+<label for="line">Dialogue</label><select id="line"></select>
+<div class="row"><button id="prev">Previous</button><button id="next">Next</button></div>
+<hr style="margin:24px 0;border:1px solid var(--line)">
+<small>Character voice</small><p id="cast"></p>
+<div class="row"><button data-action="cast">Approve voice</button><button data-action="recast">Recast</button></div>
+</aside>
+<article>
+<small id="context"></small>
+<blockquote lang="hi" id="hindi"></blockquote>
+<p id="roman"></p>
+<p id="info"></p>
+<label for="file">Compare takes</label><select id="file"></select>
+<div id="details"></div>
+<audio id="player" controls preload="metadata"></audio>
+<div class="row"><button class="primary" id="play">Play take</button><button id="scene">Play scene</button>
+<label for="volume">Volume</label><input id="volume" type="range" min="0" max="1" value=".85" step=".01"></div>
+<p id="caption" aria-live="polite"></p>
+<div class="row">
+<button data-action="approved">Approve take</button>
+<button data-action="rejected">Reject</button>
+<button data-action="pending">Reset review</button>
+<button data-action="regenerate">New local take</button>
+</div>
+<output id="status" aria-live="polite"></output>
+</article></section>
+<p>AI-generated Hindi demo · Compare the earlier Kokoro script using the take selector. A casting decision records your preference for future sessions. It does not generate campaign audio. Playback here is dry, without the game mix.</p>
+</main>
+<script type="module">
+const $=id=>document.getElementById(id)
+const player=$('player')
+let library,rows,current,take,queue=[],timer,busy=false
+const set=(id,text)=>$(id).textContent=text
+function options(id,items,value){
+  $(id).replaceChildren(...items.map(([key,label])=>new Option(label,key)))
+  if(items.some(([key])=>key===value))$(id).value=value
+}
+function stop(){clearTimeout(timer);queue=[];player.pause();player.onended=null;set('caption','')}
+async function load(id,file){
+  library=await (await fetch('/library')).json()
+  const demo=library.lines.filter(r=>r.demo)
+  set('progress',demo.filter(r=>r.takes.some(t=>t.review==='approved')).length+' / '+demo.length+' approved · '+library.lines.filter(r=>r.missing).length+' missing')
+  filter(id,file)
+}
+function filter(id,file){
+  stop()
+  rows=library.lines.filter(l=>$('scope').value==='all'||($('scope').value==='demo'?l.demo:l.missing))
+  options('speaker',[['','All characters'],...new Map(rows.map(r=>[r.speaker,r.name]))],$('speaker').value)
+  bySpeaker(id,file)
+}
+function bySpeaker(id,file){
+  stop()
+  const list=rows.filter(r=>!$('speaker').value||r.speaker===$('speaker').value)
+  options('line',list.map(r=>[r.id,r.id.replaceAll('_',' ')]),id)
+  current=list.find(r=>r.id===$('line').value)
+  document.querySelector('article').hidden=!current
+  $('cast').parentElement.querySelectorAll('button').forEach(b=>b.disabled=!current)
+  if(!current){set('cast','No matching lines');return}
+  choose(current,file)
+}
+function choose(row,file){
+  current=row
+  $('line').value=row.id
+  set('cast',row.name+' · '+(row.voice? row.voice+' · '+row.casting:'Legacy'))
+  options('file',row.takes.map(t=>[t.file,(t.file===row.current?'In game · ':'')+t.source+' · '+t.voice+' · '+t.review+' · '+t.file.split('/').pop()]),file||row.current)
+  preview()
+}
+function preview(){
+  take=current.takes.find(t=>t.file===$('file').value)
+  const s=take.script, beats=s.beats
+  set('context',current.name+' / '+s.context)
+  set('hindi',beats.map(b=>b.spokenText).join(' '))
+  set('roman',beats.map(b=>b.subtitle).join(' '))
+  set('info',s.emotion+' · '+s.intensity+'/5 · '+s.style+(s.emphasis?' · Emphasize '+s.emphasis:'')+
+    ' · Pauses '+beats.map(b=>b.pauseMs).filter(Boolean).concat(s.gapMs).join(' / ')+' ms')
+  set('details',take.available?'Recorded · '+(take.durationMs?(take.durationMs/1000).toFixed(2)+' s · '+take.lufs+' LUFS · '+take.peakDb+' dBFS':'Kokoro archive'):'Missing · Browser fallback only if enabled')
+  if(take.available)player.src='/take?file='+encodeURIComponent(take.file)
+  else player.removeAttribute('src')
+  $('play').disabled=!take.available
+  $('scene').disabled=!current.demo
+  for(const b of document.querySelectorAll('[data-action]')){
+    const action=b.dataset.action
+    b.disabled=busy||!current.demo||(action==='regenerate'?!library.canRender:
+      ['cast','recast'].includes(action)?false:take.review==='legacy'||!take.available)
+  }
+}
+player.volume=.85
+player.ontimeupdate=()=>{
+  if(!take)return
+  const index=(take.starts||[0]).filter(t=>t<=player.currentTime*1000).length-1
+  set('caption',take.script.beats[Math.max(0,index)].subtitle)
+}
+$('volume').oninput=e=>player.volume=+e.target.value
+$('scope').onchange=()=>filter()
+$('speaker').onchange=()=>bySpeaker()
+$('line').onchange=()=>bySpeaker($('line').value)
+$('file').onchange=()=>{stop();preview()}
+for(const [id,delta] of [['prev',-1],['next',1]])$(id).onclick=()=>{
+  const s=$('line');s.selectedIndex=(s.selectedIndex+delta+s.length)%s.length;s.onchange()
+}
+$('play').onclick=()=>{stop();player.currentTime=0;player.play()}
+$('scene').onclick=()=>{
+  stop()
+  $('scope').value='demo';$('speaker').value=''
+  const scene=current.script.context
+  filter(current.id)
+  queue=rows.filter(r=>r.script.context===scene)
+  function play(){
+    if(!queue.length)return
+    choose(queue.shift())
+    player.onended=()=>{timer=setTimeout(play,take.script.gapMs)}
+    player.play()
+  }
+  play()
+}
+for(const b of document.querySelectorAll('[data-action]'))b.onclick=async()=>{
+  stop()
+  const action=b.dataset.action,id=current.id,file=take.file
+  busy=true;preview()
+  set('status',action==='regenerate'?'Rendering on this computer…':'Saving…')
+  try{
+    const res=await fetch('/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,id,file})})
+    if(!res.ok)throw Error(await res.json())
+    await load(id,action==='regenerate'?undefined:file)
+    if(action==='regenerate'){ $('file').selectedIndex=0;preview() }
+    set('status',action==='regenerate'?'New take ready for review.':'Review saved.')
+  }catch(e){set('status',e.message)}
+  finally{busy=false;if(current)preview()}
+}
+await load()
+</script>
+</html>

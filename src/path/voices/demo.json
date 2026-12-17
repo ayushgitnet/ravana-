@@ -1,0 +1,674 @@
+{
+  "cast": {
+    "narrator": "M2",
+    "dasharath": "M5",
+    "kaikeyi": "F3",
+    "rama": "M4",
+    "lakshman": "M1",
+    "forest_sage": "M3",
+    "puzzle_narrator": "F2",
+    "sita": "F1"
+  },
+  "lines": {
+    "film_court": {
+      "speakerId": "narrator",
+      "context": "Ayodhya · Before the coronation",
+      "emotion": "reflective",
+      "intensity": 2,
+      "style": "Open slowly, as if recalling a place you knew",
+      "emphasis": "अयोध्या",
+      "gapMs": 740,
+      "beats": [
+        {
+          "subtitle": "Ayodhya…",
+          "spokenText": "अयोध्या।",
+          "pace": 0.9,
+          "pauseMs": 420
+        },
+        {
+          "subtitle": "Saryu ke kinaare basi thi yeh nagari.",
+          "spokenText": "सरयू के किनारे बसी थी ये नगरी।",
+          "pace": 0.95,
+          "pauseMs": 290
+        },
+        {
+          "subtitle": "Yahin raaj karte the Maharaj Dasharath.",
+          "spokenText": "यहीं राज करते थे महाराज दशरथ।",
+          "pace": 0.97,
+          "pauseMs": 0
+        }
+      ]
+    },
+    "film_sons": {
+      "speakerId": "narrator",
+      "context": "Ayodhya · Before the coronation",
+      "emotion": "joyful",
+      "intensity": 2,
+      "style": "Warm family introduction, let the names land",
+      "emphasis": "राम",
+      "gapMs": 610,
+      "beats": [
+        {
+          "subtitle": "Unke chaar bete the. Ram, Bharat, Lakshman aur Shatrughna.",
+          "spokenText": "उनके चार बेटे थे। राम, भरत, लक्ष्मण और शत्रुघ्न।",
+          "pace": 0.98,
+          "pauseMs": 320
+        },
+        {
+          "subtitle": "Ram par toh poori Ayodhya jaan chhidakti thi.",
+          "spokenText": "राम पर तो पूरी अयोध्या जान छिड़कती थी।",
+          "pace": 0.96,
+          "pauseMs": 0
+        }
+      ]
+    },
+    "film_manthara": {
+      "speakerId": "narrator",
+      "context": "Ayodhya · Before the coronation",
+      "emotion": "concerned",
+      "intensity": 2,
+      "style": "Draw closer as the court falls quiet",
+      "emphasis": "मंथरा",
+      "gapMs": 630,
+      "beats": [
+        {
+          "subtitle": "Usi raat, Manthara ne Kaikeyi ko do vachan yaad dilaaye.",
+          "spokenText": "उसी रात, मंथरा ने कैकेयी को दो वचन याद दिलाए।",
+          "pace": 0.96,
+          "pauseMs": 0
+        }
+      ]
+    },
+    "film_vows": {
+      "speakerId": "kaikeyi",
+      "context": "The two promises · A private audience",
+      "emotion": "determined",
+      "intensity": 3,
+      "style": "Address him gently, then hold your ground",
+      "emphasis": "दो वचन",
+      "gapMs": 480,
+      "beats": [
+        {
+          "subtitle": "Maharaj, aapne mujhe do vachan diye the.",
+          "spokenText": "महाराज, आपने मुझे दो वचन दिए थे।",
+          "pace": 0.96,
+          "pauseMs": 330
+        },
+        {
+          "subtitle": "Aaj unhe poora karne ka samay aa gaya hai.",
+          "spokenText": "आज उन्हें पूरा करने का समय आ गया है।",
+          "pace": 1,
+          "pauseMs": 0
+        }
+      ]
+    },
+    "film_king": {
+      "speakerId": "dasharath",
+      "context": "The two promises · A private audience",
+      "emotion": "concerned",
+      "intensity": 2,
+      "style": "An intimate question before the shock",
+      "emphasis": "कैकेयी",
+      "gapMs": 380,
+      "beats": [
+        {
+          "subtitle": "Kaho, Kaikeyi. Kya chahti ho tum?",
+          "spokenText": "कहो, कैकेयी। क्या चाहती हो तुम?",
+          "pace": 0.99,
+          "pauseMs": 0
+        }
+      ]
+    },
+    "film_exile": {
+      "speakerId": "kaikeyi",
+      "context": "The two promises · A private audience",
+      "emotion": "authoritative",
+      "intensity": 4,
+      "style": "First request firm, harder to say the second",
+      "emphasis": "चौदह बरस",
+      "gapMs": 760,
+      "beats": [
+        {
+          "subtitle": "Rajtilak Bharat ka ho.",
+          "spokenText": "राजतिलक भरत का हो।",
+          "pace": 0.99,
+          "pauseMs": 570
+        },
+        {
+          "subtitle": "Aur Ram… chaudah baras ke liye van jaayen.",
+          "spokenText": "और राम, चौदह बरस के लिए वन जाएँ।",
+          "pace": 0.93,
+          "pauseMs": 0
+        }
+      ]
+    },
+    "film_grief": {
+      "speakerId": "dasharath",
+      "context": "The two promises · A private audience",
+      "emotion": "sorrowful",
+      "intensity": 5,
+      "style": "Disbelief first, then the king loses his composure",
+      "emphasis": "राम",
+      "gapMs": 1080,
+      "beats": [
+        {
+          "subtitle": "Ram ko van bhej doon?",
+          "spokenText": "राम को वन भेज दूँ?",
+          "pace": 0.93,
+          "pauseMs": 560
+        },
+        {
+          "subtitle": "Kaikeyi, yeh kya maang liya tumne?",
+          "spokenText": "कैकेयी, ये क्या माँग लिया तुमने?",
+          "pace": 0.9,
+          "pauseMs": 0
+        }
+      ]
+    },
+    "film_duty": {
+      "speakerId": "rama",
+      "context": "Farewell · Family gathers around the king",
+      "emotion": "reassuring",
+      "intensity": 3,
+      "style": "Comfort the father before accepting the duty",
+      "emphasis": "वचन",
+      "gapMs": 490,
+      "beats": [
+        {
+          "subtitle": "Pitashri, aap chinta mat kijiye.",
+          "spokenText": "पिताश्री, आप चिंता मत कीजिए।",
+          "pace": 0.97,
+          "pauseMs": 250
+        },
+        {
+          "subtitle": "Aapka vachan main nibhaunga.",
+          "spokenText": "आपका वचन मैं निभाऊँगा।",
+          "pace": 1,
+          "pauseMs": 0
+        }
+      ]
+    },
+    "film_sita": {
+      "speakerId": "sita",
+      "context": "Farewell · Family gathers around the king",
+      "emotion": "determined",
+      "intensity": 3,
+      "style": "A decision, gently but already made",
+      "emphasis": "साथ",
+      "gapMs": 300,
+      "beats": [
+        {
+          "subtitle": "Prabhu, main bhi aapke saath chalungi.",
+          "spokenText": "प्रभु, मैं भी आपके साथ चलूँगी।",
+          "pace": 0.99,
+          "pauseMs": 0
+        }
+      ]
+    },
+    "film_brother": {
+      "speakerId": "lakshman",
+      "context": "Farewell · Family gathers around the king",
+      "emotion": "devotional",
+      "intensity": 3,
+      "style": "Gently interrupt, then make a promise",
+      "emphasis": "भैया",
+      "gapMs": 650,
+      "beats": [
+        {
+          "subtitle": "Bhaiya, meri baat bhi toh suniye.",
+          "spokenText": "भैया, मेरी बात भी तो सुनिए।",
+          "pace": 0.97,
+          "pauseMs": 220
+        },
+        {
+          "subtitle": "Main bhi aapke saath chalunga.",
+          "spokenText": "मैं भी आपके साथ चलूँगा।",
+          "pace": 1,
+          "pauseMs": 0
+        }
+      ]
+    },
+    "film_road": {
+      "speakerId": "narrator",
+      "context": "Farewell · Family gathers around the king",
+      "emotion": "reflective",
+      "intensity": 3,
+      "style": "Watch the city recede before the forest appears",
+      "emphasis": "वन",
+      "gapMs": 750,
+      "beats": [
+        {
+          "subtitle": "Peechhe chhoot gayi Ayodhya.",
+          "spokenText": "पीछे छूट गई अयोध्या।",
+          "pace": 0.93,
+          "pauseMs": 340
+        },
+        {
+          "subtitle": "Teeno ke saamne ab van ki pagdandi thi.",
+          "spokenText": "तीनों के सामने अब वन की पगडंडी थी।",
+          "pace": 0.97,
+          "pauseMs": 0
+        }
+      ]
+    },
+    "film_title": {
+      "speakerId": "narrator",
+      "context": "Farewell · Family gathers around the king",
+      "emotion": "authoritative",
+      "intensity": 3,
+      "style": "Return to the storyteller and let the last word settle",
+      "emphasis": "धर्म",
+      "gapMs": 1180,
+      "beats": [
+        {
+          "subtitle": "Yahin se shuru hui dharma aur kartavya ki yeh yatra.",
+          "spokenText": "यहीं से शुरू हुई धर्म और कर्तव्य की ये यात्रा।",
+          "pace": 0.91,
+          "pauseMs": 0
+        }
+      ]
+    },
+    "sage_warning": {
+      "speakerId": "forest_sage",
+      "context": "Riverbank · Aruna has heard Lakshman",
+      "emotion": "concerned",
+      "intensity": 3,
+      "style": "Recognize Ram, give the news with care",
+      "emphasis": "लक्ष्मण",
+      "gapMs": 300,
+      "beats": [
+        {
+          "subtitle": "Prabhu, maine Lakshman ki pukaar suni thi.",
+          "spokenText": "प्रभु, मैंने लक्ष्मण की पुकार सुनी थी।",
+          "pace": 0.94,
+          "pauseMs": 300
+        },
+        {
+          "subtitle": "Woh us purani gufa mein maya ke jaal mein phans gaye hain.",
+          "spokenText": "वो उस पुरानी गुफा में माया के जाल में फँस गए हैं।",
+          "pace": 0.98,
+          "pauseMs": 0
+        }
+      ]
+    },
+    "rama_path": {
+      "speakerId": "rama",
+      "context": "Riverbank · Aruna has heard Lakshman",
+      "emotion": "concerned",
+      "intensity": 3,
+      "style": "Concern breaks through the formal greeting",
+      "emphasis": "कैसे",
+      "gapMs": 270,
+      "beats": [
+        {
+          "subtitle": "Maharishi, main Lakshman tak kaise pahunch sakta hoon?",
+          "spokenText": "महर्षि, मैं लक्ष्मण तक कैसे पहुँच सकता हूँ?",
+          "pace": 0.91,
+          "pauseMs": 0
+        }
+      ]
+    },
+    "sage_seal": {
+      "speakerId": "forest_sage",
+      "context": "Riverbank · Aruna has heard Lakshman",
+      "emotion": "reassuring",
+      "intensity": 2,
+      "style": "Give him something concrete to do",
+      "emphasis": "मुद्रा",
+      "gapMs": 500,
+      "beats": [
+        {
+          "subtitle": "Van ke purane mandir mein ek mudra hai.",
+          "spokenText": "वन के पुराने मंदिर में एक मुद्रा है।",
+          "pace": 0.96,
+          "pauseMs": 260
+        },
+        {
+          "subtitle": "Usi se gufa ka dwar khulega.",
+          "spokenText": "उसी से गुफा का द्वार खुलेगा।",
+          "pace": 0.99,
+          "pauseMs": 0
+        }
+      ]
+    },
+    "sage_ask": {
+      "speakerId": "forest_sage",
+      "context": "Riverbank · Aruna has heard Lakshman",
+      "emotion": "calm",
+      "intensity": 1,
+      "style": "Leave room for the next question",
+      "emphasis": "पूछना",
+      "gapMs": 430,
+      "beats": [
+        {
+          "subtitle": "Kuch aur poochhna chahte hain, Prabhu?",
+          "spokenText": "कुछ और पूछना चाहते हैं, प्रभु?",
+          "pace": 0.89,
+          "pauseMs": 0
+        }
+      ]
+    },
+    "sage_path": {
+      "speakerId": "forest_sage",
+      "context": "Riverbank · Aruna has heard Lakshman",
+      "emotion": "reassuring",
+      "intensity": 2,
+      "style": "Point upwards with your gaze",
+      "emphasis": "दूसरी",
+      "gapMs": 440,
+      "beats": [
+        {
+          "subtitle": "Gufa ke upar do chattanein hain.",
+          "spokenText": "गुफा के ऊपर दो चट्टानें हैं।",
+          "pace": 0.98,
+          "pauseMs": 200
+        },
+        {
+          "subtitle": "Doosri par chadhte hi mandir dikh jaayega.",
+          "spokenText": "दूसरी पर चढ़ते ही मंदिर दिख जाएगा।",
+          "pace": 1,
+          "pauseMs": 0
+        }
+      ]
+    },
+    "sage_request": {
+      "speakerId": "forest_sage",
+      "context": "Riverbank · Aruna has heard Lakshman",
+      "emotion": "compassionate",
+      "intensity": 2,
+      "style": "Ask a favor without imposing",
+      "emphasis": "दीप",
+      "gapMs": 510,
+      "beats": [
+        {
+          "subtitle": "Jharne ke peechhe bhi ek mandir hai.",
+          "spokenText": "झरने के पीछे भी एक मंदिर है।",
+          "pace": 0.98,
+          "pauseMs": 210
+        },
+        {
+          "subtitle": "Mudra mile toh Divya Drishti se dekhiye.",
+          "spokenText": "मुद्रा मिले तो दिव्य दृष्टि से देखिए।",
+          "pace": 0.98,
+          "pauseMs": 260
+        },
+        {
+          "subtitle": "Kya aap wahan ek baar phir deep jala denge?",
+          "spokenText": "क्या आप वहाँ एक बार फिर दीप जला देंगे?",
+          "pace": 0.95,
+          "pauseMs": 0
+        }
+      ]
+    },
+    "note_mural": {
+      "speakerId": "puzzle_narrator",
+      "context": "Sky stones · The carved day",
+      "emotion": "mysterious",
+      "intensity": 2,
+      "style": "Tell a tiny story, hinge on the change of light",
+      "emphasis": "कमल",
+      "gapMs": 520,
+      "beats": [
+        {
+          "subtitle": "Sooraj ki pehli kiran se kamal khila.",
+          "spokenText": "सूरज की पहली किरण से कमल खिला।",
+          "pace": 0.94,
+          "pauseMs": 330
+        },
+        {
+          "subtitle": "Chaand aaya, toh woh so gaya.",
+          "spokenText": "चाँद आया, तो वो सो गया।",
+          "pace": 0.95,
+          "pauseMs": 250
+        },
+        {
+          "subtitle": "Ab isi tarah patthar sajao aur deep jalao.",
+          "spokenText": "अब इसी तरह पत्थर सजाओ और दीप जलाओ।",
+          "pace": 0.9,
+          "pauseMs": 0
+        }
+      ]
+    },
+    "dial_clue": {
+      "speakerId": "puzzle_narrator",
+      "context": "Sky stones · The carved day",
+      "emotion": "mysterious",
+      "intensity": 2,
+      "style": "Invite the listener to notice the wall",
+      "emphasis": "दिन",
+      "gapMs": 490,
+      "beats": [
+        {
+          "subtitle": "In pattharon mein ek poora din chhupa hai.",
+          "spokenText": "इन पत्थरों में एक पूरा दिन छुपा है।",
+          "pace": 0.95,
+          "pauseMs": 250
+        },
+        {
+          "subtitle": "Deewaar par dekhiye.",
+          "spokenText": "दीवार पर देखिए।",
+          "pace": 0.97,
+          "pauseMs": 0
+        }
+      ]
+    },
+    "dial_hint": {
+      "speakerId": "puzzle_narrator",
+      "context": "Sky stones · The carved day",
+      "emotion": "calm",
+      "intensity": 2,
+      "style": "Offer a discovery after the first attempt",
+      "emphasis": "दायाँ",
+      "gapMs": 380,
+      "beats": [
+        {
+          "subtitle": "Ek patthar ghumaaiye.",
+          "spokenText": "एक पत्थर घुमाइए।",
+          "pace": 0.99,
+          "pauseMs": 180
+        },
+        {
+          "subtitle": "Dekha, uska daayaan saathi bhi ghooma?",
+          "spokenText": "देखा, उसका दायाँ साथी भी घूमा?",
+          "pace": 1,
+          "pauseMs": 0
+        }
+      ]
+    },
+    "dial_answer": {
+      "speakerId": "puzzle_narrator",
+      "context": "Sky stones · The carved day",
+      "emotion": "reassuring",
+      "intensity": 2,
+      "style": "Count the symbols slowly from the left",
+      "emphasis": "सूरज",
+      "gapMs": 440,
+      "beats": [
+        {
+          "subtitle": "Baayen se shuru kijiye.",
+          "spokenText": "बाएँ से शुरू कीजिए।",
+          "pace": 0.9,
+          "pauseMs": 270
+        },
+        {
+          "subtitle": "Sooraj ke baad kamal, aur phir chaand rakhiye.",
+          "spokenText": "सूरज के बाद कमल, और फिर चाँद रखिए।",
+          "pace": 0.87,
+          "pauseMs": 0
+        }
+      ]
+    },
+    "dial_done": {
+      "speakerId": "rama",
+      "context": "Sky stones · The carved day",
+      "emotion": "surprised",
+      "intensity": 2,
+      "style": "A quiet realization as the bowls open",
+      "emphasis": "दीप",
+      "gapMs": 400,
+      "beats": [
+        {
+          "subtitle": "Achha, ab in deepon ki baari hai.",
+          "spokenText": "अच्छा, अब इन दीपों की बारी है।",
+          "pace": 1,
+          "pauseMs": 0
+        }
+      ]
+    },
+    "brother_found": {
+      "speakerId": "lakshman",
+      "context": "Hall of Echoes · First sight of the brothers",
+      "emotion": "surprised",
+      "intensity": 4,
+      "style": "Recognize him, then let out the fear",
+      "emphasis": "भैया",
+      "gapMs": 390,
+      "beats": [
+        {
+          "subtitle": "Bhaiya! Mujhe pata tha aap zaroor aayenge.",
+          "spokenText": "भैया! मुझे पता था आप ज़रूर आएँगे।",
+          "pace": 0.96,
+          "pauseMs": 370
+        },
+        {
+          "subtitle": "Main jitna chala, lautkar yahin aa gaya.",
+          "spokenText": "मैं जितना चला, लौटकर यहीं आ गया।",
+          "pace": 0.98,
+          "pauseMs": 0
+        }
+      ]
+    },
+    "rama_reunited": {
+      "speakerId": "rama",
+      "context": "Hall of Echoes · First sight of the brothers",
+      "emotion": "compassionate",
+      "intensity": 4,
+      "style": "At arm’s length, low and steady",
+      "emphasis": "साथ",
+      "gapMs": 530,
+      "beats": [
+        {
+          "subtitle": "Lakshman, meri taraf dekho.",
+          "spokenText": "लक्ष्मण, मेरी तरफ़ देखो।",
+          "pace": 0.96,
+          "pauseMs": 250
+        },
+        {
+          "subtitle": "Main hoon na. Ab hum saath hain.",
+          "spokenText": "मैं हूँ ना। अब हम साथ हैं।",
+          "pace": 0.95,
+          "pauseMs": 0
+        }
+      ]
+    },
+    "brother_east": {
+      "speakerId": "lakshman",
+      "context": "Hall of Echoes · First sight of the brothers",
+      "emotion": "joyful",
+      "intensity": 3,
+      "style": "Relief gives way to the thought of home",
+      "emphasis": "भाभी",
+      "gapMs": 420,
+      "beats": [
+        {
+          "subtitle": "Chaliye, purab se seedha ashram chalte hain.",
+          "spokenText": "चलिए, पूरब से सीधा आश्रम चलते हैं।",
+          "pace": 1.03,
+          "pauseMs": 180
+        },
+        {
+          "subtitle": "Sita bhabhi ko hamari chinta ho rahi hogi.",
+          "spokenText": "सीता भाभी को हमारी चिंता हो रही होगी।",
+          "pace": 0.95,
+          "pauseMs": 0
+        }
+      ]
+    },
+    "brother_cave": {
+      "speakerId": "lakshman",
+      "context": "On the trail · Remembering the keeper",
+      "emotion": "reflective",
+      "intensity": 3,
+      "style": "Share a private memory, almost amused at the end",
+      "emphasis": "सुनी",
+      "gapMs": 540,
+      "beats": [
+        {
+          "subtitle": "Gufa mein har taraf aapki aawaaz thi.",
+          "spokenText": "गुफा में हर तरफ़ आपकी आवाज़ थी।",
+          "pace": 0.98,
+          "pauseMs": 300
+        },
+        {
+          "subtitle": "Par meri baat sirf aapne suni.",
+          "spokenText": "पर मेरी बात सिर्फ़ आपने सुनी।",
+          "pace": 0.96,
+          "pauseMs": 240
+        },
+        {
+          "subtitle": "Tabhi pehchaan gaya.",
+          "spokenText": "तभी पहचान गया।",
+          "pace": 1,
+          "pauseMs": 0
+        }
+      ]
+    },
+    "brother_feather": {
+      "speakerId": "lakshman",
+      "context": "On the trail · Remembering the keeper",
+      "emotion": "compassionate",
+      "intensity": 2,
+      "style": "Answer the question simply before explaining the gift",
+      "emphasis": "पंख",
+      "gapMs": 460,
+      "beats": [
+        {
+          "subtitle": "Maine ek pankh wahin chhod diya.",
+          "spokenText": "मैंने एक पंख वहीं छोड़ दिया।",
+          "pace": 0.93,
+          "pauseMs": 310
+        },
+        {
+          "subtitle": "Kabhi use akela lage, toh hum dono yaad aa jaayen.",
+          "spokenText": "कभी उसे अकेला लगे, तो हम दोनों याद आ जाएँ।",
+          "pace": 0.99,
+          "pauseMs": 0
+        }
+      ]
+    },
+    "rama_lamp": {
+      "speakerId": "rama",
+      "context": "On the trail · Remembering the keeper",
+      "emotion": "joyful",
+      "intensity": 2,
+      "style": "Share the idea with a smile",
+      "emphasis": "दीप",
+      "gapMs": 490,
+      "beats": [
+        {
+          "subtitle": "Agli baar uske liye ashram se ek deep le chalenge.",
+          "spokenText": "अगली बार उसके लिए आश्रम से एक दीप ले चलेंगे।",
+          "pace": 1,
+          "pauseMs": 0
+        }
+      ]
+    },
+    "brother_call": {
+      "speakerId": "lakshman",
+      "context": "On the trail · Remembering the keeper",
+      "emotion": "determined",
+      "intensity": 2,
+      "style": "Offer to help with the second bell",
+      "emphasis": "दूसरी",
+      "gapMs": 320,
+      "beats": [
+        {
+          "subtitle": "Bhaiya, aap is ghanti par rahiye. Doosri main bajaunga.",
+          "spokenText": "भैया, आप इस घंटी पर रहिए। दूसरी मैं बजाऊँगा।",
+          "pace": 1.04,
+          "pauseMs": 0
+        }
+      ]
+    }
+  }
+}

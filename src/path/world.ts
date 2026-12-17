@@ -31,7 +31,6 @@ export type Place = {
   ledges: Shelf[]
   sites: Site[]
   tint: number
-  description: string
 }
 const site = (id: string, title: string, art: Art, x: number, y = 254, mark?: string): Site => ({
   id,
@@ -53,7 +52,6 @@ export const world: Record<Room, Place> = {
     bg: 'valley',
     width: 1130,
     tint: 0xbaddca,
-    description: 'Sita ashram mein surakshit hain. Lakshman ki aawaaz is nadi ke paas kho gayi thi.',
     ledges: [
       [218, 348, 196],
       [397, 515, 144],
@@ -76,7 +74,6 @@ export const world: Record<Room, Place> = {
     bg: 'ashram',
     width: 780,
     tint: 0xffedce,
-    description: 'Vrikshon ke beech ek surakshit aangan. Yahan se van ki har dhwani sunai deti hai.',
     ledges: [
       [233, 352, 190],
       [392, 505, 135],
@@ -95,7 +92,6 @@ export const world: Record<Room, Place> = {
     bg: 'temple',
     width: 930,
     tint: 0xffdda3,
-    description: 'Mandir ki deewaar par din ka poora chakra ukera gaya hai.',
     ledges: [
       [138, 253, 190],
       [287, 395, 134],
@@ -119,7 +115,6 @@ export const world: Record<Room, Place> = {
     bg: 'temple',
     width: 576,
     tint: 0xcbb1ff,
-    description: 'Patthar ke neeche jal ki dhwani hai. Ek mohar tumhara intezaar kar rahi hai.',
     ledges: [
       [150, 270, 194],
       [310, 427, 132],
@@ -136,7 +131,6 @@ export const world: Record<Room, Place> = {
     bg: 'temple',
     width: 576,
     tint: 0x90e1cd,
-    description: 'Har pankti ke peeche kisi yatri ki yaad hai.',
     ledges: [
       [130, 243, 185],
       [300, 420, 124],
@@ -152,7 +146,6 @@ export const world: Record<Room, Place> = {
     bg: 'cave',
     width: 868,
     tint: 0xc7eaff,
-    description: 'Jharne ke peeche ki deewaar par Lakshman ke haath ka nishaan hai.',
     ledges: [
       [125, 241, 193],
       [264, 388, 133],
@@ -174,7 +167,6 @@ export const world: Record<Room, Place> = {
     bg: 'cave',
     width: 690,
     tint: 0xc68dce,
-    description: 'Bujhe hue deep mein bhi kisi ki prarthana baaki hai.',
     ledges: [
       [142, 254, 194],
       [298, 418, 133],
@@ -194,7 +186,6 @@ export const world: Record<Room, Place> = {
     bg: 'cave',
     width: 775,
     tint: 0x96dcd9,
-    description: 'Ek hi kiran hai, par har darpan mein uske anek roop hain.',
     ledges: [
       [110, 242, 194],
       [268, 392, 133],
@@ -214,7 +205,6 @@ export const world: Record<Room, Place> = {
     bg: 'cave',
     width: 729,
     tint: 0xb197e8,
-    description: 'Mayuraksha, is kahani ka kalpit rakshak, bhatke hue logon ko apni yaadon mein rok leta hai.',
     ledges: [
       [152, 270, 193],
       [340, 461, 149],
@@ -232,7 +222,6 @@ export const world: Record<Room, Place> = {
     bg: 'valley',
     width: 745,
     tint: 0xffca87,
-    description: 'Vishwamitra ke saath guzare din. Is kalpit smriti mein dono bhai nadi ka geet sunte hain.',
     ledges: [
       [113, 238, 190],
       [280, 405, 127],

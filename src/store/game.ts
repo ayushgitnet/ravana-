@@ -8,6 +8,14 @@ export type Settings = {
   graphics: 'low' | 'medium' | 'high'
   difficulty:keyof typeof import('../game/systems/encounters').modes
   reduced:boolean
+  master: number
+  ambience: number
+  narrator: number
+  puzzleVoice: number
+  browserVoice: boolean
+  acting: boolean
+  puzzleHints: boolean
+  autoplay: boolean
   voice:number
   captions:boolean
   music: number
@@ -22,6 +30,7 @@ export type Prompt = 'guide' | 'shrine' | 'light' | 'gate' | 'chest' | 'enterCav
 
 const settingsKey = 'ravana.settings.v1'
 const defaults: Settings = {
+  browserVoice: false, master: 1, ambience: .55, narrator: .8, puzzleVoice: .8, acting: true, puzzleHints: true, autoplay: false,
   difficulty:'Yoddha',reduced:typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches,voice:.8,captions:true, language: 'en', graphics: 'medium', music: 0.32, effects: 0.55,
   touch: typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches,
   bindings: { ...defaultBindings },
@@ -41,6 +50,11 @@ function readSettings(): Settings {
       if (used.has(bindings[action])) bindings[action] = [fallback, 'KeyB', 'KeyN', 'KeyM'].find(code => !used.has(code)) ?? bindings[action]
     }
     return {
+      master: volume(raw?.master, 1), ambience: volume(raw?.ambience, volume(raw?.effects, .55)),
+      narrator: volume(raw?.narrator, volume(raw?.voice, .8)),
+      puzzleVoice: volume(raw?.puzzleVoice, volume(raw?.voice, .8)),
+      browserVoice: raw?.browserVoice === true,
+      acting: raw?.acting !== false, puzzleHints: raw?.puzzleHints !== false, autoplay: raw?.autoplay === true,
       language: raw?.language === 'hi' ? 'hi' : 'en',
       graphics: raw?.graphics === 'low' || raw?.graphics === 'high' ? raw.graphics : 'medium',
       difficulty:raw?.difficulty==='Katha'||raw?.difficulty==='Mahaveer'?raw.difficulty:'Yoddha',reduced:raw?.reduced??defaults.reduced,voice:volume(raw?.voice,.8), captions:raw?.captions!==false, music: volume(raw?.music, defaults.music), effects: volume(raw?.effects, defaults.effects),

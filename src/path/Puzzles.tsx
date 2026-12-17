@@ -1,7 +1,9 @@
+import { lines } from './voices/catalog'
 import { useEffect, useState } from 'react'
 import { current, has, panel, path, save, talk, toast } from './state'
 import { marks, record, reward } from './director'
-import { ring } from './sound'
+import { useGame } from '../store/game'
+import { voices, hush, ring } from './sound'
 
 export function skyStep(a: number[], i: number) {
   return a.map((n, j) => (j === i || j === (i + 1) % 3 ? (n + 1) % 3 : n))
@@ -67,7 +69,7 @@ function Guardian() {
     if (input.length + 1 === call.length) {
       if (round === 2) {
         talk(
-          [['Mayuraksha', 'Maine apni hi aawaaz suni. Shayad ab main apne saathiyon ko jaane de sakta hoon.']],
+          [lines.keeper_free],
           () => reward('freed', 'The veil dissolves. Reach Lakshman.'),
         )
         return
@@ -102,6 +104,30 @@ function Guardian() {
     </>
   )
 }
+function DialHints() {
+  const { puzzleHints, captions } = useGame(v => v.settings)
+  const [beat, setBeat] = useState(0)
+  const [level, setLevel] = useState(0)
+  const [cooling, cool] = useState(false)
+  useEffect(() => {
+    if (!cooling) return
+    const timer = setTimeout(() => cool(false), 3000)
+    return () => clearTimeout(timer)
+  },[cooling])
+  useEffect(() => () => hush(),[])
+  if (!puzzleHints) return null
+  const hint = level === 1 ? lines.dial_hint : lines.dial_answer
+  return <>
+    <button disabled={cooling} onClick={() => {
+      setBeat(0)
+      voices.play({ onBeat:setBeat, line: level ? lines.dial_answer : lines.dial_hint, priority: 2 })
+      setLevel(Math.min(2,level + 1))
+      cool(true)
+    }}>{['Ask for a hint', 'Explain the order', 'Repeat hint'][level]}</button>
+    {captions && level > 0 && <p>{hint.beats[beat]?.subtitle ?? hint.beats[0].subtitle}</p>}
+  </>
+}
+
 export function Puzzles() {
   const { panel: kind, s, herb } = path()
   const [msg, setMsg] = useState('')
@@ -136,6 +162,7 @@ export function Puzzles() {
             if (next.join('') === '012') reward('dial', 'The three lamp bowls open.')
           },
         )}
+        <DialHints />
         <p>From dawn to dusk · ☀ ❀ ☾</p>
       </>
     )

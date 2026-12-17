@@ -1,0 +1,3444 @@
+{
+  "sage_lights": {
+    "id": "sage_lights",
+    "speakerId": "forest_sage",
+    "speakerName": "Rishi Aruna",
+    "voiceProfile": "forest_sage",
+    "emotion": "happy",
+    "subtitle": "Jharne mein phir deep jhalak rahe hain. Aapka aabhar.",
+    "spokenText": "झरने में फिर दीप झलक रहे हैं। आपका आभार।",
+    "audioFile": "forest_sage/sage_lights.ogg",
+    "context": "Forest conversation",
+    "style": "Elderly, patient and textured",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 4419,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Jharne mein phir deep jhalak rahe hain.",
+        "spokenText": "झरने में फिर दीप झलक रहे हैं।",
+        "startMs": 0,
+        "pace": 1,
+        "pauseMs": 0
+      },
+      {
+        "subtitle": "Aapka aabhar.",
+        "spokenText": "आपका आभार।",
+        "startMs": 3286,
+        "pace": 1,
+        "pauseMs": 0
+      }
+    ]
+  },
+  "sage_brothers": {
+    "id": "sage_brothers",
+    "speakerId": "forest_sage",
+    "speakerName": "Rishi Aruna",
+    "voiceProfile": "forest_sage",
+    "emotion": "happy",
+    "subtitle": "Dono bhaiyon ko saath dekhkar hriday prasann hai.",
+    "spokenText": "दोनों भाइयों को साथ देखकर हृदय प्रसन्न है।",
+    "audioFile": "forest_sage/sage_brothers.ogg",
+    "context": "Forest conversation",
+    "style": "Elderly, patient and textured",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 4103,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Dono bhaiyon ko saath dekhkar hriday prasann hai.",
+        "spokenText": "दोनों भाइयों को साथ देखकर हृदय प्रसन्न है।",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "sage_ask": {
+    "id": "sage_ask",
+    "speakerId": "forest_sage",
+    "speakerName": "Rishi Aruna",
+    "voiceProfile": "forest_sage",
+    "context": "Riverbank · Aruna has heard Lakshman",
+    "emotion": "calm",
+    "intensity": 1,
+    "style": "Leave room for the next question",
+    "emphasis": "पूछना",
+    "gapMs": 430,
+    "source": "supertonic",
+    "voice": "M3",
+    "review": "pending",
+    "audioFile": "forest_sage/sage_ask.v7-02.ogg",
+    "durationMs": 1521,
+    "subtitle": "Kuch aur poochhna chahte hain, Prabhu?",
+    "spokenText": "कुछ और पूछना चाहते हैं, प्रभु?",
+    "beats": [
+      {
+        "subtitle": "Kuch aur poochhna chahte hain, Prabhu?",
+        "spokenText": "कुछ और पूछना चाहते हैं, प्रभु?",
+        "pace": 0.89,
+        "pauseMs": 0,
+        "startMs": 0
+      }
+    ],
+    "alternatives": []
+  },
+  "sage_path": {
+    "id": "sage_path",
+    "speakerId": "forest_sage",
+    "speakerName": "Rishi Aruna",
+    "voiceProfile": "forest_sage",
+    "context": "Riverbank · Aruna has heard Lakshman",
+    "emotion": "reassuring",
+    "intensity": 2,
+    "style": "Point upwards with your gaze",
+    "emphasis": "दूसरी",
+    "gapMs": 440,
+    "source": "supertonic",
+    "voice": "M3",
+    "review": "pending",
+    "audioFile": "forest_sage/sage_path.v7-01.ogg",
+    "durationMs": 3339,
+    "subtitle": "Gufa ke upar do chattanein hain. Doosri par chadhte hi mandir dikh jaayega.",
+    "spokenText": "गुफा के ऊपर दो चट्टानें हैं। दूसरी पर चढ़ते ही मंदिर दिख जाएगा।",
+    "beats": [
+      {
+        "subtitle": "Gufa ke upar do chattanein hain.",
+        "spokenText": "गुफा के ऊपर दो चट्टानें हैं।",
+        "pace": 0.98,
+        "pauseMs": 200,
+        "startMs": 0
+      },
+      {
+        "subtitle": "Doosri par chadhte hi mandir dikh jaayega.",
+        "spokenText": "दूसरी पर चढ़ते ही मंदिर दिख जाएगा।",
+        "pace": 1,
+        "pauseMs": 0,
+        "startMs": 1495
+      }
+    ],
+    "alternatives": []
+  },
+  "sage_thanks": {
+    "id": "sage_thanks",
+    "speakerId": "forest_sage",
+    "speakerName": "Rishi Aruna",
+    "voiceProfile": "forest_sage",
+    "emotion": "happy",
+    "subtitle": "Aapne toh deep jala diye. Ab unki dekhbhaal main karunga.",
+    "spokenText": "आपने तो दीप जला दिए। अब उनकी देखभाल मैं करूँगा।",
+    "audioFile": "forest_sage/sage_thanks.ogg",
+    "context": "Forest conversation",
+    "style": "Elderly, patient and textured",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 5292,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Aapne toh deep jala diye.",
+        "spokenText": "आपने तो दीप जला दिए।",
+        "startMs": 0,
+        "pace": 1,
+        "pauseMs": 0
+      },
+      {
+        "subtitle": "Ab unki dekhbhaal main karunga.",
+        "spokenText": "अब उनकी देखभाल मैं करूँगा।",
+        "startMs": 2301,
+        "pace": 1,
+        "pauseMs": 0
+      }
+    ]
+  },
+  "sage_request": {
+    "id": "sage_request",
+    "speakerId": "forest_sage",
+    "speakerName": "Rishi Aruna",
+    "voiceProfile": "forest_sage",
+    "context": "Riverbank · Aruna has heard Lakshman",
+    "emotion": "compassionate",
+    "intensity": 2,
+    "style": "Ask a favor without imposing",
+    "emphasis": "दीप",
+    "gapMs": 510,
+    "source": "supertonic",
+    "voice": "M3",
+    "review": "pending",
+    "audioFile": "forest_sage/sage_request.v7-01.ogg",
+    "durationMs": 5588,
+    "subtitle": "Jharne ke peechhe bhi ek mandir hai. Mudra mile toh Divya Drishti se dekhiye. Kya aap wahan ek baar phir deep jala denge?",
+    "spokenText": "झरने के पीछे भी एक मंदिर है। मुद्रा मिले तो दिव्य दृष्टि से देखिए। क्या आप वहाँ एक बार फिर दीप जला देंगे?",
+    "beats": [
+      {
+        "subtitle": "Jharne ke peechhe bhi ek mandir hai.",
+        "spokenText": "झरने के पीछे भी एक मंदिर है।",
+        "pace": 0.98,
+        "pauseMs": 210,
+        "startMs": 0
+      },
+      {
+        "subtitle": "Mudra mile toh Divya Drishti se dekhiye.",
+        "spokenText": "मुद्रा मिले तो दिव्य दृष्टि से देखिए।",
+        "pace": 0.98,
+        "pauseMs": 260,
+        "startMs": 1660
+      },
+      {
+        "subtitle": "Kya aap wahan ek baar phir deep jala denge?",
+        "spokenText": "क्या आप वहाँ एक बार फिर दीप जला देंगे?",
+        "pace": 0.95,
+        "pauseMs": 0,
+        "startMs": 3854
+      }
+    ],
+    "alternatives": []
+  },
+  "sage_warning": {
+    "id": "sage_warning",
+    "speakerId": "forest_sage",
+    "speakerName": "Rishi Aruna",
+    "voiceProfile": "forest_sage",
+    "context": "Riverbank · Aruna has heard Lakshman",
+    "emotion": "concerned",
+    "intensity": 3,
+    "style": "Recognize Ram, give the news with care",
+    "emphasis": "लक्ष्मण",
+    "gapMs": 300,
+    "source": "supertonic",
+    "voice": "M3",
+    "review": "pending",
+    "audioFile": "forest_sage/sage_warning.v7-01.ogg",
+    "durationMs": 4754,
+    "subtitle": "Prabhu, maine Lakshman ki pukaar suni thi. Woh us purani gufa mein maya ke jaal mein phans gaye hain.",
+    "spokenText": "प्रभु, मैंने लक्ष्मण की पुकार सुनी थी। वो उस पुरानी गुफा में माया के जाल में फँस गए हैं।",
+    "beats": [
+      {
+        "subtitle": "Prabhu, maine Lakshman ki pukaar suni thi.",
+        "spokenText": "प्रभु, मैंने लक्ष्मण की पुकार सुनी थी।",
+        "pace": 0.94,
+        "pauseMs": 300,
+        "startMs": 0
+      },
+      {
+        "subtitle": "Woh us purani gufa mein maya ke jaal mein phans gaye hain.",
+        "spokenText": "वो उस पुरानी गुफा में माया के जाल में फँस गए हैं।",
+        "pace": 0.98,
+        "pauseMs": 0,
+        "startMs": 2448
+      }
+    ],
+    "alternatives": []
+  },
+  "rama_path": {
+    "id": "rama_path",
+    "speakerId": "rama",
+    "speakerName": "Shri Ram",
+    "voiceProfile": "rama",
+    "context": "Riverbank · Aruna has heard Lakshman",
+    "emotion": "concerned",
+    "intensity": 3,
+    "style": "Concern breaks through the formal greeting",
+    "emphasis": "कैसे",
+    "gapMs": 270,
+    "source": "supertonic",
+    "voice": "M4",
+    "review": "pending",
+    "audioFile": "rama/rama_path.v7-02.ogg",
+    "durationMs": 2509,
+    "subtitle": "Maharishi, main Lakshman tak kaise pahunch sakta hoon?",
+    "spokenText": "महर्षि, मैं लक्ष्मण तक कैसे पहुँच सकता हूँ?",
+    "beats": [
+      {
+        "subtitle": "Maharishi, main Lakshman tak kaise pahunch sakta hoon?",
+        "spokenText": "महर्षि, मैं लक्ष्मण तक कैसे पहुँच सकता हूँ?",
+        "pace": 0.91,
+        "pauseMs": 0,
+        "startMs": 0
+      }
+    ],
+    "alternatives": []
+  },
+  "sage_seal": {
+    "id": "sage_seal",
+    "speakerId": "forest_sage",
+    "speakerName": "Rishi Aruna",
+    "voiceProfile": "forest_sage",
+    "context": "Riverbank · Aruna has heard Lakshman",
+    "emotion": "reassuring",
+    "intensity": 2,
+    "style": "Give him something concrete to do",
+    "emphasis": "मुद्रा",
+    "gapMs": 500,
+    "source": "supertonic",
+    "voice": "M3",
+    "review": "pending",
+    "audioFile": "forest_sage/sage_seal.v7-01.ogg",
+    "durationMs": 3475,
+    "subtitle": "Van ke purane mandir mein ek mudra hai. Usi se gufa ka dwar khulega.",
+    "spokenText": "वन के पुराने मंदिर में एक मुद्रा है। उसी से गुफा का द्वार खुलेगा।",
+    "beats": [
+      {
+        "subtitle": "Van ke purane mandir mein ek mudra hai.",
+        "spokenText": "वन के पुराने मंदिर में एक मुद्रा है।",
+        "pace": 0.96,
+        "pauseMs": 260,
+        "startMs": 0
+      },
+      {
+        "subtitle": "Usi se gufa ka dwar khulega.",
+        "spokenText": "उसी से गुफा का द्वार खुलेगा।",
+        "pace": 0.99,
+        "pauseMs": 0,
+        "startMs": 1995
+      }
+    ],
+    "alternatives": []
+  },
+  "keeper_story": {
+    "id": "keeper_story",
+    "speakerId": "mayuraksha",
+    "speakerName": "Mayuraksha",
+    "voiceProfile": "mayuraksha",
+    "emotion": "sad",
+    "subtitle": "Main Mayuraksha hoon. Jab mere saathi chale gaye, maine yahan waqt rok diya. Ab koi akela nahin hoga.",
+    "spokenText": "मैं मयूराक्ष हूँ। जब मेरे साथी चले गए, मैंने यहाँ वक़्त रोक दिया। अब कोई अकेला नहीं होगा।",
+    "audioFile": "mayuraksha/keeper_story.ogg",
+    "context": "Forest conversation",
+    "style": "Lonely and guarded",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 9040,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Main Mayuraksha hoon.",
+        "spokenText": "मैं मयूराक्ष हूँ।",
+        "startMs": 0,
+        "pace": 1,
+        "pauseMs": 0
+      },
+      {
+        "subtitle": "Jab mere saathi chale gaye, maine yahan waqt rok diya.",
+        "spokenText": "जब मेरे साथी चले गए, मैंने यहाँ वक़्त रोक दिया।",
+        "startMs": 1766,
+        "pace": 1,
+        "pauseMs": 0
+      },
+      {
+        "subtitle": "Ab koi akela nahin hoga.",
+        "spokenText": "अब कोई अकेला नहीं होगा।",
+        "startMs": 6650,
+        "pace": 1,
+        "pauseMs": 0
+      }
+    ]
+  },
+  "rama_listen": {
+    "id": "rama_listen",
+    "speakerId": "rama",
+    "speakerName": "Shri Ram",
+    "voiceProfile": "rama",
+    "emotion": "peaceful",
+    "subtitle": "Kisi ko rok lena uska saath dena nahin hai. Apni yaad mujhe sunao.",
+    "spokenText": "किसी को रोक लेना उसका साथ देना नहीं है। अपनी याद मुझे सुनाओ।",
+    "audioFile": "rama/rama_listen.ogg",
+    "context": "Forest conversation",
+    "style": "Warm and composed",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 5724,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Kisi ko rok lena uska saath dena nahin hai.",
+        "spokenText": "किसी को रोक लेना उसका साथ देना नहीं है।",
+        "startMs": 0,
+        "pace": 1,
+        "pauseMs": 0
+      },
+      {
+        "subtitle": "Apni yaad mujhe sunao.",
+        "spokenText": "अपनी याद मुझे सुनाओ।",
+        "startMs": 3784,
+        "pace": 1,
+        "pauseMs": 0
+      }
+    ]
+  },
+  "keeper_echo": {
+    "id": "keeper_echo",
+    "speakerId": "mayuraksha",
+    "speakerName": "Mayuraksha",
+    "voiceProfile": "mayuraksha",
+    "emotion": "mysterious",
+    "subtitle": "Toh meri pukaar ko ek pratidhwani ki tarah lauta do.",
+    "spokenText": "तो मेरी पुकार को एक प्रतिध्वनि की तरह लौटा दो।",
+    "audioFile": "mayuraksha/keeper_echo.ogg",
+    "context": "Forest conversation",
+    "style": "Lonely and guarded",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 4049,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Toh meri pukaar ko ek pratidhwani ki tarah lauta do.",
+        "spokenText": "तो मेरी पुकार को एक प्रतिध्वनि की तरह लौटा दो।",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "brother_found": {
+    "id": "brother_found",
+    "speakerId": "lakshman",
+    "speakerName": "Lakshman",
+    "voiceProfile": "lakshman",
+    "context": "Hall of Echoes · First sight of the brothers",
+    "emotion": "surprised",
+    "intensity": 4,
+    "style": "Recognize him, then let out the fear",
+    "emphasis": "भैया",
+    "gapMs": 390,
+    "source": "supertonic",
+    "voice": "M1",
+    "review": "pending",
+    "audioFile": "lakshman/brother_found.v7-02.ogg",
+    "durationMs": 4769,
+    "subtitle": "Bhaiya! Mujhe pata tha aap zaroor aayenge. Main jitna chala, lautkar yahin aa gaya.",
+    "spokenText": "भैया! मुझे पता था आप ज़रूर आएँगे। मैं जितना चला, लौटकर यहीं आ गया।",
+    "beats": [
+      {
+        "subtitle": "Bhaiya! Mujhe pata tha aap zaroor aayenge.",
+        "spokenText": "भैया! मुझे पता था आप ज़रूर आएँगे।",
+        "pace": 0.96,
+        "pauseMs": 370,
+        "startMs": 0
+      },
+      {
+        "subtitle": "Main jitna chala, lautkar yahin aa gaya.",
+        "spokenText": "मैं जितना चला, लौटकर यहीं आ गया।",
+        "pace": 0.98,
+        "pauseMs": 0,
+        "startMs": 2781
+      }
+    ],
+    "alternatives": []
+  },
+  "rama_reunited": {
+    "id": "rama_reunited",
+    "speakerId": "rama",
+    "speakerName": "Shri Ram",
+    "voiceProfile": "rama",
+    "context": "Hall of Echoes · First sight of the brothers",
+    "emotion": "compassionate",
+    "intensity": 4,
+    "style": "At arm’s length, low and steady",
+    "emphasis": "साथ",
+    "gapMs": 530,
+    "source": "supertonic",
+    "voice": "M4",
+    "review": "pending",
+    "audioFile": "rama/rama_reunited.v7-01.ogg",
+    "durationMs": 3141,
+    "subtitle": "Lakshman, meri taraf dekho. Main hoon na. Ab hum saath hain.",
+    "spokenText": "लक्ष्मण, मेरी तरफ़ देखो। मैं हूँ ना। अब हम साथ हैं।",
+    "beats": [
+      {
+        "subtitle": "Lakshman, meri taraf dekho.",
+        "spokenText": "लक्ष्मण, मेरी तरफ़ देखो।",
+        "pace": 0.96,
+        "pauseMs": 250,
+        "startMs": 0
+      },
+      {
+        "subtitle": "Main hoon na. Ab hum saath hain.",
+        "spokenText": "मैं हूँ ना। अब हम साथ हैं।",
+        "pace": 0.95,
+        "pauseMs": 0,
+        "startMs": 1727
+      }
+    ],
+    "alternatives": []
+  },
+  "brother_east": {
+    "id": "brother_east",
+    "speakerId": "lakshman",
+    "speakerName": "Lakshman",
+    "voiceProfile": "lakshman",
+    "context": "Hall of Echoes · First sight of the brothers",
+    "emotion": "joyful",
+    "intensity": 3,
+    "style": "Relief gives way to the thought of home",
+    "emphasis": "भाभी",
+    "gapMs": 420,
+    "source": "supertonic",
+    "voice": "M1",
+    "review": "pending",
+    "audioFile": "lakshman/brother_east.v7-02.ogg",
+    "durationMs": 4873,
+    "subtitle": "Chaliye, purab se seedha ashram chalte hain. Sita bhabhi ko hamari chinta ho rahi hogi.",
+    "spokenText": "चलिए, पूरब से सीधा आश्रम चलते हैं। सीता भाभी को हमारी चिंता हो रही होगी।",
+    "beats": [
+      {
+        "subtitle": "Chaliye, purab se seedha ashram chalte hain.",
+        "spokenText": "चलिए, पूरब से सीधा आश्रम चलते हैं।",
+        "pace": 1.03,
+        "pauseMs": 180,
+        "startMs": 0
+      },
+      {
+        "subtitle": "Sita bhabhi ko hamari chinta ho rahi hogi.",
+        "spokenText": "सीता भाभी को हमारी चिंता हो रही होगी।",
+        "pace": 0.95,
+        "pauseMs": 0,
+        "startMs": 2427
+      }
+    ],
+    "alternatives": []
+  },
+  "sita_home": {
+    "id": "sita_home",
+    "speakerId": "sita",
+    "speakerName": "Mata Sita",
+    "voiceProfile": "sita",
+    "emotion": "happy",
+    "subtitle": "Tum dono ki aahat ko main door se hi pehchaan gayi.",
+    "spokenText": "तुम दोनों की आहट को मैं दूर से ही पहचान गई।",
+    "audioFile": "sita/sita_home.ogg",
+    "context": "Forest conversation",
+    "style": "Gentle and compassionate",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 3541,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Tum dono ki aahat ko main door se hi pehchaan gayi.",
+        "spokenText": "तुम दोनों की आहट को मैं दूर से ही पहचान गई।",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "brother_bells": {
+    "id": "brother_bells",
+    "speakerId": "lakshman",
+    "speakerName": "Lakshman",
+    "voiceProfile": "lakshman",
+    "emotion": "happy",
+    "subtitle": "Bhabhi, aaj dono ghantiyan phir ek saath bajengi.",
+    "spokenText": "भाभी, आज दोनों घंटियाँ फिर एक साथ बजेंगी।",
+    "audioFile": "lakshman/brother_bells.ogg",
+    "context": "Forest conversation",
+    "style": "Young and energetic",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 3211,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Bhabhi, aaj dono ghantiyan phir ek saath bajengi.",
+        "spokenText": "भाभी, आज दोनों घंटियाँ फिर एक साथ बजेंगी।",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "sita_gift": {
+    "id": "sita_gift",
+    "speakerId": "sita",
+    "speakerName": "Mata Sita",
+    "voiceProfile": "sita",
+    "emotion": "happy",
+    "subtitle": "Tumne har paudhe par kuch phool chhode. Ab panchhi bhi lautenge.",
+    "spokenText": "तुमने हर पौधे पर कुछ फूल छोड़े। अब पंछी भी लौटेंगे।",
+    "audioFile": "sita/sita_gift.ogg",
+    "context": "Forest conversation",
+    "style": "Gentle and compassionate",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 4865,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Tumne har paudhe par kuch phool chhode.",
+        "spokenText": "तुमने हर पौधे पर कुछ फूल छोड़े।",
+        "startMs": 0,
+        "pace": 1,
+        "pauseMs": 0
+      },
+      {
+        "subtitle": "Ab panchhi bhi lautenge.",
+        "spokenText": "अब पंछी भी लौटेंगे।",
+        "startMs": 3016,
+        "pace": 1,
+        "pauseMs": 0
+      }
+    ]
+  },
+  "sita_nest": {
+    "id": "sita_nest",
+    "speakerId": "sita",
+    "speakerName": "Mata Sita",
+    "voiceProfile": "sita",
+    "emotion": "happy",
+    "subtitle": "Dekho, panchhiyon ne phir se ghosla banaya hai.",
+    "spokenText": "देखो, पंछियों ने फिर से घोंसला बनाया है।",
+    "audioFile": "sita/sita_nest.ogg",
+    "context": "Forest conversation",
+    "style": "Gentle and compassionate",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 3197,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Dekho, panchhiyon ne phir se ghosla banaya hai.",
+        "spokenText": "देखो, पंछियों ने फिर से घोंसला बनाया है।",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "sita_art": {
+    "id": "sita_art",
+    "speakerId": "sita",
+    "speakerName": "Mata Sita",
+    "voiceProfile": "sita",
+    "emotion": "peaceful",
+    "subtitle": "Tokri mein mere banaye chitra hain.",
+    "spokenText": "टोकरी में मेरे बनाए चित्र हैं।",
+    "audioFile": "sita/sita_art.ogg",
+    "context": "Forest conversation",
+    "style": "Gentle and compassionate",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 2394,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Tokri mein mere banaye chitra hain.",
+        "spokenText": "टोकरी में मेरे बनाए चित्र हैं।",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "sita_flowers": {
+    "id": "sita_flowers",
+    "speakerId": "sita",
+    "speakerName": "Mata Sita",
+    "voiceProfile": "sita",
+    "emotion": "peaceful",
+    "subtitle": "Main yahan surakshit hoon. Ashram ke liye teen phool chahiye. Meri tokri mein unke chitra hain. Doosre phool panchhiyon ke liye chhod dena.",
+    "spokenText": "मैं यहाँ सुरक्षित हूँ। आश्रम के लिए तीन फूल चाहिए। मेरी टोकरी में उनके चित्र हैं। दूसरे फूल पंछियों के लिए छोड़ देना।",
+    "audioFile": "sita/sita_flowers.ogg",
+    "context": "Forest conversation",
+    "style": "Gentle and compassionate",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 10315,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Main yahan surakshit hoon.",
+        "spokenText": "मैं यहाँ सुरक्षित हूँ।",
+        "startMs": 0,
+        "pace": 1,
+        "pauseMs": 0
+      },
+      {
+        "subtitle": "Ashram ke liye teen phool chahiye.",
+        "spokenText": "आश्रम के लिए तीन फूल चाहिए।",
+        "startMs": 1991,
+        "pace": 1,
+        "pauseMs": 0
+      },
+      {
+        "subtitle": "Meri tokri mein unke chitra hain.",
+        "spokenText": "मेरी टोकरी में उनके चित्र हैं।",
+        "startMs": 4434,
+        "pace": 1,
+        "pauseMs": 0
+      },
+      {
+        "subtitle": "Doosre phool panchhiyon ke liye chhod dena.",
+        "spokenText": "दूसरे फूल पंछियों के लिए छोड़ देना।",
+        "startMs": 7148,
+        "pace": 1,
+        "pauseMs": 0
+      }
+    ]
+  },
+  "anasuya_deer": {
+    "id": "anasuya_deer",
+    "speakerId": "anasuya",
+    "speakerName": "Anasuya",
+    "voiceProfile": "anasuya",
+    "emotion": "happy",
+    "subtitle": "Kal subah hiran bhi yahan paani peene aayenge.",
+    "spokenText": "कल सुबह हिरन भी यहाँ पानी पीने आएँगे।",
+    "audioFile": "anasuya/anasuya_deer.ogg",
+    "context": "Forest conversation",
+    "style": "Warm and attentive",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 2743,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Kal subah hiran bhi yahan paani peene aayenge.",
+        "spokenText": "कल सुबह हिरन भी यहाँ पानी पीने आएँगे।",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "atri_spring": {
+    "id": "atri_spring",
+    "speakerId": "atri",
+    "speakerName": "Atri",
+    "voiceProfile": "atri",
+    "emotion": "peaceful",
+    "subtitle": "Ek hi dhaara hai. Iska jal kiska hai?",
+    "spokenText": "एक ही धारा है। इसका जल किसका है?",
+    "audioFile": "atri/atri_spring.ogg",
+    "context": "Forest conversation",
+    "style": "Measured and reflective",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 3498,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Ek hi dhaara hai.",
+        "spokenText": "एक ही धारा है।",
+        "startMs": 0,
+        "pace": 1,
+        "pauseMs": 0
+      },
+      {
+        "subtitle": "Iska jal kiska hai?",
+        "spokenText": "इसका जल किसका है?",
+        "startMs": 1580,
+        "pace": 1,
+        "pauseMs": 0
+      }
+    ]
+  },
+  "anasuya_share": {
+    "id": "anasuya_share",
+    "speakerId": "anasuya",
+    "speakerName": "Anasuya",
+    "voiceProfile": "anasuya",
+    "emotion": "concerned",
+    "subtitle": "Atithi ke saath unka bhi dhyaan rakho jo bol nahin sakte. Neeche hirnon ka jhund hai.",
+    "spokenText": "अतिथि के साथ उनका भी ध्यान रखो जो बोल नहीं सकते। नीचे हिरनों का झुंड है।",
+    "audioFile": "anasuya/anasuya_share.ogg",
+    "context": "Forest conversation",
+    "style": "Warm and attentive",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 6364,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Atithi ke saath unka bhi dhyaan rakho jo bol nahin sakte.",
+        "spokenText": "अतिथि के साथ उनका भी ध्यान रखो जो बोल नहीं सकते।",
+        "startMs": 0,
+        "pace": 1,
+        "pauseMs": 0
+      },
+      {
+        "subtitle": "Neeche hirnon ka jhund hai.",
+        "spokenText": "नीचे हिरनों का झुंड है।",
+        "startMs": 4302,
+        "pace": 1,
+        "pauseMs": 0
+      }
+    ]
+  },
+  "atri_return": {
+    "id": "atri_return",
+    "speakerId": "atri",
+    "speakerName": "Atri",
+    "voiceProfile": "atri",
+    "emotion": "peaceful",
+    "subtitle": "Soch kar lautna. Milkar jal baantenge.",
+    "spokenText": "सोच कर लौटना। मिलकर जल बाँटेंगे।",
+    "audioFile": "atri/atri_return.ogg",
+    "context": "Forest conversation",
+    "style": "Measured and reflective",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 3984,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Soch kar lautna.",
+        "spokenText": "सोच कर लौटना।",
+        "startMs": 0,
+        "pace": 1,
+        "pauseMs": 0
+      },
+      {
+        "subtitle": "Milkar jal baantenge.",
+        "spokenText": "मिलकर जल बाँटेंगे।",
+        "startMs": 1671,
+        "pace": 1,
+        "pauseMs": 0
+      }
+    ]
+  },
+  "brother_call": {
+    "id": "brother_call",
+    "speakerId": "lakshman",
+    "speakerName": "Lakshman",
+    "voiceProfile": "lakshman",
+    "context": "On the trail · Remembering the keeper",
+    "emotion": "determined",
+    "intensity": 2,
+    "style": "Offer to help with the second bell",
+    "emphasis": "दूसरी",
+    "gapMs": 320,
+    "source": "supertonic",
+    "voice": "M1",
+    "review": "pending",
+    "audioFile": "lakshman/brother_call.v7-01.ogg",
+    "durationMs": 2640,
+    "subtitle": "Bhaiya, aap is ghanti par rahiye. Doosri main bajaunga.",
+    "spokenText": "भैया, आप इस घंटी पर रहिए। दूसरी मैं बजाऊँगा।",
+    "beats": [
+      {
+        "subtitle": "Bhaiya, aap is ghanti par rahiye. Doosri main bajaunga.",
+        "spokenText": "भैया, आप इस घंटी पर रहिए। दूसरी मैं बजाऊँगा।",
+        "pace": 1.04,
+        "pauseMs": 0,
+        "startMs": 0
+      }
+    ],
+    "alternatives": []
+  },
+  "rama_memory": {
+    "id": "rama_memory",
+    "speakerId": "rama",
+    "speakerName": "Shri Ram",
+    "voiceProfile": "rama",
+    "emotion": "peaceful",
+    "subtitle": "Isi tarah ki shaakh ke neeche Vishwamitra ne hamein nadi ka geet sunaya tha.",
+    "spokenText": "इसी तरह की शाख के नीचे विश्वामित्र ने हमें नदी का गीत सुनाया था।",
+    "audioFile": "rama/rama_memory.ogg",
+    "context": "Forest conversation",
+    "style": "Warm and composed",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 5344,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Isi tarah ki shaakh ke neeche Vishwamitra ne hamein nadi ka geet sunaya tha.",
+        "spokenText": "इसी तरह की शाख के नीचे विश्वामित्र ने हमें नदी का गीत सुनाया था।",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "teacher_gift": {
+    "id": "teacher_gift",
+    "speakerId": "vishwamitra",
+    "speakerName": "Vishwamitra",
+    "voiceProfile": "vishwamitra",
+    "emotion": "happy",
+    "subtitle": "Ab tumne hawa ki taal sun li. Isi ke saath udaan bharna.",
+    "spokenText": "अब तुमने हवा की ताल सुन ली। इसी के साथ उड़ान भरना।",
+    "audioFile": "vishwamitra/teacher_gift.ogg",
+    "context": "Forest conversation",
+    "style": "Wise and firm",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 4333,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Ab tumne hawa ki taal sun li.",
+        "spokenText": "अब तुमने हवा की ताल सुन ली।",
+        "startMs": 0,
+        "pace": 1,
+        "pauseMs": 0
+      },
+      {
+        "subtitle": "Isi ke saath udaan bharna.",
+        "spokenText": "इसी के साथ उड़ान भरना।",
+        "startMs": 2388,
+        "pace": 1,
+        "pauseMs": 0
+      }
+    ]
+  },
+  "teacher_song": {
+    "id": "teacher_song",
+    "speakerId": "vishwamitra",
+    "speakerName": "Vishwamitra",
+    "voiceProfile": "vishwamitra",
+    "emotion": "peaceful",
+    "subtitle": "Pehle nadi ki teen dhwaniyan suno. Baayen, daayen, phir beech mein.",
+    "spokenText": "पहले नदी की तीन ध्वनियाँ सुनो। बाएँ, दाएँ, फिर बीच में।",
+    "audioFile": "vishwamitra/teacher_song.ogg",
+    "context": "Forest conversation",
+    "style": "Wise and firm",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 4438,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Pehle nadi ki teen dhwaniyan suno.",
+        "spokenText": "पहले नदी की तीन ध्वनियाँ सुनो।",
+        "startMs": 0,
+        "pace": 1,
+        "pauseMs": 0
+      },
+      {
+        "subtitle": "Baayen, daayen, phir beech mein.",
+        "spokenText": "बाएँ, दाएँ, फिर बीच में।",
+        "startMs": 2466,
+        "pace": 1,
+        "pauseMs": 0
+      }
+    ]
+  },
+  "keeper_free": {
+    "id": "keeper_free",
+    "speakerId": "mayuraksha",
+    "speakerName": "Mayuraksha",
+    "voiceProfile": "mayuraksha",
+    "emotion": "peaceful",
+    "subtitle": "Maine apni hi aawaaz suni. Shayad ab main apne saathiyon ko jaane de sakta hoon.",
+    "spokenText": "मैंने अपनी ही आवाज़ सुनी। शायद अब मैं अपने साथियों को जाने दे सकता हूँ।",
+    "audioFile": "mayuraksha/keeper_free.ogg",
+    "context": "Forest conversation",
+    "style": "Lonely and guarded",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 6594,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Maine apni hi aawaaz suni.",
+        "spokenText": "मैंने अपनी ही आवाज़ सुनी।",
+        "startMs": 0,
+        "pace": 1,
+        "pauseMs": 0
+      },
+      {
+        "subtitle": "Shayad ab main apne saathiyon ko jaane de sakta hoon.",
+        "spokenText": "शायद अब मैं अपने साथियों को जाने दे सकता हूँ।",
+        "startMs": 2355,
+        "pace": 1,
+        "pauseMs": 0
+      }
+    ]
+  },
+  "brother_today": {
+    "id": "brother_today",
+    "speakerId": "lakshman",
+    "speakerName": "Lakshman",
+    "voiceProfile": "lakshman",
+    "emotion": "happy",
+    "subtitle": "Bhaiya, aaj kaunsi pagdandi chunein?",
+    "spokenText": "भैया, आज कौन सी पगडंडी चुनें?",
+    "audioFile": "lakshman/brother_today.ogg",
+    "context": "Forest conversation",
+    "style": "Young and energetic",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 2287,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Bhaiya, aaj kaunsi pagdandi chunein?",
+        "spokenText": "भैया, आज कौन सी पगडंडी चुनें?",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "brother_cave": {
+    "id": "brother_cave",
+    "speakerId": "lakshman",
+    "speakerName": "Lakshman",
+    "voiceProfile": "lakshman",
+    "context": "On the trail · Remembering the keeper",
+    "emotion": "reflective",
+    "intensity": 3,
+    "style": "Share a private memory, almost amused at the end",
+    "emphasis": "सुनी",
+    "gapMs": 540,
+    "source": "supertonic",
+    "voice": "M1",
+    "review": "pending",
+    "audioFile": "lakshman/brother_cave.v7-01.ogg",
+    "durationMs": 5321,
+    "subtitle": "Gufa mein har taraf aapki aawaaz thi. Par meri baat sirf aapne suni. Tabhi pehchaan gaya.",
+    "spokenText": "गुफा में हर तरफ़ आपकी आवाज़ थी। पर मेरी बात सिर्फ़ आपने सुनी। तभी पहचान गया।",
+    "beats": [
+      {
+        "subtitle": "Gufa mein har taraf aapki aawaaz thi.",
+        "spokenText": "गुफा में हर तरफ़ आपकी आवाज़ थी।",
+        "pace": 0.98,
+        "pauseMs": 300,
+        "startMs": 0
+      },
+      {
+        "subtitle": "Par meri baat sirf aapne suni.",
+        "spokenText": "पर मेरी बात सिर्फ़ आपने सुनी।",
+        "pace": 0.96,
+        "pauseMs": 240,
+        "startMs": 2198
+      },
+      {
+        "subtitle": "Tabhi pehchaan gaya.",
+        "spokenText": "तभी पहचान गया।",
+        "pace": 1,
+        "pauseMs": 0,
+        "startMs": 4144
+      }
+    ],
+    "alternatives": []
+  },
+  "brother_feather": {
+    "id": "brother_feather",
+    "speakerId": "lakshman",
+    "speakerName": "Lakshman",
+    "voiceProfile": "lakshman",
+    "context": "On the trail · Remembering the keeper",
+    "emotion": "compassionate",
+    "intensity": 2,
+    "style": "Answer the question simply before explaining the gift",
+    "emphasis": "पंख",
+    "gapMs": 460,
+    "source": "supertonic",
+    "voice": "M1",
+    "review": "pending",
+    "audioFile": "lakshman/brother_feather.v7-02.ogg",
+    "durationMs": 4566,
+    "subtitle": "Maine ek pankh wahin chhod diya. Kabhi use akela lage, toh hum dono yaad aa jaayen.",
+    "spokenText": "मैंने एक पंख वहीं छोड़ दिया। कभी उसे अकेला लगे, तो हम दोनों याद आ जाएँ।",
+    "beats": [
+      {
+        "subtitle": "Maine ek pankh wahin chhod diya.",
+        "spokenText": "मैंने एक पंख वहीं छोड़ दिया।",
+        "pace": 0.93,
+        "pauseMs": 310,
+        "startMs": 0
+      },
+      {
+        "subtitle": "Kabhi use akela lage, toh hum dono yaad aa jaayen.",
+        "spokenText": "कभी उसे अकेला लगे, तो हम दोनों याद आ जाएँ।",
+        "pace": 0.99,
+        "pauseMs": 0,
+        "startMs": 1959
+      }
+    ],
+    "alternatives": []
+  },
+  "rama_lamp": {
+    "id": "rama_lamp",
+    "speakerId": "rama",
+    "speakerName": "Shri Ram",
+    "voiceProfile": "rama",
+    "context": "On the trail · Remembering the keeper",
+    "emotion": "joyful",
+    "intensity": 2,
+    "style": "Share the idea with a smile",
+    "emphasis": "दीप",
+    "gapMs": 490,
+    "source": "supertonic",
+    "voice": "M4",
+    "review": "pending",
+    "audioFile": "rama/rama_lamp.v7-01.ogg",
+    "durationMs": 2533,
+    "subtitle": "Agli baar uske liye ashram se ek deep le chalenge.",
+    "spokenText": "अगली बार उसके लिए आश्रम से एक दीप ले चलेंगे।",
+    "beats": [
+      {
+        "subtitle": "Agli baar uske liye ashram se ek deep le chalenge.",
+        "spokenText": "अगली बार उसके लिए आश्रम से एक दीप ले चलेंगे।",
+        "pace": 1,
+        "pauseMs": 0,
+        "startMs": 0
+      }
+    ],
+    "alternatives": []
+  },
+  "brother_rest": {
+    "id": "brother_rest",
+    "speakerId": "lakshman",
+    "speakerName": "Lakshman",
+    "voiceProfile": "lakshman",
+    "emotion": "peaceful",
+    "subtitle": "Aaj jaldi nahin hai. Chaliye, nadi ke kinare thodi der baithte hain.",
+    "spokenText": "आज जल्दी नहीं है। चलिए, नदी के किनारे थोड़ी देर बैठते हैं।",
+    "audioFile": "lakshman/brother_rest.ogg",
+    "context": "Forest conversation",
+    "style": "Young and energetic",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 4586,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Aaj jaldi nahin hai.",
+        "spokenText": "आज जल्दी नहीं है।",
+        "startMs": 0,
+        "pace": 1,
+        "pauseMs": 0
+      },
+      {
+        "subtitle": "Chaliye, nadi ke kinare thodi der baithte hain.",
+        "spokenText": "चलिए, नदी के किनारे थोड़ी देर बैठते हैं।",
+        "startMs": 1368,
+        "pace": 1,
+        "pauseMs": 0
+      }
+    ]
+  },
+  "note_bark": {
+    "id": "note_bark",
+    "speakerId": "puzzle_narrator",
+    "speakerName": "Puzzle narrator",
+    "voiceProfile": "puzzle_narrator",
+    "emotion": "mysterious",
+    "subtitle": "Lakshman ne ped par teen pankh banaye hain. Purab mein ek rishi unhi pankhon ko dekh rahe hain.",
+    "spokenText": "लक्ष्मण ने पेड़ पर तीन पंख बनाए हैं। पूरब में एक ऋषि उन्हीं पंखों को देख रहे हैं।",
+    "audioFile": "puzzle_narrator/note_bark.ogg",
+    "context": "Inscription",
+    "style": "Soft and mysterious",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 7037,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Lakshman ne ped par teen pankh banaye hain.",
+        "spokenText": "लक्ष्मण ने पेड़ पर तीन पंख बनाए हैं।",
+        "startMs": 0,
+        "pace": 1,
+        "pauseMs": 0
+      },
+      {
+        "subtitle": "Purab mein ek rishi unhi pankhon ko dekh rahe hain.",
+        "spokenText": "पूरब में एक ऋषि उन्हीं पंखों को देख रहे हैं।",
+        "startMs": 3167,
+        "pace": 1,
+        "pauseMs": 0
+      }
+    ]
+  },
+  "note_mural": {
+    "id": "note_mural",
+    "speakerId": "puzzle_narrator",
+    "speakerName": "Puzzle narrator",
+    "voiceProfile": "puzzle_narrator",
+    "context": "Sky stones · The carved day",
+    "emotion": "mysterious",
+    "intensity": 2,
+    "style": "Tell a tiny story, hinge on the change of light",
+    "emphasis": "कमल",
+    "gapMs": 520,
+    "source": "supertonic",
+    "voice": "F2",
+    "review": "pending",
+    "audioFile": "puzzle_narrator/note_mural.v7-02.ogg",
+    "durationMs": 6525,
+    "subtitle": "Sooraj ki pehli kiran se kamal khila. Chaand aaya, toh woh so gaya. Ab isi tarah patthar sajao aur deep jalao.",
+    "spokenText": "सूरज की पहली किरण से कमल खिला। चाँद आया, तो वो सो गया। अब इसी तरह पत्थर सजाओ और दीप जलाओ।",
+    "beats": [
+      {
+        "subtitle": "Sooraj ki pehli kiran se kamal khila.",
+        "spokenText": "सूरज की पहली किरण से कमल खिला।",
+        "pace": 0.94,
+        "pauseMs": 330,
+        "startMs": 0
+      },
+      {
+        "subtitle": "Chaand aaya, toh woh so gaya.",
+        "spokenText": "चाँद आया, तो वो सो गया।",
+        "pace": 0.95,
+        "pauseMs": 250,
+        "startMs": 2402
+      },
+      {
+        "subtitle": "Ab isi tarah patthar sajao aur deep jalao.",
+        "spokenText": "अब इसी तरह पत्थर सजाओ और दीप जलाओ।",
+        "pace": 0.9,
+        "pauseMs": 0,
+        "startMs": 3932
+      }
+    ],
+    "alternatives": []
+  },
+  "note_leafA": {
+    "id": "note_leafA",
+    "speakerId": "puzzle_narrator",
+    "speakerName": "Puzzle narrator",
+    "voiceProfile": "puzzle_narrator",
+    "emotion": "mysterious",
+    "subtitle": "Pehle beej, phir jad.  •  Seed → Root",
+    "spokenText": "पहले बीज, फिर जड़।",
+    "audioFile": "puzzle_narrator/note_leafA.ogg",
+    "context": "Inscription",
+    "style": "Soft and mysterious",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 1931,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Pehle beej, phir jad.  •  Seed → Root",
+        "spokenText": "पहले बीज, फिर जड़।",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "note_leafB": {
+    "id": "note_leafB",
+    "speakerId": "puzzle_narrator",
+    "speakerName": "Puzzle narrator",
+    "voiceProfile": "puzzle_narrator",
+    "emotion": "mysterious",
+    "subtitle": "Phir kali aur aakhir mein phool.  •  Bud → Bloom",
+    "spokenText": "फिर कली और आखिर में फूल।",
+    "audioFile": "puzzle_narrator/note_leafB.ogg",
+    "context": "Inscription",
+    "style": "Soft and mysterious",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 2305,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Phir kali aur aakhir mein phool.  •  Bud → Bloom",
+        "spokenText": "फिर कली और आखिर में फूल।",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "note_archiveGift": {
+    "id": "note_archiveGift",
+    "speakerId": "puzzle_narrator",
+    "speakerName": "Puzzle narrator",
+    "voiceProfile": "puzzle_narrator",
+    "emotion": "mysterious",
+    "subtitle": "Raat ko jab bhi koi yatri is raaste se guzra, usne agle yatri ke liye ek deep chhod diya.",
+    "spokenText": "रात को जब भी कोई यात्री इस रास्ते से गुज़रा, उसने अगले यात्री के लिए एक दीप छोड़ दिया।",
+    "audioFile": "puzzle_narrator/note_archiveGift.ogg",
+    "context": "Inscription",
+    "style": "Soft and mysterious",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 7797,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Raat ko jab bhi koi yatri is raaste se guzra, usne agle yatri ke liye ek deep chhod diya.",
+        "spokenText": "रात को जब भी कोई यात्री इस रास्ते से गुज़रा, उसने अगले यात्री के लिए एक दीप छोड़ दिया।",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "note_trace": {
+    "id": "note_trace",
+    "speakerId": "lakshman",
+    "speakerName": "Lakshman",
+    "voiceProfile": "lakshman",
+    "emotion": "mysterious",
+    "subtitle": "Bhaiya, paani mein mera chehra ulta tha. Rakshak ki pukaar bhi ulte kram mein lautana. Aage darpanon mein raasta hai.",
+    "spokenText": "भैया, पानी में मेरा चेहरा उल्टा था। रक्षक की पुकार भी उल्टे क्रम में लौटाना। आगे दर्पणों में रास्ता है।",
+    "audioFile": "lakshman/note_trace.ogg",
+    "context": "Inscription",
+    "style": "Young and energetic",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 8478,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Bhaiya, paani mein mera chehra ulta tha.",
+        "spokenText": "भैया, पानी में मेरा चेहरा उल्टा था।",
+        "startMs": 0,
+        "pace": 1,
+        "pauseMs": 0
+      },
+      {
+        "subtitle": "Rakshak ki pukaar bhi ulte kram mein lautana.",
+        "spokenText": "रक्षक की पुकार भी उल्टे क्रम में लौटाना।",
+        "startMs": 2938,
+        "pace": 1,
+        "pauseMs": 0
+      },
+      {
+        "subtitle": "Aage darpanon mein raasta hai.",
+        "spokenText": "आगे दर्पणों में रास्ता है।",
+        "startMs": 6296,
+        "pace": 1,
+        "pauseMs": 0
+      }
+    ]
+  },
+  "note_shrineWall": {
+    "id": "note_shrineWall",
+    "speakerId": "puzzle_narrator",
+    "speakerName": "Puzzle narrator",
+    "voiceProfile": "puzzle_narrator",
+    "emotion": "mysterious",
+    "subtitle": "Jal mein din ulta chalta hai.   ☾    ❀    ☀",
+    "spokenText": "जल में दिन उल्टा चलता है। चाँद, कमल, सूरज।",
+    "audioFile": "puzzle_narrator/note_shrineWall.ogg",
+    "context": "Inscription",
+    "style": "Soft and mysterious",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 4363,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Jal mein din ulta chalta hai.",
+        "spokenText": "जल में दिन उल्टा चलता है।",
+        "startMs": 0,
+        "pace": 1,
+        "pauseMs": 0
+      },
+      {
+        "subtitle": "☾    ❀    ☀",
+        "spokenText": "चाँद, कमल, सूरज।",
+        "startMs": 2660,
+        "pace": 1,
+        "pauseMs": 0
+      }
+    ]
+  },
+  "note_prismNote": {
+    "id": "note_prismNote",
+    "speakerId": "puzzle_narrator",
+    "speakerName": "Puzzle narrator",
+    "voiceProfile": "puzzle_narrator",
+    "emotion": "mysterious",
+    "subtitle": "Chaand ki kiran ko chaaron darpanon se modkar kamal tak pahunchao. Pehle upar, phir daayen.",
+    "spokenText": "चाँद की किरण को चारों दर्पणों से मोड़कर कमल तक पहुँचाओ। पहले ऊपर, फिर दाएँ।",
+    "audioFile": "puzzle_narrator/note_prismNote.ogg",
+    "context": "Inscription",
+    "style": "Soft and mysterious",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 7212,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Chaand ki kiran ko chaaron darpanon se modkar kamal tak pahunchao.",
+        "spokenText": "चाँद की किरण को चारों दर्पणों से मोड़कर कमल तक पहुँचाओ।",
+        "startMs": 0,
+        "pace": 1,
+        "pauseMs": 0
+      },
+      {
+        "subtitle": "Pehle upar, phir daayen.",
+        "spokenText": "पहले ऊपर, फिर दाएँ।",
+        "startMs": 5360,
+        "pace": 1,
+        "pauseMs": 0
+      }
+    ]
+  },
+  "note_plume": {
+    "id": "note_plume",
+    "speakerId": "puzzle_narrator",
+    "speakerName": "Puzzle narrator",
+    "voiceProfile": "puzzle_narrator",
+    "emotion": "mysterious",
+    "subtitle": "Aakhri swar se shuru karo. Rakshak ko ulte kram mein jawaab do.",
+    "spokenText": "आखिरी स्वर से शुरू करो। रक्षक को उल्टे क्रम में जवाब दो।",
+    "audioFile": "puzzle_narrator/note_plume.ogg",
+    "context": "Inscription",
+    "style": "Soft and mysterious",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 5356,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Aakhri swar se shuru karo.",
+        "spokenText": "आखिरी स्वर से शुरू करो।",
+        "startMs": 0,
+        "pace": 1,
+        "pauseMs": 0
+      },
+      {
+        "subtitle": "Rakshak ko ulte kram mein jawaab do.",
+        "spokenText": "रक्षक को उल्टे क्रम में जवाब दो।",
+        "startMs": 2240,
+        "pace": 1,
+        "pauseMs": 0
+      }
+    ]
+  },
+  "note_keeper": {
+    "id": "note_keeper",
+    "speakerId": "puzzle_narrator",
+    "speakerName": "Puzzle narrator",
+    "voiceProfile": "puzzle_narrator",
+    "emotion": "mysterious",
+    "subtitle": "Mayuraksha ne aaj pehli baar apne pankh samet liye.",
+    "spokenText": "मयूराक्ष ने आज पहली बार अपने पंख समेट लिए।",
+    "audioFile": "puzzle_narrator/note_keeper.ogg",
+    "context": "Inscription",
+    "style": "Soft and mysterious",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 3778,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Mayuraksha ne aaj pehli baar apne pankh samet liye.",
+        "spokenText": "मयूराक्ष ने आज पहली बार अपने पंख समेट लिए।",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "note_basket": {
+    "id": "note_basket",
+    "speakerId": "puzzle_narrator",
+    "speakerName": "Puzzle narrator",
+    "voiceProfile": "puzzle_narrator",
+    "emotion": "mysterious",
+    "subtitle": "Ghosla ❀ Paanch pankhudiyan · Nadi ☾ Ardhchandra · Gufa ✦ Taara",
+    "spokenText": "घोंसला, पाँच पंखुड़ियाँ। नदी, अर्धचंद्र। गुफा, तारा।",
+    "audioFile": "puzzle_narrator/note_basket.ogg",
+    "context": "Inscription",
+    "style": "Soft and mysterious",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 5933,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Ghosla ❀ Paanch pankhudiyan · Nadi ☾ Ardhchandra · Gufa ✦ Taara",
+        "spokenText": "घोंसला, पाँच पंखुड़ियाँ। नदी, अर्धचंद्र। गुफा, तारा।",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "room_grove": {
+    "id": "room_grove",
+    "speakerId": "narrator",
+    "speakerName": "Narrator",
+    "voiceProfile": "narrator",
+    "emotion": "peaceful",
+    "subtitle": "Sita ashram mein surakshit hain. Lakshman ki aawaaz is nadi ke paas kho gayi thi.",
+    "spokenText": "सीता आश्रम में सुरक्षित हैं। लक्ष्मण की आवाज़ इस नदी के पास खो गई थी।",
+    "audioFile": "narrator/room_grove.ogg",
+    "context": "Arrival",
+    "style": "Deliberate epic baritone",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 6409,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Sita ashram mein surakshit hain.",
+        "spokenText": "सीता आश्रम में सुरक्षित हैं।",
+        "startMs": 0,
+        "pace": 1,
+        "pauseMs": 0
+      },
+      {
+        "subtitle": "Lakshman ki aawaaz is nadi ke paas kho gayi thi.",
+        "spokenText": "लक्ष्मण की आवाज़ इस नदी के पास खो गई थी।",
+        "startMs": 2639,
+        "pace": 1,
+        "pauseMs": 0
+      }
+    ]
+  },
+  "room_ashram": {
+    "id": "room_ashram",
+    "speakerId": "narrator",
+    "speakerName": "Narrator",
+    "voiceProfile": "narrator",
+    "emotion": "peaceful",
+    "subtitle": "Vrikshon ke beech ek surakshit aangan. Yahan se van ki har dhwani sunai deti hai.",
+    "spokenText": "वृक्षों के बीच एक सुरक्षित आँगन। यहाँ से वन की हर ध्वनि सुनाई देती है।",
+    "audioFile": "narrator/room_ashram.ogg",
+    "context": "Arrival",
+    "style": "Deliberate epic baritone",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 6216,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Vrikshon ke beech ek surakshit aangan.",
+        "spokenText": "वृक्षों के बीच एक सुरक्षित आँगन।",
+        "startMs": 0,
+        "pace": 1,
+        "pauseMs": 0
+      },
+      {
+        "subtitle": "Yahan se van ki har dhwani sunai deti hai.",
+        "spokenText": "यहाँ से वन की हर ध्वनि सुनाई देती है।",
+        "startMs": 2883,
+        "pace": 1,
+        "pauseMs": 0
+      }
+    ]
+  },
+  "room_temple": {
+    "id": "room_temple",
+    "speakerId": "puzzle_narrator",
+    "speakerName": "Puzzle narrator",
+    "voiceProfile": "puzzle_narrator",
+    "emotion": "mysterious",
+    "subtitle": "Mandir ki deewaar par din ka poora chakra ukera gaya hai.",
+    "spokenText": "मंदिर की दीवार पर दिन का पूरा चक्र उकेरा गया है।",
+    "audioFile": "puzzle_narrator/room_temple.ogg",
+    "context": "Arrival",
+    "style": "Soft and mysterious",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 4116,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Mandir ki deewaar par din ka poora chakra ukera gaya hai.",
+        "spokenText": "मंदिर की दीवार पर दिन का पूरा चक्र उकेरा गया है।",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "room_sanctum": {
+    "id": "room_sanctum",
+    "speakerId": "divine_guidance",
+    "speakerName": "Divine guidance",
+    "voiceProfile": "divine_guidance",
+    "emotion": "peaceful",
+    "subtitle": "Patthar ke neeche jal ki dhwani hai. Ek mohar tumhara intezaar kar rahi hai.",
+    "spokenText": "पत्थर के नीचे जल की ध्वनि है। एक मोहर तुम्हारा इंतज़ार कर रही है।",
+    "audioFile": "divine_guidance/room_sanctum.ogg",
+    "context": "Arrival",
+    "style": "Airy and peaceful",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 5743,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Patthar ke neeche jal ki dhwani hai.",
+        "spokenText": "पत्थर के नीचे जल की ध्वनि है।",
+        "startMs": 0,
+        "pace": 1,
+        "pauseMs": 0
+      },
+      {
+        "subtitle": "Ek mohar tumhara intezaar kar rahi hai.",
+        "spokenText": "एक मोहर तुम्हारा इंतज़ार कर रही है।",
+        "startMs": 2602,
+        "pace": 1,
+        "pauseMs": 0
+      }
+    ]
+  },
+  "room_archive": {
+    "id": "room_archive",
+    "speakerId": "narrator",
+    "speakerName": "Narrator",
+    "voiceProfile": "narrator",
+    "emotion": "peaceful",
+    "subtitle": "Har pankti ke peeche kisi yatri ki yaad hai.",
+    "spokenText": "हर पंक्ति के पीछे किसी यात्री की याद है।",
+    "audioFile": "narrator/room_archive.ogg",
+    "context": "Arrival",
+    "style": "Deliberate epic baritone",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 3468,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Har pankti ke peeche kisi yatri ki yaad hai.",
+        "spokenText": "हर पंक्ति के पीछे किसी यात्री की याद है।",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "room_falls": {
+    "id": "room_falls",
+    "speakerId": "narrator",
+    "speakerName": "Narrator",
+    "voiceProfile": "narrator",
+    "emotion": "peaceful",
+    "subtitle": "Jharne ke peeche ki deewaar par Lakshman ke haath ka nishaan hai.",
+    "spokenText": "झरने के पीछे की दीवार पर लक्ष्मण के हाथ का निशान है।",
+    "audioFile": "narrator/room_falls.ogg",
+    "context": "Arrival",
+    "style": "Deliberate epic baritone",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 4315,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Jharne ke peeche ki deewaar par Lakshman ke haath ka nishaan hai.",
+        "spokenText": "झरने के पीछे की दीवार पर लक्ष्मण के हाथ का निशान है।",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "room_shrine": {
+    "id": "room_shrine",
+    "speakerId": "divine_guidance",
+    "speakerName": "Divine guidance",
+    "voiceProfile": "divine_guidance",
+    "emotion": "peaceful",
+    "subtitle": "Bujhe hue deep mein bhi kisi ki prarthana baaki hai.",
+    "spokenText": "बुझे हुए दीप में भी किसी की प्रार्थना बाकी है।",
+    "audioFile": "divine_guidance/room_shrine.ogg",
+    "context": "Arrival",
+    "style": "Airy and peaceful",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 3579,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Bujhe hue deep mein bhi kisi ki prarthana baaki hai.",
+        "spokenText": "बुझे हुए दीप में भी किसी की प्रार्थना बाकी है।",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "room_prism": {
+    "id": "room_prism",
+    "speakerId": "puzzle_narrator",
+    "speakerName": "Puzzle narrator",
+    "voiceProfile": "puzzle_narrator",
+    "emotion": "mysterious",
+    "subtitle": "Ek hi kiran hai, par har darpan mein uske anek roop hain.",
+    "spokenText": "एक ही किरण है, पर हर दर्पण में उसके अनेक रूप हैं।",
+    "audioFile": "puzzle_narrator/room_prism.ogg",
+    "context": "Arrival",
+    "style": "Soft and mysterious",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 4055,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Ek hi kiran hai, par har darpan mein uske anek roop hain.",
+        "spokenText": "एक ही किरण है, पर हर दर्पण में उसके अनेक रूप हैं।",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "room_roost": {
+    "id": "room_roost",
+    "speakerId": "mythology_narrator",
+    "speakerName": "Mythology narrator",
+    "voiceProfile": "mythology_narrator",
+    "emotion": "peaceful",
+    "subtitle": "Mayuraksha, is kahani ka kalpit rakshak, bhatke hue logon ko apni yaadon mein rok leta hai.",
+    "spokenText": "मयूराक्ष, इस कहानी का कल्पित रक्षक, भटके हुए लोगों को अपनी यादों में रोक लेता है।",
+    "audioFile": "mythology_narrator/room_roost.ogg",
+    "context": "Arrival",
+    "style": "Conversational storyteller",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 6555,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Mayuraksha, is kahani ka kalpit rakshak, bhatke hue logon ko apni yaadon mein rok leta hai.",
+        "spokenText": "मयूराक्ष, इस कहानी का कल्पित रक्षक, भटके हुए लोगों को अपनी यादों में रोक लेता है।",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "room_memory": {
+    "id": "room_memory",
+    "speakerId": "mythology_narrator",
+    "speakerName": "Mythology narrator",
+    "voiceProfile": "mythology_narrator",
+    "emotion": "peaceful",
+    "subtitle": "Vishwamitra ke saath guzare din. Is kalpit smriti mein dono bhai nadi ka geet sunte hain.",
+    "spokenText": "विश्वामित्र के साथ गुज़ारे दिन। इस कल्पित स्मृति में दोनों भाई नदी का गीत सुनते हैं।",
+    "audioFile": "mythology_narrator/room_memory.ogg",
+    "context": "Arrival",
+    "style": "Conversational storyteller",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 6715,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Vishwamitra ke saath guzare din.",
+        "spokenText": "विश्वामित्र के साथ गुज़ारे दिन।",
+        "startMs": 0,
+        "pace": 1,
+        "pauseMs": 0
+      },
+      {
+        "subtitle": "Is kalpit smriti mein dono bhai nadi ka geet sunte hain.",
+        "spokenText": "इस कल्पित स्मृति में दोनों भाई नदी का गीत सुनते हैं।",
+        "startMs": 2508,
+        "pace": 1,
+        "pauseMs": 0
+      }
+    ]
+  },
+  "film_court": {
+    "id": "film_court",
+    "speakerId": "narrator",
+    "speakerName": "Narrator",
+    "voiceProfile": "narrator",
+    "context": "Ayodhya · Before the coronation",
+    "emotion": "reflective",
+    "intensity": 2,
+    "style": "Open slowly, as if recalling a place you knew",
+    "emphasis": "अयोध्या",
+    "gapMs": 740,
+    "source": "supertonic",
+    "voice": "M2",
+    "review": "pending",
+    "audioFile": "narrator/film_court.v7-01.ogg",
+    "durationMs": 5083,
+    "subtitle": "Ayodhya… Saryu ke kinaare basi thi yeh nagari. Yahin raaj karte the Maharaj Dasharath.",
+    "spokenText": "अयोध्या। सरयू के किनारे बसी थी ये नगरी। यहीं राज करते थे महाराज दशरथ।",
+    "beats": [
+      {
+        "subtitle": "Ayodhya…",
+        "spokenText": "अयोध्या।",
+        "pace": 0.9,
+        "pauseMs": 420,
+        "startMs": 0
+      },
+      {
+        "subtitle": "Saryu ke kinaare basi thi yeh nagari.",
+        "spokenText": "सरयू के किनारे बसी थी ये नगरी।",
+        "pace": 0.95,
+        "pauseMs": 290,
+        "startMs": 1187
+      },
+      {
+        "subtitle": "Yahin raaj karte the Maharaj Dasharath.",
+        "spokenText": "यहीं राज करते थे महाराज दशरथ।",
+        "pace": 0.97,
+        "pauseMs": 0,
+        "startMs": 3229
+      }
+    ],
+    "alternatives": []
+  },
+  "film_sons": {
+    "id": "film_sons",
+    "speakerId": "narrator",
+    "speakerName": "Narrator",
+    "voiceProfile": "narrator",
+    "context": "Ayodhya · Before the coronation",
+    "emotion": "joyful",
+    "intensity": 2,
+    "style": "Warm family introduction, let the names land",
+    "emphasis": "राम",
+    "gapMs": 610,
+    "source": "supertonic",
+    "voice": "M2",
+    "review": "pending",
+    "audioFile": "narrator/film_sons.v7-01.ogg",
+    "durationMs": 6788,
+    "subtitle": "Unke chaar bete the. Ram, Bharat, Lakshman aur Shatrughna. Ram par toh poori Ayodhya jaan chhidakti thi.",
+    "spokenText": "उनके चार बेटे थे। राम, भरत, लक्ष्मण और शत्रुघ्न। राम पर तो पूरी अयोध्या जान छिड़कती थी।",
+    "beats": [
+      {
+        "subtitle": "Unke chaar bete the. Ram, Bharat, Lakshman aur Shatrughna.",
+        "spokenText": "उनके चार बेटे थे। राम, भरत, लक्ष्मण और शत्रुघ्न।",
+        "pace": 0.98,
+        "pauseMs": 320,
+        "startMs": 0
+      },
+      {
+        "subtitle": "Ram par toh poori Ayodhya jaan chhidakti thi.",
+        "spokenText": "राम पर तो पूरी अयोध्या जान छिड़कती थी।",
+        "pace": 0.96,
+        "pauseMs": 0,
+        "startMs": 4309
+      }
+    ],
+    "alternatives": []
+  },
+  "film_manthara": {
+    "id": "film_manthara",
+    "speakerId": "narrator",
+    "speakerName": "Narrator",
+    "voiceProfile": "narrator",
+    "context": "Ayodhya · Before the coronation",
+    "emotion": "concerned",
+    "intensity": 2,
+    "style": "Draw closer as the court falls quiet",
+    "emphasis": "मंथरा",
+    "gapMs": 630,
+    "source": "supertonic",
+    "voice": "M2",
+    "review": "pending",
+    "audioFile": "narrator/film_manthara.v7-01.ogg",
+    "durationMs": 2995,
+    "subtitle": "Usi raat, Manthara ne Kaikeyi ko do vachan yaad dilaaye.",
+    "spokenText": "उसी रात, मंथरा ने कैकेयी को दो वचन याद दिलाए।",
+    "beats": [
+      {
+        "subtitle": "Usi raat, Manthara ne Kaikeyi ko do vachan yaad dilaaye.",
+        "spokenText": "उसी रात, मंथरा ने कैकेयी को दो वचन याद दिलाए।",
+        "pace": 0.96,
+        "pauseMs": 0,
+        "startMs": 0
+      }
+    ],
+    "alternatives": []
+  },
+  "film_vows": {
+    "id": "film_vows",
+    "speakerId": "kaikeyi",
+    "speakerName": "Mata Kaikeyi",
+    "voiceProfile": "kaikeyi",
+    "context": "The two promises · A private audience",
+    "emotion": "determined",
+    "intensity": 3,
+    "style": "Address him gently, then hold your ground",
+    "emphasis": "दो वचन",
+    "gapMs": 480,
+    "source": "supertonic",
+    "voice": "F3",
+    "review": "pending",
+    "audioFile": "kaikeyi/film_vows.v7-01.ogg",
+    "durationMs": 5342,
+    "subtitle": "Maharaj, aapne mujhe do vachan diye the. Aaj unhe poora karne ka samay aa gaya hai.",
+    "spokenText": "महाराज, आपने मुझे दो वचन दिए थे। आज उन्हें पूरा करने का समय आ गया है।",
+    "beats": [
+      {
+        "subtitle": "Maharaj, aapne mujhe do vachan diye the.",
+        "spokenText": "महाराज, आपने मुझे दो वचन दिए थे।",
+        "pace": 0.96,
+        "pauseMs": 330,
+        "startMs": 0
+      },
+      {
+        "subtitle": "Aaj unhe poora karne ka samay aa gaya hai.",
+        "spokenText": "आज उन्हें पूरा करने का समय आ गया है।",
+        "pace": 1,
+        "pauseMs": 0,
+        "startMs": 2720
+      }
+    ],
+    "alternatives": []
+  },
+  "film_king": {
+    "id": "film_king",
+    "speakerId": "dasharath",
+    "speakerName": "Maharaja Dasharath",
+    "voiceProfile": "dasharath",
+    "context": "The two promises · A private audience",
+    "emotion": "concerned",
+    "intensity": 2,
+    "style": "An intimate question before the shock",
+    "emphasis": "कैकेयी",
+    "gapMs": 380,
+    "source": "supertonic",
+    "voice": "M5",
+    "review": "pending",
+    "audioFile": "dasharath/film_king.v7-01.ogg",
+    "durationMs": 1864,
+    "subtitle": "Kaho, Kaikeyi. Kya chahti ho tum?",
+    "spokenText": "कहो, कैकेयी। क्या चाहती हो तुम?",
+    "beats": [
+      {
+        "subtitle": "Kaho, Kaikeyi. Kya chahti ho tum?",
+        "spokenText": "कहो, कैकेयी। क्या चाहती हो तुम?",
+        "pace": 0.99,
+        "pauseMs": 0,
+        "startMs": 0
+      }
+    ],
+    "alternatives": []
+  },
+  "film_exile": {
+    "id": "film_exile",
+    "speakerId": "kaikeyi",
+    "speakerName": "Mata Kaikeyi",
+    "voiceProfile": "kaikeyi",
+    "context": "The two promises · A private audience",
+    "emotion": "authoritative",
+    "intensity": 4,
+    "style": "First request firm, harder to say the second",
+    "emphasis": "चौदह बरस",
+    "gapMs": 760,
+    "source": "supertonic",
+    "voice": "F3",
+    "review": "pending",
+    "audioFile": "kaikeyi/film_exile.v7-01.ogg",
+    "durationMs": 4775,
+    "subtitle": "Rajtilak Bharat ka ho. Aur Ram… chaudah baras ke liye van jaayen.",
+    "spokenText": "राजतिलक भरत का हो। और राम, चौदह बरस के लिए वन जाएँ।",
+    "beats": [
+      {
+        "subtitle": "Rajtilak Bharat ka ho.",
+        "spokenText": "राजतिलक भरत का हो।",
+        "pace": 0.99,
+        "pauseMs": 570,
+        "startMs": 0
+      },
+      {
+        "subtitle": "Aur Ram… chaudah baras ke liye van jaayen.",
+        "spokenText": "और राम, चौदह बरस के लिए वन जाएँ।",
+        "pace": 0.93,
+        "pauseMs": 0,
+        "startMs": 2147
+      }
+    ],
+    "alternatives": []
+  },
+  "film_grief": {
+    "id": "film_grief",
+    "speakerId": "dasharath",
+    "speakerName": "Maharaja Dasharath",
+    "voiceProfile": "dasharath",
+    "context": "The two promises · A private audience",
+    "emotion": "sorrowful",
+    "intensity": 5,
+    "style": "Disbelief first, then the king loses his composure",
+    "emphasis": "राम",
+    "gapMs": 1080,
+    "source": "supertonic",
+    "voice": "M5",
+    "review": "pending",
+    "audioFile": "dasharath/film_grief.v7-01.ogg",
+    "durationMs": 3712,
+    "subtitle": "Ram ko van bhej doon? Kaikeyi, yeh kya maang liya tumne?",
+    "spokenText": "राम को वन भेज दूँ? कैकेयी, ये क्या माँग लिया तुमने?",
+    "beats": [
+      {
+        "subtitle": "Ram ko van bhej doon?",
+        "spokenText": "राम को वन भेज दूँ?",
+        "pace": 0.93,
+        "pauseMs": 560,
+        "startMs": 0
+      },
+      {
+        "subtitle": "Kaikeyi, yeh kya maang liya tumne?",
+        "spokenText": "कैकेयी, ये क्या माँग लिया तुमने?",
+        "pace": 0.9,
+        "pauseMs": 0,
+        "startMs": 1799
+      }
+    ],
+    "alternatives": []
+  },
+  "film_duty": {
+    "id": "film_duty",
+    "speakerId": "rama",
+    "speakerName": "Shri Ram",
+    "voiceProfile": "rama",
+    "context": "Farewell · Family gathers around the king",
+    "emotion": "reassuring",
+    "intensity": 3,
+    "style": "Comfort the father before accepting the duty",
+    "emphasis": "वचन",
+    "gapMs": 490,
+    "source": "supertonic",
+    "voice": "M4",
+    "review": "pending",
+    "audioFile": "rama/film_duty.v7-01.ogg",
+    "durationMs": 3487,
+    "subtitle": "Pitashri, aap chinta mat kijiye. Aapka vachan main nibhaunga.",
+    "spokenText": "पिताश्री, आप चिंता मत कीजिए। आपका वचन मैं निभाऊँगा।",
+    "beats": [
+      {
+        "subtitle": "Pitashri, aap chinta mat kijiye.",
+        "spokenText": "पिताश्री, आप चिंता मत कीजिए।",
+        "pace": 0.97,
+        "pauseMs": 250,
+        "startMs": 0
+      },
+      {
+        "subtitle": "Aapka vachan main nibhaunga.",
+        "spokenText": "आपका वचन मैं निभाऊँगा।",
+        "pace": 1,
+        "pauseMs": 0,
+        "startMs": 2170
+      }
+    ],
+    "alternatives": []
+  },
+  "film_sita": {
+    "id": "film_sita",
+    "speakerId": "sita",
+    "speakerName": "Mata Sita",
+    "voiceProfile": "sita",
+    "context": "Farewell · Family gathers around the king",
+    "emotion": "determined",
+    "intensity": 3,
+    "style": "A decision, gently but already made",
+    "emphasis": "साथ",
+    "gapMs": 300,
+    "source": "supertonic",
+    "voice": "F1",
+    "review": "pending",
+    "audioFile": "sita/film_sita.v7-01.ogg",
+    "durationMs": 1727,
+    "subtitle": "Prabhu, main bhi aapke saath chalungi.",
+    "spokenText": "प्रभु, मैं भी आपके साथ चलूँगी।",
+    "beats": [
+      {
+        "subtitle": "Prabhu, main bhi aapke saath chalungi.",
+        "spokenText": "प्रभु, मैं भी आपके साथ चलूँगी।",
+        "pace": 0.99,
+        "pauseMs": 0,
+        "startMs": 0
+      }
+    ],
+    "alternatives": []
+  },
+  "film_brother": {
+    "id": "film_brother",
+    "speakerId": "lakshman",
+    "speakerName": "Lakshman",
+    "voiceProfile": "lakshman",
+    "context": "Farewell · Family gathers around the king",
+    "emotion": "devotional",
+    "intensity": 3,
+    "style": "Gently interrupt, then make a promise",
+    "emphasis": "भैया",
+    "gapMs": 650,
+    "source": "supertonic",
+    "voice": "M1",
+    "review": "pending",
+    "audioFile": "lakshman/film_brother.v7-02.ogg",
+    "durationMs": 3513,
+    "subtitle": "Bhaiya, meri baat bhi toh suniye. Main bhi aapke saath chalunga.",
+    "spokenText": "भैया, मेरी बात भी तो सुनिए। मैं भी आपके साथ चलूँगा।",
+    "beats": [
+      {
+        "subtitle": "Bhaiya, meri baat bhi toh suniye.",
+        "spokenText": "भैया, मेरी बात भी तो सुनिए।",
+        "pace": 0.97,
+        "pauseMs": 220,
+        "startMs": 0
+      },
+      {
+        "subtitle": "Main bhi aapke saath chalunga.",
+        "spokenText": "मैं भी आपके साथ चलूँगा।",
+        "pace": 1,
+        "pauseMs": 0,
+        "startMs": 2013
+      }
+    ],
+    "alternatives": []
+  },
+  "film_road": {
+    "id": "film_road",
+    "speakerId": "narrator",
+    "speakerName": "Narrator",
+    "voiceProfile": "narrator",
+    "context": "Farewell · Family gathers around the king",
+    "emotion": "reflective",
+    "intensity": 3,
+    "style": "Watch the city recede before the forest appears",
+    "emphasis": "वन",
+    "gapMs": 750,
+    "source": "supertonic",
+    "voice": "M2",
+    "review": "pending",
+    "audioFile": "narrator/film_road.v7-01.ogg",
+    "durationMs": 3798,
+    "subtitle": "Peechhe chhoot gayi Ayodhya. Teeno ke saamne ab van ki pagdandi thi.",
+    "spokenText": "पीछे छूट गई अयोध्या। तीनों के सामने अब वन की पगडंडी थी।",
+    "beats": [
+      {
+        "subtitle": "Peechhe chhoot gayi Ayodhya.",
+        "spokenText": "पीछे छूट गई अयोध्या।",
+        "pace": 0.93,
+        "pauseMs": 340,
+        "startMs": 0
+      },
+      {
+        "subtitle": "Teeno ke saamne ab van ki pagdandi thi.",
+        "spokenText": "तीनों के सामने अब वन की पगडंडी थी।",
+        "pace": 0.97,
+        "pauseMs": 0,
+        "startMs": 1742
+      }
+    ],
+    "alternatives": []
+  },
+  "film_title": {
+    "id": "film_title",
+    "speakerId": "narrator",
+    "speakerName": "Narrator",
+    "voiceProfile": "narrator",
+    "context": "Farewell · Family gathers around the king",
+    "emotion": "authoritative",
+    "intensity": 3,
+    "style": "Return to the storyteller and let the last word settle",
+    "emphasis": "धर्म",
+    "gapMs": 1180,
+    "source": "supertonic",
+    "voice": "M2",
+    "review": "pending",
+    "audioFile": "narrator/film_title.v7-01.ogg",
+    "durationMs": 3671,
+    "subtitle": "Yahin se shuru hui dharma aur kartavya ki yeh yatra.",
+    "spokenText": "यहीं से शुरू हुई धर्म और कर्तव्य की ये यात्रा।",
+    "beats": [
+      {
+        "subtitle": "Yahin se shuru hui dharma aur kartavya ki yeh yatra.",
+        "spokenText": "यहीं से शुरू हुई धर्म और कर्तव्य की ये यात्रा।",
+        "pace": 0.91,
+        "pauseMs": 0,
+        "startMs": 0
+      }
+    ],
+    "alternatives": []
+  },
+  "dial_clue": {
+    "id": "dial_clue",
+    "speakerId": "puzzle_narrator",
+    "speakerName": "Puzzle narrator",
+    "voiceProfile": "puzzle_narrator",
+    "context": "Sky stones · The carved day",
+    "emotion": "mysterious",
+    "intensity": 2,
+    "style": "Invite the listener to notice the wall",
+    "emphasis": "दिन",
+    "gapMs": 490,
+    "source": "supertonic",
+    "voice": "F2",
+    "review": "pending",
+    "audioFile": "puzzle_narrator/dial_clue.v7-01.ogg",
+    "durationMs": 3436,
+    "subtitle": "In pattharon mein ek poora din chhupa hai. Deewaar par dekhiye.",
+    "spokenText": "इन पत्थरों में एक पूरा दिन छुपा है। दीवार पर देखिए।",
+    "beats": [
+      {
+        "subtitle": "In pattharon mein ek poora din chhupa hai.",
+        "spokenText": "इन पत्थरों में एक पूरा दिन छुपा है।",
+        "pace": 0.95,
+        "pauseMs": 250,
+        "startMs": 0
+      },
+      {
+        "subtitle": "Deewaar par dekhiye.",
+        "spokenText": "दीवार पर देखिए।",
+        "pace": 0.97,
+        "pauseMs": 0,
+        "startMs": 2185
+      }
+    ],
+    "alternatives": []
+  },
+  "dial_hint": {
+    "id": "dial_hint",
+    "speakerId": "puzzle_narrator",
+    "speakerName": "Puzzle narrator",
+    "voiceProfile": "puzzle_narrator",
+    "context": "Sky stones · The carved day",
+    "emotion": "calm",
+    "intensity": 2,
+    "style": "Offer a discovery after the first attempt",
+    "emphasis": "दायाँ",
+    "gapMs": 380,
+    "source": "supertonic",
+    "voice": "F2",
+    "review": "pending",
+    "audioFile": "puzzle_narrator/dial_hint.v7-01.ogg",
+    "durationMs": 3237,
+    "subtitle": "Ek patthar ghumaaiye. Dekha, uska daayaan saathi bhi ghooma?",
+    "spokenText": "एक पत्थर घुमाइए। देखा, उसका दायाँ साथी भी घूमा?",
+    "beats": [
+      {
+        "subtitle": "Ek patthar ghumaaiye.",
+        "spokenText": "एक पत्थर घुमाइए।",
+        "pace": 0.99,
+        "pauseMs": 180,
+        "startMs": 0
+      },
+      {
+        "subtitle": "Dekha, uska daayaan saathi bhi ghooma?",
+        "spokenText": "देखा, उसका दायाँ साथी भी घूमा?",
+        "pace": 1,
+        "pauseMs": 0,
+        "startMs": 1410
+      }
+    ],
+    "alternatives": []
+  },
+  "dial_answer": {
+    "id": "dial_answer",
+    "speakerId": "puzzle_narrator",
+    "speakerName": "Puzzle narrator",
+    "voiceProfile": "puzzle_narrator",
+    "context": "Sky stones · The carved day",
+    "emotion": "reassuring",
+    "intensity": 2,
+    "style": "Count the symbols slowly from the left",
+    "emphasis": "सूरज",
+    "gapMs": 440,
+    "source": "supertonic",
+    "voice": "F2",
+    "review": "pending",
+    "audioFile": "puzzle_narrator/dial_answer.v7-03.ogg",
+    "durationMs": 3858,
+    "subtitle": "Baayen se shuru kijiye. Sooraj ke baad kamal, aur phir chaand rakhiye.",
+    "spokenText": "बाएँ से शुरू कीजिए। सूरज के बाद कमल, और फिर चाँद रखिए।",
+    "beats": [
+      {
+        "subtitle": "Baayen se shuru kijiye.",
+        "spokenText": "बाएँ से शुरू कीजिए।",
+        "pace": 0.9,
+        "pauseMs": 270,
+        "startMs": 0
+      },
+      {
+        "subtitle": "Sooraj ke baad kamal, aur phir chaand rakhiye.",
+        "spokenText": "सूरज के बाद कमल, और फिर चाँद रखिए।",
+        "pace": 0.87,
+        "pauseMs": 0,
+        "startMs": 1412
+      }
+    ],
+    "alternatives": []
+  },
+  "dial_done": {
+    "id": "dial_done",
+    "speakerId": "rama",
+    "speakerName": "Shri Ram",
+    "voiceProfile": "rama",
+    "context": "Sky stones · The carved day",
+    "emotion": "surprised",
+    "intensity": 2,
+    "style": "A quiet realization as the bowls open",
+    "emphasis": "दीप",
+    "gapMs": 400,
+    "source": "supertonic",
+    "voice": "M4",
+    "review": "pending",
+    "audioFile": "rama/dial_done.v7-01.ogg",
+    "durationMs": 1517,
+    "subtitle": "Achha, ab in deepon ki baari hai.",
+    "spokenText": "अच्छा, अब इन दीपों की बारी है।",
+    "beats": [
+      {
+        "subtitle": "Achha, ab in deepon ki baari hai.",
+        "spokenText": "अच्छा, अब इन दीपों की बारी है।",
+        "pace": 1,
+        "pauseMs": 0,
+        "startMs": 0
+      }
+    ],
+    "alternatives": []
+  },
+  "quest_joined": {
+    "id": "quest_joined",
+    "speakerId": "quest_narrator",
+    "speakerName": "Quest narrator",
+    "voiceProfile": "quest_narrator",
+    "emotion": "neutral",
+    "subtitle": "Lakshman ab aapke saath hain.",
+    "spokenText": "लक्ष्मण अब आपके साथ हैं।",
+    "audioFile": "quest_narrator/quest_joined.ogg",
+    "context": "Forest conversation",
+    "style": "Clear and brief",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 1744,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Lakshman ab aapke saath hain.",
+        "spokenText": "लक्ष्मण अब आपके साथ हैं।",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "quest_mudra": {
+    "id": "quest_mudra",
+    "speakerId": "quest_narrator",
+    "speakerName": "Quest narrator",
+    "voiceProfile": "quest_narrator",
+    "emotion": "neutral",
+    "subtitle": "Dharma Mudra mili. Divya Drishti jaag uthi.",
+    "spokenText": "धर्म मुद्रा मिली। दिव्य दृष्टि जाग उठी।",
+    "audioFile": "quest_narrator/quest_mudra.ogg",
+    "context": "Forest conversation",
+    "style": "Clear and brief",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 3194,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Dharma Mudra mili.",
+        "spokenText": "धर्म मुद्रा मिली।",
+        "startMs": 0,
+        "pace": 1,
+        "pauseMs": 0
+      },
+      {
+        "subtitle": "Divya Drishti jaag uthi.",
+        "spokenText": "दिव्य दृष्टि जाग उठी।",
+        "startMs": 1429,
+        "pace": 1,
+        "pauseMs": 0
+      }
+    ]
+  },
+  "route_guide": {
+    "id": "route_guide",
+    "speakerId": "lakshman",
+    "speakerName": "Lakshman",
+    "voiceProfile": "lakshman",
+    "emotion": "neutral",
+    "subtitle": "Hiran se purab, bargad ke nishaan dekhiye.",
+    "spokenText": "हिरन से पूरब, बरगद के निशान देखिए।",
+    "audioFile": "lakshman/route_guide.ogg",
+    "context": "Trail advice",
+    "style": "Young and energetic",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 2813,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Hiran se purab, bargad ke nishaan dekhiye.",
+        "spokenText": "हिरन से पूरब, बरगद के निशान देखिए।",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "route_visitedTemple": {
+    "id": "route_visitedTemple",
+    "speakerId": "lakshman",
+    "speakerName": "Lakshman",
+    "voiceProfile": "lakshman",
+    "emotion": "neutral",
+    "subtitle": "Purab mein gufa ke upar chadhiyega.",
+    "spokenText": "पूरब में गुफा के ऊपर चढ़िएगा।",
+    "audioFile": "lakshman/route_visitedTemple.ogg",
+    "context": "Trail advice",
+    "style": "Young and energetic",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 2345,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Purab mein gufa ke upar chadhiyega.",
+        "spokenText": "पूरब में गुफा के ऊपर चढ़िएगा।",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "route_dial": {
+    "id": "route_dial",
+    "speakerId": "lakshman",
+    "speakerName": "Lakshman",
+    "voiceProfile": "lakshman",
+    "emotion": "neutral",
+    "subtitle": "Teenon patthar jodiyon mein ghoomte hain.",
+    "spokenText": "तीनों पत्थर जोड़ियों में घूमते हैं।",
+    "audioFile": "lakshman/route_dial.ogg",
+    "context": "Trail advice",
+    "style": "Young and energetic",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 2270,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Teenon patthar jodiyon mein ghoomte hain.",
+        "spokenText": "तीनों पत्थर जोड़ियों में घूमते हैं।",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "route_templeOpen": {
+    "id": "route_templeOpen",
+    "speakerId": "lakshman",
+    "speakerName": "Lakshman",
+    "voiceProfile": "lakshman",
+    "emotion": "neutral",
+    "subtitle": "Chitra mein bhor se shaam tak ka kram dekhiye.",
+    "spokenText": "चित्र में भोर से शाम तक का क्रम देखिए।",
+    "audioFile": "lakshman/route_templeOpen.ogg",
+    "context": "Trail advice",
+    "style": "Young and energetic",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 2753,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Chitra mein bhor se shaam tak ka kram dekhiye.",
+        "spokenText": "चित्र में भोर से शाम तक का क्रम देखिए।",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "route_mudra": {
+    "id": "route_mudra",
+    "speakerId": "lakshman",
+    "speakerName": "Lakshman",
+    "voiceProfile": "lakshman",
+    "emotion": "neutral",
+    "subtitle": "Teen deepon ke neeche dwar par lautiye.",
+    "spokenText": "तीन दीपों के नीचे द्वार पर लौटिए।",
+    "audioFile": "lakshman/route_mudra.ogg",
+    "context": "Trail advice",
+    "style": "Young and energetic",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 2426,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Teen deepon ke neeche dwar par lautiye.",
+        "spokenText": "तीन दीपों के नीचे द्वार पर लौटिए।",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "route_trace": {
+    "id": "route_trace",
+    "speakerId": "lakshman",
+    "speakerName": "Lakshman",
+    "voiceProfile": "lakshman",
+    "emotion": "neutral",
+    "subtitle": "Van mein lautiye. Gufa mein pashchim ki do seedhiyan chadhiye.",
+    "spokenText": "वन में लौटिए। गुफा में पश्चिम की दो सीढ़ियाँ चढ़िए।",
+    "audioFile": "lakshman/route_trace.ogg",
+    "context": "Trail advice",
+    "style": "Young and energetic",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 4049,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Van mein lautiye.",
+        "spokenText": "वन में लौटिए।",
+        "startMs": 0,
+        "pace": 1,
+        "pauseMs": 0
+      },
+      {
+        "subtitle": "Gufa mein pashchim ki do seedhiyan chadhiye.",
+        "spokenText": "गुफा में पश्चिम की दो सीढ़ियाँ चढ़िए।",
+        "startMs": 1053,
+        "pace": 1,
+        "pauseMs": 0
+      }
+    ]
+  },
+  "route_beam": {
+    "id": "route_beam",
+    "speakerId": "lakshman",
+    "speakerName": "Lakshman",
+    "voiceProfile": "lakshman",
+    "emotion": "neutral",
+    "subtitle": "Jharne ke paar upar wale darpan tak chadhiye.",
+    "spokenText": "झरने के पार ऊपर वाले दर्पण तक चढ़िए।",
+    "audioFile": "lakshman/route_beam.ogg",
+    "context": "Trail advice",
+    "style": "Young and energetic",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 3115,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Jharne ke paar upar wale darpan tak chadhiye.",
+        "spokenText": "झरने के पार ऊपर वाले दर्पण तक चढ़िए।",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "route_freed": {
+    "id": "route_freed",
+    "speakerId": "lakshman",
+    "speakerName": "Lakshman",
+    "voiceProfile": "lakshman",
+    "emotion": "neutral",
+    "subtitle": "Pashchim ki chattan par pankh mein uttar hai.",
+    "spokenText": "पश्चिम की चट्टान पर पंख में उत्तर है।",
+    "audioFile": "lakshman/route_freed.ogg",
+    "context": "Trail advice",
+    "style": "Young and energetic",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 2540,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Pashchim ki chattan par pankh mein uttar hai.",
+        "spokenText": "पश्चिम की चट्टान पर पंख में उत्तर है।",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "route_joined": {
+    "id": "route_joined",
+    "speakerId": "lakshman",
+    "speakerName": "Lakshman",
+    "voiceProfile": "lakshman",
+    "emotion": "neutral",
+    "subtitle": "Maidan ke paar mujhse miliye.",
+    "spokenText": "मैदान के पार मुझसे मिलिए।",
+    "audioFile": "lakshman/route_joined.ogg",
+    "context": "Trail advice",
+    "style": "Young and energetic",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 1872,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Maidan ke paar mujhse miliye.",
+        "spokenText": "मैदान के पार मुझसे मिलिए।",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "route_home": {
+    "id": "route_home",
+    "speakerId": "lakshman",
+    "speakerName": "Lakshman",
+    "voiceProfile": "lakshman",
+    "emotion": "neutral",
+    "subtitle": "Sabha se purab ka dwar lijiye.",
+    "spokenText": "सभा से पूरब का द्वार लीजिए।",
+    "audioFile": "lakshman/route_home.ogg",
+    "context": "Trail advice",
+    "style": "Young and energetic",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 2149,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Sabha se purab ka dwar lijiye.",
+        "spokenText": "सभा से पूरब का द्वार लीजिए।",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "route_bond": {
+    "id": "route_bond",
+    "speakerId": "lakshman",
+    "speakerName": "Lakshman",
+    "voiceProfile": "lakshman",
+    "emotion": "neutral",
+    "subtitle": "Purab ki ghantiyon ke paas mujhe doosri ghanti bajaane ko kahiye.",
+    "spokenText": "पूरब की घंटियों के पास मुझे दूसरी घंटी बजाने को कहिए।",
+    "audioFile": "lakshman/route_bond.ogg",
+    "context": "Trail advice",
+    "style": "Young and energetic",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 4316,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Purab ki ghantiyon ke paas mujhe doosri ghanti bajaane ko kahiye.",
+        "spokenText": "पूरब की घंटियों के पास मुझे दूसरी घंटी बजाने को कहिए।",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "route_hidden": {
+    "id": "route_hidden",
+    "speakerId": "lakshman",
+    "speakerName": "Lakshman",
+    "voiceProfile": "lakshman",
+    "emotion": "neutral",
+    "subtitle": "Mudra milne par jharne ke paas Divya Drishti ka prayog kijiye.",
+    "spokenText": "मुद्रा मिलने पर झरने के पास दिव्य दृष्टि का प्रयोग कीजिए।",
+    "audioFile": "lakshman/route_hidden.ogg",
+    "context": "Trail advice",
+    "style": "Young and energetic",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 4187,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Mudra milne par jharne ke paas Divya Drishti ka prayog kijiye.",
+        "spokenText": "मुद्रा मिलने पर झरने के पास दिव्य दृष्टि का प्रयोग कीजिए।",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "route_shrineWall": {
+    "id": "route_shrineWall",
+    "speakerId": "lakshman",
+    "speakerName": "Lakshman",
+    "voiceProfile": "lakshman",
+    "emotion": "neutral",
+    "subtitle": "Pashchim ke deep ke neeche deewaar padhiye.",
+    "spokenText": "पश्चिम के दीप के नीचे दीवार पढ़िए।",
+    "audioFile": "lakshman/route_shrineWall.ogg",
+    "context": "Trail advice",
+    "style": "Young and energetic",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 2503,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Pashchim ke deep ke neeche deewaar padhiye.",
+        "spokenText": "पश्चिम के दीप के नीचे दीवार पढ़िए।",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "route_wicks": {
+    "id": "route_wicks",
+    "speakerId": "lakshman",
+    "speakerName": "Lakshman",
+    "voiceProfile": "lakshman",
+    "emotion": "neutral",
+    "subtitle": "Mandir ke chitra ka kram ulat dijiye.",
+    "spokenText": "मंदिर के चित्र का क्रम उलट दीजिए।",
+    "audioFile": "lakshman/route_wicks.ogg",
+    "context": "Trail advice",
+    "style": "Young and energetic",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 2634,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Mandir ke chitra ka kram ulat dijiye.",
+        "spokenText": "मंदिर के चित्र का क्रम उलट दीजिए।",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "route_votive": {
+    "id": "route_votive",
+    "speakerId": "lakshman",
+    "speakerName": "Lakshman",
+    "voiceProfile": "lakshman",
+    "emotion": "neutral",
+    "subtitle": "Vedi purab ki lau ke neeche hai.",
+    "spokenText": "वेदी पूरब की लौ के नीचे है।",
+    "audioFile": "lakshman/route_votive.ogg",
+    "context": "Trail advice",
+    "style": "Young and energetic",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 1992,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Vedi purab ki lau ke neeche hai.",
+        "spokenText": "वेदी पूरब की लौ के नीचे है।",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "route_basket": {
+    "id": "route_basket",
+    "speakerId": "lakshman",
+    "speakerName": "Lakshman",
+    "voiceProfile": "lakshman",
+    "emotion": "neutral",
+    "subtitle": "Sita bhabhi se purab dekhiye.",
+    "spokenText": "सीता भाभी से पूरब देखिए।",
+    "audioFile": "lakshman/route_basket.ogg",
+    "context": "Trail advice",
+    "style": "Young and energetic",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 2114,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Sita bhabhi se purab dekhiye.",
+        "spokenText": "सीता भाभी से पूरब देखिए।",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "route_ashLeaf": {
+    "id": "route_ashLeaf",
+    "speakerId": "lakshman",
+    "speakerName": "Lakshman",
+    "voiceProfile": "lakshman",
+    "emotion": "neutral",
+    "subtitle": "Tokri ke upar chadhiye.",
+    "spokenText": "टोकरी के ऊपर चढ़िए।",
+    "audioFile": "lakshman/route_ashLeaf.ogg",
+    "context": "Trail advice",
+    "style": "Young and energetic",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 1725,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Tokri ke upar chadhiye.",
+        "spokenText": "टोकरी के ऊपर चढ़िए।",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "route_riverLeaf": {
+    "id": "route_riverLeaf",
+    "speakerId": "lakshman",
+    "speakerName": "Lakshman",
+    "voiceProfile": "lakshman",
+    "emotion": "neutral",
+    "subtitle": "Rishi ke upar kaai wali do chattanein chadhiye.",
+    "spokenText": "ऋषि के ऊपर काई वाली दो चट्टानें चढ़िए।",
+    "audioFile": "lakshman/route_riverLeaf.ogg",
+    "context": "Trail advice",
+    "style": "Young and energetic",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 3190,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Rishi ke upar kaai wali do chattanein chadhiye.",
+        "spokenText": "ऋषि के ऊपर काई वाली दो चट्टानें चढ़िए।",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "route_caveLeaf": {
+    "id": "route_caveLeaf",
+    "speakerId": "lakshman",
+    "speakerName": "Lakshman",
+    "voiceProfile": "lakshman",
+    "emotion": "neutral",
+    "subtitle": "Girte jal ke upar purab ki chattan par dekhiye.",
+    "spokenText": "गिरते जल के ऊपर पूरब की चट्टान पर देखिए।",
+    "audioFile": "lakshman/route_caveLeaf.ogg",
+    "context": "Trail advice",
+    "style": "Young and energetic",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 3173,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Girte jal ke upar purab ki chattan par dekhiye.",
+        "spokenText": "गिरते जल के ऊपर पूरब की चट्टान पर देखिए।",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "route_supplied": {
+    "id": "route_supplied",
+    "speakerId": "lakshman",
+    "speakerName": "Lakshman",
+    "voiceProfile": "lakshman",
+    "emotion": "neutral",
+    "subtitle": "Aangan mein Sita bhabhi se baat kijiye.",
+    "spokenText": "आँगन में सीता भाभी से बात कीजिए।",
+    "audioFile": "lakshman/route_supplied.ogg",
+    "context": "Trail advice",
+    "style": "Young and energetic",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 2614,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Aangan mein Sita bhabhi se baat kijiye.",
+        "spokenText": "आँगन में सीता भाभी से बात कीजिए।",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "route_leafA": {
+    "id": "route_leafA",
+    "speakerId": "lakshman",
+    "speakerName": "Lakshman",
+    "voiceProfile": "lakshman",
+    "emotion": "neutral",
+    "subtitle": "Pashchim ki oonchi chattan par dekhiye.",
+    "spokenText": "पश्चिम की ऊँची चट्टान पर देखिए।",
+    "audioFile": "lakshman/route_leafA.ogg",
+    "context": "Trail advice",
+    "style": "Young and energetic",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 2298,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Pashchim ki oonchi chattan par dekhiye.",
+        "spokenText": "पश्चिम की ऊँची चट्टान पर देखिए।",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "route_leafB": {
+    "id": "route_leafB",
+    "speakerId": "lakshman",
+    "speakerName": "Lakshman",
+    "voiceProfile": "lakshman",
+    "emotion": "neutral",
+    "subtitle": "Purab mein zameen par dekhiye.",
+    "spokenText": "पूरब में ज़मीन पर देखिए।",
+    "audioFile": "lakshman/route_leafB.ogg",
+    "context": "Trail advice",
+    "style": "Young and energetic",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 1864,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Purab mein zameen par dekhiye.",
+        "spokenText": "पूरब में ज़मीन पर देखिए।",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "route_book": {
+    "id": "route_book",
+    "speakerId": "lakshman",
+    "speakerName": "Lakshman",
+    "voiceProfile": "lakshman",
+    "emotion": "neutral",
+    "subtitle": "Mudra ke upar dono panne jodiye.",
+    "spokenText": "मुद्रा के ऊपर दोनों पन्ने जोड़िए।",
+    "audioFile": "lakshman/route_book.ogg",
+    "context": "Trail advice",
+    "style": "Young and energetic",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 2390,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Mudra ke upar dono panne jodiye.",
+        "spokenText": "मुद्रा के ऊपर दोनों पन्ने जोड़िए।",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "route_archiveGift": {
+    "id": "route_archiveGift",
+    "speakerId": "lakshman",
+    "speakerName": "Lakshman",
+    "voiceProfile": "lakshman",
+    "emotion": "neutral",
+    "subtitle": "Gupt kaksh ke upar dekhiye.",
+    "spokenText": "गुप्त कक्ष के ऊपर देखिए।",
+    "audioFile": "lakshman/route_archiveGift.ogg",
+    "context": "Trail advice",
+    "style": "Young and energetic",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 1865,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Gupt kaksh ke upar dekhiye.",
+        "spokenText": "गुप्त कक्ष के ऊपर देखिए।",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "route_atri": {
+    "id": "route_atri",
+    "speakerId": "lakshman",
+    "speakerName": "Lakshman",
+    "voiceProfile": "lakshman",
+    "emotion": "neutral",
+    "subtitle": "Atri se phir miliye. Hirnon ke liye jal bachaaiye.",
+    "spokenText": "अत्रि से फिर मिलिए। हिरनों के लिए जल बचाइए।",
+    "audioFile": "lakshman/route_atri.ogg",
+    "context": "Trail advice",
+    "style": "Young and energetic",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 3488,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Atri se phir miliye.",
+        "spokenText": "अत्रि से फिर मिलिए।",
+        "startMs": 0,
+        "pace": 1,
+        "pauseMs": 0
+      },
+      {
+        "subtitle": "Hirnon ke liye jal bachaaiye.",
+        "spokenText": "हिरनों के लिए जल बचाइए।",
+        "startMs": 1578,
+        "pace": 1,
+        "pauseMs": 0
+      }
+    ]
+  },
+  "route_tones": {
+    "id": "route_tones",
+    "speakerId": "lakshman",
+    "speakerName": "Lakshman",
+    "voiceProfile": "lakshman",
+    "emotion": "neutral",
+    "subtitle": "Pehle baayen, phir daayen, phir beech mein chadhiye.",
+    "spokenText": "पहले बाएँ, फिर दाएँ, फिर बीच में चढ़िए।",
+    "audioFile": "lakshman/route_tones.ogg",
+    "context": "Trail advice",
+    "style": "Young and energetic",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 2855,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Pehle baayen, phir daayen, phir beech mein chadhiye.",
+        "spokenText": "पहले बाएँ, फिर दाएँ, फिर बीच में चढ़िए।",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "route_vayu": {
+    "id": "route_vayu",
+    "speakerId": "lakshman",
+    "speakerName": "Lakshman",
+    "voiceProfile": "lakshman",
+    "emotion": "neutral",
+    "subtitle": "Antim shaakh ke neeche guru se miliye.",
+    "spokenText": "अंतिम शाख के नीचे गुरु से मिलिए।",
+    "audioFile": "lakshman/route_vayu.ogg",
+    "context": "Trail advice",
+    "style": "Young and energetic",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 2499,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Antim shaakh ke neeche guru se miliye.",
+        "spokenText": "अंतिम शाख के नीचे गुरु से मिलिए।",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "sample_ravana": {
+    "id": "sample_ravana",
+    "speakerId": "ravana",
+    "speakerName": "Ravana",
+    "voiceProfile": "ravana",
+    "emotion": "authoritative",
+    "subtitle": "Lanka ka nirnay main khud lunga.",
+    "spokenText": "लंका का निर्णय मैं खुद लूँगा।",
+    "audioFile": "ravana/sample_ravana.ogg",
+    "context": "Casting audition",
+    "style": "Commanding royal baritone",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 2694,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Lanka ka nirnay main khud lunga.",
+        "spokenText": "लंका का निर्णय मैं खुद लूँगा।",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "sample_kaushalya": {
+    "id": "sample_kaushalya",
+    "speakerId": "kaushalya",
+    "speakerName": "Mata Kaushalya",
+    "voiceProfile": "kaushalya",
+    "emotion": "peaceful",
+    "subtitle": "Putra, mera aashirvaad sada tumhare saath hai.",
+    "spokenText": "पुत्र, मेरा आशीर्वाद सदा तुम्हारे साथ है।",
+    "audioFile": "kaushalya/sample_kaushalya.ogg",
+    "context": "Casting audition",
+    "style": "Warm and maternal",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 3290,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Putra, mera aashirvaad sada tumhare saath hai.",
+        "spokenText": "पुत्र, मेरा आशीर्वाद सदा तुम्हारे साथ है।",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "sample_sumitra": {
+    "id": "sample_sumitra",
+    "speakerId": "sumitra",
+    "speakerName": "Mata Sumitra",
+    "voiceProfile": "sumitra",
+    "emotion": "peaceful",
+    "subtitle": "Dhairya rakho, beta. Tum akele nahin ho.",
+    "spokenText": "धैर्य रखो, बेटा। तुम अकेले नहीं हो।",
+    "audioFile": "sumitra/sample_sumitra.ogg",
+    "context": "Casting audition",
+    "style": "Calm and reassuring",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 3588,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Dhairya rakho, beta.",
+        "spokenText": "धैर्य रखो, बेटा।",
+        "startMs": 0,
+        "pace": 1,
+        "pauseMs": 0
+      },
+      {
+        "subtitle": "Tum akele nahin ho.",
+        "spokenText": "तुम अकेले नहीं हो।",
+        "startMs": 1688,
+        "pace": 1,
+        "pauseMs": 0
+      }
+    ]
+  },
+  "sample_bharat": {
+    "id": "sample_bharat",
+    "speakerId": "bharat",
+    "speakerName": "Bharat",
+    "voiceProfile": "bharat",
+    "emotion": "sad",
+    "subtitle": "Bhaiya, Ayodhya aapki raah dekh rahi hai.",
+    "spokenText": "भैया, अयोध्या आपकी राह देख रही है।",
+    "audioFile": "bharat/sample_bharat.ogg",
+    "context": "Casting audition",
+    "style": "Sincere and tender",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 3140,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Bhaiya, Ayodhya aapki raah dekh rahi hai.",
+        "spokenText": "भैया, अयोध्या आपकी राह देख रही है।",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "sample_shatrughna": {
+    "id": "sample_shatrughna",
+    "speakerId": "shatrughna",
+    "speakerName": "Shatrughna",
+    "voiceProfile": "shatrughna",
+    "emotion": "determined",
+    "subtitle": "Main abhi sandesh lekar chalta hoon.",
+    "spokenText": "मैं अभी संदेश लेकर चलता हूँ।",
+    "audioFile": "shatrughna/sample_shatrughna.ogg",
+    "context": "Casting audition",
+    "style": "Youthful and clear",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 2014,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Main abhi sandesh lekar chalta hoon.",
+        "spokenText": "मैं अभी संदेश लेकर चलता हूँ।",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "sample_manthara": {
+    "id": "sample_manthara",
+    "speakerId": "manthara",
+    "speakerName": "Manthara",
+    "voiceProfile": "manthara",
+    "emotion": "mysterious",
+    "subtitle": "Maharani, ek baar phir soch lijiye.",
+    "spokenText": "महारानी, एक बार फिर सोच लीजिए।",
+    "audioFile": "manthara/sample_manthara.ogg",
+    "context": "Casting audition",
+    "style": "Elderly, quiet and persuasive",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 2983,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Maharani, ek baar phir soch lijiye.",
+        "spokenText": "महारानी, एक बार फिर सोच लीजिए।",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "sample_hanuman": {
+    "id": "sample_hanuman",
+    "speakerId": "hanuman",
+    "speakerName": "Hanuman",
+    "voiceProfile": "hanuman",
+    "emotion": "devotional",
+    "subtitle": "Prabhu, mujhe apni seva ka avsar dijiye.",
+    "spokenText": "प्रभु, मुझे अपनी सेवा का अवसर दीजिए।",
+    "audioFile": "hanuman/sample_hanuman.ogg",
+    "context": "Casting audition",
+    "style": "Devotional and spirited",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 2968,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Prabhu, mujhe apni seva ka avsar dijiye.",
+        "spokenText": "प्रभु, मुझे अपनी सेवा का अवसर दीजिए।",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "sample_meghnad": {
+    "id": "sample_meghnad",
+    "speakerId": "meghnad",
+    "speakerName": "Meghnad",
+    "voiceProfile": "meghnad",
+    "emotion": "mysterious",
+    "subtitle": "Aakash mein ye sanket maine pehle bhi dekha hai.",
+    "spokenText": "आकाश में ये संकेत मैंने पहले भी देखा है।",
+    "audioFile": "meghnad/sample_meghnad.ogg",
+    "context": "Casting audition",
+    "style": "Confident and enigmatic",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 3581,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Aakash mein ye sanket maine pehle bhi dekha hai.",
+        "spokenText": "आकाश में ये संकेत मैंने पहले भी देखा है।",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "sample_kumbhakarna": {
+    "id": "sample_kumbhakarna",
+    "speakerId": "kumbhakarna",
+    "speakerName": "Kumbhakarna",
+    "voiceProfile": "kumbhakarna",
+    "emotion": "authoritative",
+    "subtitle": "Bhrata, meri baat bhi sun lijiye.",
+    "spokenText": "भ्राता, मेरी बात भी सुन लीजिए।",
+    "audioFile": "kumbhakarna/sample_kumbhakarna.ogg",
+    "context": "Casting audition",
+    "style": "Very low and resonant",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 3235,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Bhrata, meri baat bhi sun lijiye.",
+        "spokenText": "भ्राता, मेरी बात भी सुन लीजिए।",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  },
+  "sample_shurpanakha": {
+    "id": "sample_shurpanakha",
+    "speakerId": "shurpanakha",
+    "speakerName": "Shurpanakha",
+    "voiceProfile": "shurpanakha",
+    "emotion": "surprised",
+    "subtitle": "Is van mein aaj kaun aaya hai?",
+    "spokenText": "इस वन में आज कौन आया है?",
+    "audioFile": "shurpanakha/sample_shurpanakha.ogg",
+    "context": "Casting audition",
+    "style": "Expressive and dramatic",
+    "intensity": 2,
+    "emphasis": "",
+    "gapMs": 360,
+    "durationMs": 2119,
+    "source": "kokoro",
+    "review": "legacy",
+    "beats": [
+      {
+        "subtitle": "Is van mein aaj kaun aaya hai?",
+        "spokenText": "इस वन में आज कौन आया है?",
+        "startMs": 0,
+        "pauseMs": 0,
+        "pace": 1
+      }
+    ]
+  }
+}

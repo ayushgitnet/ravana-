@@ -8,6 +8,10 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
+    "voice:studio": "node --experimental-strip-types scripts/voice-studio.mjs",
+    "voice:manifest": "node --experimental-strip-types scripts/voice-assets.mjs",
+    "voice:validate": "node --experimental-strip-types scripts/voice-assets.mjs --check",
+    "test:voices": "node scripts/voices.mjs",
     "test:story": "node scripts/story.mjs"
   },
   "dependencies": {

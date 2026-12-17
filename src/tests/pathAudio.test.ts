@@ -1,5 +1,6 @@
+import { profiles, lines } from '../path/voices/catalog'
 import { it, expect, vi } from 'vitest'
-import { awaken, hush, score, speak } from '../path/sound'
+import { awaken, hush, score, voices as manager } from '../path/sound'
 import { useGame } from '../store/game'
 it('keeps one music clock, cancels the previous speaker, and ignores stale end events', () => {
   const volume = vi.fn()
@@ -49,18 +50,20 @@ it('keeps one music clock, cancels the previous speaker, and ignores stale end e
     score('valley')
     awaken()
     expect(timer).toHaveBeenCalledTimes(1)
-    speak('राम')
-    speak('सीता')
-    expect(cancel).toHaveBeenCalledTimes(2)
+    profiles.rama.provider = profiles.sita.provider = 'browser'
+    manager.play({line:lines.rama_path})
+    manager.play({line:lines.sita_home})
+    expect(cancel).toHaveBeenCalledTimes(1)
     const music = useGame.getState().settings.music
-    expect(volume).toHaveBeenCalledWith(music * 0.22, 0, 0.13)
+    expect(volume).toHaveBeenCalledWith(music * 0.22, 0, 0.09)
     volume.mockClear()
     voices[0].onend()
     expect(volume).not.toHaveBeenCalled()
     voices[1].onend()
-    expect(volume).toHaveBeenCalledWith(music, 0, 0.13)
+    expect(volume).toHaveBeenCalledWith(music, 0, 0.48)
     hush()
   } finally {
+    profiles.rama.provider = profiles.sita.provider = 'local'
     vi.unstubAllGlobals()
   }
 })

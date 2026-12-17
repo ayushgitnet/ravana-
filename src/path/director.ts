@@ -1,3 +1,5 @@
+import { useGame } from '../store/game'
+import { lines, type Line } from './voices/catalog'
 import { current, has, save, maxEnergy, bagSize, talk, panel, path, toast, travel, type Journey } from './state'
 import type { Site } from './world'
 import { ring } from './sound'
@@ -22,6 +24,9 @@ export function reward(flag: string, text: string) {
   save({}, flag)
   panel(null)
   ring(4)
+  const cue = flag === 'joined' ? lines.quest_joined : flag === 'mudra' ? lines.quest_mudra :
+    flag === 'dial' && useGame.getState().settings.puzzleHints ? lines.dial_done : null
+  if (cue) path.setState({ cue })
   toast(text)
 }
 function ignite(i: Site) {
@@ -60,7 +65,7 @@ const locks: Record<string, string> = {
 export function act(i: Site) {
   const s = current(),
     knows = (f: string) => has(s, f)
-  const read = (line: string) => talk([['Inscription', line]])
+  const read = (line: Line) => talk([line])
   if (i.need && !knows(i.need)) return toast(locks[i.need])
   if (i.to) {
     if (i.to === 'temple') save({}, 'visitedTemple')
@@ -71,35 +76,29 @@ export function act(i: Site) {
   switch (i.id) {
     case 'bark':
       return read(
-        'Lakshman ne ped par teen pankh banaye hain. Purab mein ek rishi unhi pankhon ko dekh rahe hain.',
+        lines.note_bark,
       )
     case 'sage': {
       const ask = () =>
         talk(
           [
-            [
-              'Rishi Aruna',
-              knows('votive')
-                ? 'Jharne mein phir deep jhalak rahe hain. Aapka aabhar.'
+            knows('votive')
+                ? lines.sage_lights
                 : knows('joined')
-                  ? 'Dono bhaiyon ko saath dekhkar hriday prasann hai.'
-                  : 'Poochhiye, Prabhu.',
-            ],
+                  ? lines.sage_brothers
+                  : lines.sage_ask,
           ],
           undefined,
           [
-            ['Mandir ka marg?', () => read('Gufa ke upar do chattanein hain. Doosri se mandir ka dwar dikhega.')],
+            ['Mandir ka marg?', () => talk([lines.sage_path])],
             [
               'Main aapki sahayata kaise kar sakta hoon?',
               () =>
                 talk(
                   [
-                    [
-                      'Rishi Aruna',
-                      knows('votive')
-                        ? 'Aapne toh deep jala diye. Ab unki dekhbhaal main karunga.'
-                        : 'Jharne ke peechhe ek mandir hai. Mudra milne par Divya Drishti se jal ke paar dekhiye. Kya aap wahan ke deep jala sakte hain?',
-                    ],
+                    knows('votive')
+                        ? lines.sage_thanks
+                        : lines.sage_request,
                   ],
                   () => save({}, 'shrineQuest'),
                 ),
@@ -110,17 +109,9 @@ export function act(i: Site) {
       if (knows('guide')) return ask()
       return talk(
         [
-          [
-            'Rishi Aruna',
-            'Prabhu Ram, is van mein ek rahasyamayi maya phail rahi hai. Lakshman ek pracheen gufa ke andar us maya mein phans gaye hain.',
-            'प्रभु राम, इस वन में एक रहस्यमयी माया फैल रही है। लक्ष्मण एक प्राचीन गुफा के अंदर उस माया में फंस गए हैं।',
-          ],
-          ['Ram', 'Maharishi, kripya mujhe us sthan ka marg batayein.', 'महर्षि, कृपया मुझे उस स्थान का मार्ग बताएं।'],
-          [
-            'Rishi Aruna',
-            'Van ke purane mandir mein ek divya chihn chhupa hai. Uske bina gufa ka dwar nahi khulega.',
-            'वन के पुराने मंदिर में एक दिव्य चिह्न छुपा है। उसके बिना गुफा का द्वार नहीं खुलेगा।',
-          ],
+          lines.sage_warning,
+          lines.rama_path,
+          lines.sage_seal,
         ],
         () => {
           save({}, 'guide')
@@ -134,7 +125,7 @@ export function act(i: Site) {
     case 'mural':
       save({}, 'mural')
       return read(
-        '☀    Pehli kiran se    ❀    kamal khila. Phir    ☾    chaand ne use sulaya. Pattharon aur deepon ka yahi kram hai.',
+        lines.note_mural,
       )
     case 'dial':
       return knows('dial')
@@ -151,8 +142,8 @@ export function act(i: Site) {
       save({}, 'pages', i.id)
       return read(
         i.id === 'leafA'
-          ? 'Pehle beej, phir jad.  •  Seed → Root'
-          : 'Phir kali aur aakhir mein phool.  •  Bud → Bloom',
+          ? lines.note_leafA
+          : lines.note_leafB,
       )
     case 'book':
       save({}, 'pages')
@@ -163,11 +154,11 @@ export function act(i: Site) {
           : toast('Find the two fragments in the temple court.')
     case 'archiveGift':
       save({ energy: maxEnergy(s) }, 'archiveGift')
-      return read('Raat ko jab bhi koi yatri is raaste se guzra, usne agle yatri ke liye ek deep chhod diya.')
+      return read(lines.note_archiveGift)
     case 'trace':
       save({}, 'trace')
       return read(
-        'Bhaiya, paani mein mera chehra ulta tha. Rakshak ki pukaar bhi ulte kram mein lautana. Aage darpanon mein raasta hai.',
+        lines.note_trace,
       )
     case 'echo':
       return knows('hidden')
@@ -177,13 +168,13 @@ export function act(i: Site) {
           : toast('The falling water bends your sight. Try Divya Drishti.')
     case 'shrineWall':
       save({}, 'shrineWall')
-      return read('Jal mein din ulta chalta hai.   ☾    ❀    ☀')
+      return read(lines.note_shrineWall)
     case 'votive':
       if (!knows('wicks')) return toast('The shrine awaits three flames.')
       save({ energy: 130 }, 'votive')
       return toast('Returning light  ·  Divine energy 130')
     case 'prismNote':
-      return read('Chaand ki kiran ko chaaron darpanon se modkar kamal tak pahunchao. Pehle upar, phir daayen.')
+      return read(lines.note_prismNote)
     case 'mirror':
       return knows('beam')
         ? toast('The way is lit.')
@@ -192,21 +183,18 @@ export function act(i: Site) {
           : toast('Look for Lakshman’s mark above the waterfall entrance.')
     case 'plume':
       save({}, 'plume')
-      return read('Aakhri swar se shuru karo. Answer the guardian in reverse, from the last sound to the first.')
+      return read(lines.note_plume)
     case 'gem':
       save({ arrows: Math.min(30, s.arrows + 3), energy: maxEnergy(s) }, 'gem')
       return toast('Moonstone found  ·  Energy restored and three light arrows')
     case 'guardian':
-      if (knows('freed')) return read('Mayuraksha ne aaj pehli baar apne pankh samet liye.')
+      if (knows('freed')) return read(lines.note_keeper)
       if (knows('metKeeper')) return panel('guardian')
       return talk(
         [
-          [
-            'Mayuraksha',
-            'Main Mayuraksha hoon. Jab mere saathi chale gaye, maine yahan waqt rok diya. Ab koi akela nahin hoga.',
-          ],
-          ['Ram', 'Kisi ko rok lena uska saath dena nahin hai. Apni yaad mujhe sunao.'],
-          ['Mayuraksha', 'Toh meri pukaar ko ek pratidhwani ki tarah lauta do.'],
+          lines.keeper_story,
+          lines.rama_listen,
+          lines.keeper_echo,
         ],
         () => {
           save({}, 'metKeeper')
@@ -218,17 +206,9 @@ export function act(i: Site) {
         ? toast('The guardian’s song binds him.')
         : talk(
             [
-              [
-                'Lakshman',
-                'Bhaiya, is gufa ki maya ne mujhe yahan rok diya tha.',
-                'भैया, इस गुफा की माया ने मुझे यहाँ रोक दिया था।',
-              ],
-              [
-                'Ram',
-                'Lakshman, ab hum saath milkar apni yatra aage badhayenge.',
-                'लक्ष्मण, अब हम साथ मिलकर अपनी यात्रा आगे बढ़ाएंगे।',
-              ],
-              ['Lakshman', 'Purab ka raasta seedha ashram jaata hai. Sita bhabhi hamari raah dekh rahi hongi.'],
+              lines.brother_found,
+              lines.rama_reunited,
+              lines.brother_east,
             ],
             () => reward('joined', 'Lakshman has joined your journey.'),
           )
@@ -236,33 +216,30 @@ export function act(i: Site) {
       if (knows('joined') && !knows('home'))
         return talk(
           [
-            ['Sita', 'Tum dono ki aahat ko main door se hi pehchaan gayi.'],
-            ['Lakshman', 'Bhabhi, aaj dono ghantiyan phir ek saath bajengi.'],
+            lines.sita_home,
+            lines.brother_bells,
           ],
           () => reward('home', 'Reunited  ·  The bells of the ashram'),
         )
       if (['riverLeaf', 'caveLeaf', 'ashLeaf'].every(knows) && !knows('supplied'))
-        return talk([['Sita', 'Tumne har paudhe par kuch phool chhode. Ab panchhi bhi lautenge.']], () => {
+        return talk([lines.sita_gift], () => {
           save({ herbs: 5 }, 'supplied')
           toast('Herb pouch expanded  ·  5 slots')
         })
       return talk(
         [
-          [
-            'Sita',
-            knows('supplied')
-              ? 'Dekho, panchhiyon ne phir se ghosla banaya hai.'
+          knows('supplied')
+              ? lines.sita_nest
               : knows('herbQuest')
-                ? 'Tokri mein mere banaye chitra hain.'
-                : 'Main yahan surakshit hoon. Ashram ke liye teen phool chahiye. Meri tokri mein unke chitra hain. Doosre phool panchhiyon ke liye chhod dena.',
-          ],
+                ? lines.sita_art
+                : lines.sita_flowers,
         ],
         () => save({}, 'herbQuest'),
       )
     case 'basket':
       if (!knows('herbQuest')) return toast('Ask Sita about her sketches.')
       save({}, 'basket')
-      return read('Ghosla  ❀  Five petals    ·    Nadi  ☾  Crescent    ·    Gufa  ✦  Star')
+      return read(lines.note_basket)
     case 'potion':
       if (s.herbs >= bagSize(s)) return toast('Your herb pouch is full.')
       save({ herbs: s.herbs + 1 }, 'potion')
@@ -276,17 +253,14 @@ export function act(i: Site) {
       return panel('herb')
     case 'atri':
       return knows('atri')
-        ? talk([['Anasuya', 'Kal subah hiran bhi yahan paani peene aayenge.']])
+        ? talk([lines.anasuya_deer])
         : knows('counsel')
           ? panel('atri')
           : talk(
               [
-                ['Atri', 'Ek hi dhaara hai. Iska jal kiska hai?'],
-                [
-                  'Anasuya',
-                  'Atithi ke saath unka bhi dhyaan rakho jo bol nahin sakte. Neeche hirnon ka jhund hai.',
-                ],
-                ['Atri', 'Soch kar lautna. Milkar jal baantenge.'],
+                lines.atri_spring,
+                lines.anasuya_share,
+                lines.atri_return,
               ],
               () => save({}, 'counsel'),
             )
@@ -295,10 +269,10 @@ export function act(i: Site) {
       if (!knows('home')) return toast('Bring the brothers home to Sita.')
       return s.order === 'Interact'
         ? panel('bond')
-        : talk([['Lakshman', 'Bhaiya, mujhe doosri ghanti par bulao. Choose Interact in companion orders.']])
+        : talk([lines.brother_call])
     case 'memoryStone':
       return talk(
-        [['Ram', 'Isi tarah ki shaakh ke neeche Vishwamitra ne hamein nadi ka geet sunaya tha.']],
+        [lines.rama_memory],
         undefined,
         [
           [
@@ -314,12 +288,9 @@ export function act(i: Site) {
     case 'teacher':
       return talk(
         [
-          [
-            'Vishwamitra',
-            knows('tones')
-              ? 'Ab tumne hawa ki taal sun li. Isi ke saath udaan bharna.'
-              : 'Pehle nadi ki teen dhwaniyan suno. Baayen, daayen, phir beech mein.',
-          ],
+          knows('tones')
+              ? lines.teacher_gift
+              : lines.teacher_song,
         ],
         () => {
           if (knows('tones')) reward('vayu', 'Vayu blessing  ·  Higher leaps')

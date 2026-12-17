@@ -1,3 +1,4 @@
+import { lines, routeHints, type Speaker } from './voices/catalog'
 import { useEffect, useState } from 'react'
 import { path, has, save, panel, toast, orders, maxEnergy, bagSize, type Talk, talk as converse } from './state'
 import { world } from './world'
@@ -7,44 +8,53 @@ import { Atmosphere } from './Film'
 import { Puzzles } from './Puzzles'
 import { useGame } from '../store/game'
 import { keys, labels, remap, consumeHerb, label, type Key } from './keys'
-import { speak, hush, ring, theme } from './sound'
+import { voices, hush, ring, theme } from './sound'
 
 function Dialogue({ story }: { story: Talk }) {
   const [index, set] = useState(0),
-    [who, line, voice] = story.lines[index]
+    line = story.lines[index]
   const last = index === story.lines.length - 1
+  const [speaking, setSpeaking] = useState(false)
+  const [beat, setBeat] = useState(0)
   const [again, replay] = useState(0)
-  useEffect(() => {
-    speak(voice ?? line)
-    return hush
-  }, [index, story, again])
+  const { autoplay, captions, puzzleHints, acting: useVoice } = useGame(s => s.settings)
   const end = () => {
     panel(null)
     story.end?.()
   }
-  const portrait =
-    who === 'Ram'
-      ? 'ram'
-      : who === 'Lakshman'
-        ? 'brother'
-        : who === 'Sita'
-          ? 'sita'
-          : who === 'Mayuraksha'
-            ? 'bird'
-            : who === 'Anasuya'
-              ? 'anasuya'
-              : who === 'Atri'
-                ? 'atri'
-                : who === 'Vishwamitra'
-                  ? 'teacher'
-                  : who === 'Inscription'
-                    ? 'stone'
-                    : 'rishi'
+  useEffect(() => {
+    const timers: number[] = []
+    setBeat(0)
+    setSpeaking(false)
+    const onEnd = (heard: boolean) => {
+      setSpeaking(false)
+      const reading = Math.max(2500, line.subtitle.length * 68)
+      if (!heard && line.durationMs) line.beats.slice(1).forEach((b,i) => {
+        timers.push(window.setTimeout(() => setBeat(i+1), reading*b.startMs/line.durationMs))
+      })
+      if (autoplay && !(last && story.choices)) {
+        timers.push(window.setTimeout(() => last ? end() : set(index + 1),
+          heard ? line.gapMs : reading))
+      }
+    }
+    if (line.speakerId === 'puzzle_narrator' && !puzzleHints) onEnd(false)
+    else voices.play({ line, priority: 3, onEnd, onStart: () => setSpeaking(true), onBeat:setBeat })
+    voices.preload(story.lines.slice(index + 1, index + 3))
+    return () => { timers.forEach(clearTimeout); hush() }
+  }, [index, story, again, autoplay, puzzleHints])
+  const portraits: Partial<Record<Speaker,string>> = {
+    rama: 'ram', lakshman: 'brother', sita: 'sita', mayuraksha: 'bird',
+    anasuya: 'anasuya', atri: 'atri', vishwamitra: 'teacher', puzzle_narrator: 'stone',
+  }
+  const portrait = portraits[line.speakerId] ?? 'rishi'
   return (
-    <section className="dialoguePanel">
+    <section className="dialoguePanel" data-speaking={speaking} data-emotion={line.emotion}>
       <div className={'portrait ' + portrait} />
-      <h2>{who === 'Ram' ? 'Shri Ram' : who}</h2>
-      <p key={index}>{line}</p>
+      <h2>{line.speakerId === 'puzzle_narrator' ? 'Inscription' : line.speakerName}</h2>
+      {line.id.startsWith('note_') && (!captions || !puzzleHints || !useVoice)
+        ? <p>{line.subtitle}</p>
+        : captions && <p key={index}>{line.beats[beat]?.subtitle ?? line.beats[0].subtitle}</p>}
+      {line.id === 'brother_call' && <small>Companion orders · Interact</small>}
       {last && story.choices ? (
         story.choices.map(([text, fn], j) => (
           <button data-choice={j + 1} key={text} onClick={fn}>
@@ -61,6 +71,11 @@ function Dialogue({ story }: { story: Talk }) {
     </section>
   )
 }
+const sliders = { master: 'Master', music: 'Music', effects: 'Sound effects', ambience: 'Environmental ambience',
+  voice: 'Character voices', narrator: 'Narrator', puzzleVoice: 'Puzzle voice' }
+const toggles = { acting: 'Voice acting', browserVoice: 'Hindi browser speech if recording is missing', puzzleHints: 'Puzzle voice hints', captions: 'Subtitles',
+  autoplay: 'Dialogue autoplay', reduced: 'Reduced motion', touch: 'Touch controls' }
+
 function Settings() {
   const settings = useGame((v) => v.settings),
     change = useGame((v) => v.settingsChange)
@@ -80,9 +95,9 @@ function Settings() {
   return (
     <>
       <h2>Settings</h2>
-      {(['music', 'effects', 'voice'] as const).map((k) => (
+      {(Object.keys(sliders) as (keyof typeof sliders)[]).map((k) => (
         <label key={k}>
-          {k === 'voice' ? 'Hindi voice' : k}
+          {sliders[k]}
           <input
             type="range"
             min="0"
@@ -93,7 +108,6 @@ function Settings() {
           />
         </label>
       ))}
-      <p>Voice uses your browser’s Hindi speech engine when available.</p>
       <label>
         Detail
         <select
@@ -105,12 +119,13 @@ function Settings() {
           <option>high</option>
         </select>
       </label>
-      {(['reduced', 'captions', 'touch'] as const).map((k) => (
+      {(Object.keys(toggles) as (keyof typeof toggles)[]).map((k) => (
         <label key={k}>
-          {k === 'reduced' ? 'Reduced motion' : k === 'captions' ? 'Film subtitles' : 'Touch controls'}
+          {toggles[k]}
           <input type="checkbox" checked={settings[k]} onChange={(e) => change({ [k]: e.target.checked })} />
         </label>
       ))}
+      <p>Hindi voices are AI-generated. Browser speech is optional and depends on installed Hindi voices.</p>
       <h3>Controls · select to reassign</h3>
       {(Object.keys(labels) as Key[]).map((k) => (
         <button key={k} onClick={() => listen(k)}>
@@ -241,13 +256,13 @@ export function Panels() {
   if (p === 'talk' && talk)
     return (
       <div className="veil conversation">
-        {talk.lines[0][0] === 'Lakshman' && s.room === 'roost' && (
+        {talk.lines[0].speakerId === 'lakshman' && s.room === 'roost' && (
           <>
             <div className="meeting" />
             <Atmosphere />
           </>
         )}
-        <Dialogue key={talk.lines[0][1]} story={talk} />
+        <Dialogue key={talk.lines[0].id} story={talk} />
       </div>
     )
   const paused = p === 'pause'
@@ -299,6 +314,7 @@ export function Panels() {
               An original interactive adaptation inspired by the Ramayana. Dialogue and magical trials are created
               for this game.
             </p>
+            <p>AI-generated Hindi voices · Supertonic 3 and Kokoro-82M</p>
             <p>Original AI-assisted painted illustrations · Phaser 3</p>
             <p>{theme ? 'Menu theme · supplied recording' : 'Music · original synthesized forest variations'}</p>
           </>
@@ -379,12 +395,9 @@ export function Panels() {
                 const hint = (side && objective(side, s)) ?? goal
                 converse(
                   [
-                    [
-                      'Lakshman',
-                      has(s, 'reflection')
-                        ? 'Bhaiya, aaj kaunsi pagdandi chunein?'
-                        : 'Gufa mein har disha se aapki aawaaz aa rahi thi. Sirf ek aawaaz ne meri baat suni. Tab main samjha ki aap aa gaye.',
-                    ],
+                    has(s, 'reflection')
+                        ? lines.brother_today
+                        : lines.brother_cave,
                   ],
                   undefined,
                   [
@@ -393,11 +406,8 @@ export function Panels() {
                       () =>
                         converse(
                           [
-                            [
-                              'Lakshman',
-                              'Ek pankh. Agar rakshak phir akela pade toh use yaad rahe ki yahan do bhai aaye the.',
-                            ],
-                            ['Ram', 'Agli baar uske liye ashram se ek deep le chalenge.'],
+                            lines.brother_feather,
+                            lines.rama_lamp,
                           ],
                           () => save({}, 'reflection'),
                         ),
@@ -406,10 +416,7 @@ export function Panels() {
                       'Raasta yaad hai?',
                       () =>
                         converse([
-                          [
-                            'Lakshman',
-                            hint?.[3] ?? 'Aaj jaldi nahin hai. Chaliye, nadi ke kinare thodi der baithte hain.',
-                          ],
+                          hint && routeHints[hint[0]] || lines.brother_rest,
                         ]),
                     ],
                     ['Chalo.', () => panel(null)],
